@@ -9,12 +9,13 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "check-locales": "node scripts/check-locales.mjs",
+    "check-locales": "vitest run tests/locales.test.ts",
     "build:ext": "node scripts/build-ext.mjs",
     "build:userscript": "vite build --config vite.userscript.config.ts && vite build --config vite.userscript.config.ts --mode greasyfork",
     "build": "npm run build:ext && npm run build:userscript",
     "zip": "node scripts/zip-ext.mjs",
-    "gate": "npm run typecheck && npm test && npm run check-locales && npm run build"
+    "gate": "npm run typecheck && npm test && npm run check-locales && npm run build",
+    "locales:template": "node scripts/locale-template.mjs"
   },
   "devDependencies": {
     "@types/chrome": "^0.1.0",

@@ -58,7 +58,7 @@ export const en = {
   'job.step.download': 'Downloading',
   'job.step.done': 'Done',
   'job.stat.posts': 'Posts',
-  'job.stat.files': 'Files',
+  'job.stat.files': 'Saved',
   'job.stat.skipped': 'Skipped',
   'job.stat.failed': 'Failed',
   'job.progress': 'Progress',
