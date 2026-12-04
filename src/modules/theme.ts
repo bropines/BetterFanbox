@@ -1,0 +1,299 @@
+import { getModuleSetting, setModuleSetting } from '../core/registry';
+import type { ModuleContext, PfdModule, SettingDef } from '../core/types';
+import { t } from '../i18n';
+import { getPlatform } from '../platform';
+import {
+  ACCENTS,
+  BASE_CSS,
+  backdropCss,
+  isDarkPalette,
+  pageSheets,
+  paletteVars,
+  PRESETS,
+  sheetSignature,
+  themeSheets,
+  userCss,
+  type BackdropKind,
+  type MapOptions,
+  type PaletteBase,
+} from '../services/siteTheme';
+import { button, toast } from '../ui/kit';
+import { el } from '../utils/dom';
+import { applyKitTheme } from './basic';
+
+/**
+ * Site theme: recolours fanbox.cc (dark and light palettes, accent colour, backdrop gradients,
+ * patterns or a picture, extra CSS) and exports the result as a UserCSS file for Stylus.
+ */
+
+const ID = 'site.theme';
+const STYLE_ID = 'pfd-site-theme';
+const IMAGE_KEY = 'pfd.themeImage';
+const FILE_PREFIX = 'file:';
+
+const get = <T>(key: string) => getModuleSetting(ID, key) as T;
+
+let styleEl: HTMLStyleElement | null = null;
+let cache = new WeakMap<CSSRule, string>();
+let cacheKey = '';
+let signature = '';
+let imageData = '';
+const darkQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
+
+function palette(): PaletteBase {
+  const preset = get<string>('preset');
+  const found = PRESETS.find((p) => p.id === preset);
+  const base: PaletteBase = found
+    ? { bg: found.bg, surface: found.surface, text: found.text, accent: found.accent }
+    : { bg: get('customBg'), surface: get('customSurface'), text: get('customText'), accent: '#0096fa' };
+  const accent = get<string>('accent');
+  if (accent === 'custom') base.accent = get<string>('accentColor') || base.accent;
+  else if (ACCENTS[accent]) base.accent = ACCENTS[accent]!;
+  return base;
+}
+
+function backdropImage(): string {
+  const value = get<string>('backdropImage');
+  return value.startsWith(FILE_PREFIX) ? imageData : value;
+}
+
+function active(): boolean {
+  return get<string>('when') !== 'system' || !!darkQuery?.matches;
+}
+
+/** The whole theme as CSS. */
+export function buildThemeCss(useCache = true): string {
+  const base = palette();
+  const kind = get<BackdropKind>('backdrop');
+  const backdrop = backdropCss({ kind, image: backdropImage(), blur: get('backdropBlur'), dim: get('backdropDim') });
+  const opts: MapOptions = { dark: isDarkPalette(base), accent: get<string>('accent') !== 'keep' };
+  const key = `${opts.dark}|${opts.accent}`;
+  if (key !== cacheKey) {
+    cache = new WeakMap();
+    cacheKey = key;
+  }
+  const sheets = pageSheets(document);
+  signature = sheetSignature(sheets);
+  return [
+    paletteVars(base, { backdrop: !!backdrop, surfaceOpacity: get('surfaceOpacity') }),
+    BASE_CSS,
+    backdrop,
+    themeSheets(sheets, opts, useCache ? cache : undefined),
+    get<string>('customCss'),
+  ].join('\n');
+}
+
+function apply(): void {
+  if (!active()) {
+    remove();
+    return;
+  }
+  if (!styleEl || !styleEl.isConnected) {
+    styleEl = document.createElement('style');
+    styleEl.id = STYLE_ID;
+    (document.head ?? document.documentElement).append(styleEl);
+  }
+  styleEl.textContent = buildThemeCss();
+  document.documentElement.dataset.pfdSiteTheme = isDarkPalette(palette()) ? 'dark' : 'light';
+  applyKitTheme();
+}
+
+function remove(): void {
+  styleEl?.remove();
+  styleEl = null;
+  delete document.documentElement.dataset.pfdSiteTheme;
+  applyKitTheme();
+}
+
+/** New rules appear as Fanbox renders new parts of the page: re-theme when the rule count moves. */
+function rescan(): void {
+  if (!styleEl || document.hidden) return;
+  if (sheetSignature(pageSheets(document)) !== signature) apply();
+}
+
+// ---- settings extras -----------------------------------------------------------------------
+
+/** Downscales a picked picture so it fits comfortably in storage. */
+async function readPicture(file: File): Promise<string> {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 2560 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  canvas.getContext('2d')!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  return canvas.toDataURL('image/jpeg', 0.85);
+}
+
+function pickPicture(rerender: () => void): void {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = 'image/*';
+  input.addEventListener('change', async () => {
+    const file = input.files?.[0];
+    if (!file) return;
+    try {
+      imageData = await readPicture(file);
+      await getPlatform().storage.set(IMAGE_KEY, imageData);
+      setModuleSetting(ID, 'backdropImage', FILE_PREFIX + file.name);
+      if (getModuleSetting(ID, 'backdrop') !== 'image') setModuleSetting(ID, 'backdrop', 'image');
+      rerender();
+    } catch (error) {
+      toast({ title: t('theme.pictureFailed'), description: String((error as Error)?.message ?? error), variant: 'destructive' });
+    }
+  });
+  input.click();
+}
+
+function exportStylus(): void {
+  const preset = get<string>('preset');
+  const name = PRESETS.find((p) => p.id === preset)?.label ?? 'Custom';
+  const now = new Date();
+  const version = `1.${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}.${now.getHours() * 60 + now.getMinutes()}`;
+  const blob = new Blob([userCss(buildThemeCss(false), name, version)], { type: 'text/css' });
+  void getPlatform()
+    .download({ blob, filename: `fanbox-theme-${preset}.user.css`, conflict: 'uniquify' })
+    .then((result) => toast({ title: result.ok ? t('theme.exported') : t('theme.exportFailed'), variant: result.ok ? 'success' : 'destructive' }));
+}
+
+async function copyCss(): Promise<void> {
+  try {
+    await navigator.clipboard.writeText(buildThemeCss(false));
+    toast({ title: t('theme.copied'), variant: 'success' });
+  } catch {
+    toast({ title: t('theme.copyFailed'), variant: 'destructive' });
+  }
+}
+
+function settingsExtra(rerender: () => void): HTMLElement {
+  const buttons = [
+    button({ icon: 'image', variant: 'outline', size: 'sm', label: t('theme.pickPicture'), onClick: () => pickPicture(rerender) }),
+    button({ icon: 'download', variant: 'outline', size: 'sm', label: t('theme.exportStylus'), onClick: exportStylus }),
+    button({ icon: 'copy', variant: 'outline', size: 'sm', label: t('theme.copyCss'), onClick: () => void copyCss() }),
+  ];
+  return el('div', { className: 'pfd-set pfd-set--stack' }, [
+    el('div', { className: 'pfd-set__control pfd-row pfd-row--wrap' }, buttons),
+    el('div', { className: 'pfd-set__hint' }, [t('theme.stylusHint')]),
+  ]);
+}
+
+// ---- module --------------------------------------------------------------------------------
+
+const opt = (value: string, label: string) => ({ value, label });
+
+const SETTINGS: SettingDef[] = [
+  {
+    key: 'preset',
+    type: 'select',
+    default: 'dark',
+    label: 'Palette',
+    options: [...PRESETS.map((p) => opt(p.id, p.label)), opt('custom', 'Custom colours')],
+  },
+  {
+    key: 'when',
+    type: 'select',
+    default: 'always',
+    label: 'When',
+    options: [opt('always', 'Always'), opt('system', 'When the system is dark')],
+  },
+  { key: 'customBg', type: 'color', default: '#141418', label: 'Page background', visibleIf: (g) => g('preset') === 'custom' },
+  { key: 'customSurface', type: 'color', default: '#1e1e24', label: 'Cards', visibleIf: (g) => g('preset') === 'custom' },
+  { key: 'customText', type: 'color', default: '#e8e8ec', label: 'Text', visibleIf: (g) => g('preset') === 'custom' },
+  {
+    key: 'accent',
+    type: 'select',
+    default: 'palette',
+    label: 'Accent colour',
+    hint: 'Replaces Fanbox blue on buttons and links.',
+    options: [
+      opt('palette', 'From the palette'),
+      opt('keep', 'Keep Fanbox blue'),
+      ...Object.keys(ACCENTS)
+        .filter((k) => k !== 'fanbox')
+        .map((k) => opt(k, k[0]!.toUpperCase() + k.slice(1))),
+      opt('custom', 'Custom'),
+    ],
+  },
+  { key: 'accentColor', type: 'color', default: '#ff6f91', label: 'Custom accent', visibleIf: (g) => g('accent') === 'custom' },
+  {
+    key: 'backdrop',
+    type: 'select',
+    default: 'none',
+    label: 'Backdrop',
+    options: [
+      opt('none', 'None'),
+      opt('aurora', 'Aurora'),
+      opt('nebula', 'Nebula'),
+      opt('sunset', 'Sunset'),
+      opt('ocean', 'Ocean'),
+      opt('dots', 'Dots'),
+      opt('grid', 'Grid'),
+      opt('image', 'Picture'),
+    ],
+  },
+  {
+    key: 'backdropImage',
+    type: 'text',
+    default: '',
+    label: 'Picture URL',
+    placeholder: 'https://…',
+    hint: 'A link to a picture, or pick a file below.',
+    visibleIf: (g) => g('backdrop') === 'image',
+  },
+  { key: 'backdropDim', type: 'number', default: 55, min: 0, max: 90, step: 5, unit: '%', label: 'Dim the picture', visibleIf: (g) => g('backdrop') === 'image' },
+  { key: 'backdropBlur', type: 'number', default: 0, min: 0, max: 40, unit: 'px', label: 'Blur the picture', visibleIf: (g) => g('backdrop') === 'image' },
+  {
+    key: 'surfaceOpacity',
+    type: 'number',
+    default: 88,
+    min: 30,
+    max: 100,
+    step: 2,
+    unit: '%',
+    label: 'Card opacity over the backdrop',
+    visibleIf: (g) => g('backdrop') !== 'none',
+  },
+  {
+    key: 'customCss',
+    type: 'code',
+    default: '',
+    label: 'Extra CSS',
+    hint: 'Added after the theme. Palette variables: --pfd-t-bg, --pfd-t-surface, --pfd-t-text, --pfd-t-muted, --pfd-t-border, --pfd-t-accent.',
+    placeholder: '/* e.g. */ article { font-size: 16px; }',
+  },
+];
+
+export const siteThemeModule: PfdModule = {
+  id: ID,
+  name: 'Site theme',
+  description: 'Recolours Fanbox: dark and light palettes, accent colour, backdrops, extra CSS. Exports to Stylus.',
+  group: 'interface',
+  section: 'interface',
+  pages: 'any',
+  defaultEnabled: false,
+  settings: SETTINGS,
+  settingsExtra,
+  setup() {
+    void getPlatform()
+      .storage.get<string>(IMAGE_KEY)
+      .then((data) => {
+        imageData = data ?? '';
+        if (imageData && styleEl && get<string>('backdropImage').startsWith(FILE_PREFIX)) apply();
+      });
+  },
+  mount(ctx: ModuleContext) {
+    apply();
+    for (const s of SETTINGS) ctx.onCleanup(ctx.settings.onChange(s.key, () => apply()));
+    const onScheme = () => apply();
+    darkQuery?.addEventListener('change', onScheme);
+    document.addEventListener('visibilitychange', rescan);
+    ctx.onCleanup(() => {
+      darkQuery?.removeEventListener('change', onScheme);
+      document.removeEventListener('visibilitychange', rescan);
+      remove();
+    });
+  },
+  update() {
+    rescan();
+  },
+};

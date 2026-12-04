@@ -135,6 +135,9 @@ export const appStyles = String.raw`
 .pfd-set__control { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
 .pfd-set--stack .pfd-set__control { justify-content: stretch; }
 .pfd-set__control input[type="number"] { width: 96px; }
+.pfd-set__color { width: 44px !important; height: 30px; padding: 2px !important; cursor: pointer; }
+.pfd-set__code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; tab-size: 2; }
+.pfd-row--wrap { flex-wrap: wrap; }
 .pfd-set__control .pfd-ui-select { min-width: 150px; }
 .pfd-set__unit { font-size: 12px; color: var(--pfd-muted-foreground); }
 .pfd-set[data-advanced] .pfd-set__label::after { content: attr(data-advanced); margin-left: 8px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--pfd-warning); }

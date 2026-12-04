@@ -72,6 +72,26 @@ function control(m: PfdModule, s: SettingDef, rerender: () => void): HTMLElement
         ariaLabel: setLabel(m, s),
         onChange: (v) => set(v.split(/[\n,]/).map((x) => x.trim()).filter(Boolean)),
       });
+    case 'color': {
+      const node = input({ value: String(value), ariaLabel: setLabel(m, s), onChange: (v) => set(v) });
+      node.type = 'color';
+      node.classList.add('pfd-set__color');
+      // Live while dragging in the picker
+      node.addEventListener('input', () => setModuleSetting(m.id, s.key, node.value));
+      return node;
+    }
+    case 'code': {
+      const node = textarea({
+        value: String(value),
+        rows: 6,
+        placeholder: s.placeholder ?? '',
+        ariaLabel: setLabel(m, s),
+        onChange: (v) => set(v),
+      });
+      node.classList.add('pfd-set__code');
+      node.spellcheck = false;
+      return node;
+    }
     case 'date': {
       const node = input({ value: value as string, ariaLabel: setLabel(m, s), onChange: (v) => set(v) });
       node.type = 'date';
@@ -84,7 +104,7 @@ function control(m: PfdModule, s: SettingDef, rerender: () => void): HTMLElement
 }
 
 function settingRow(m: PfdModule, s: SettingDef, rerender: () => void): HTMLElement {
-  const stacked = s.type === 'list' || s.type === 'text';
+  const stacked = s.type === 'list' || s.type === 'text' || s.type === 'code';
   const ctl = control(m, s, rerender);
   const hint = setHint(m, s);
   const row = el('div', { className: `pfd-set${stacked ? ' pfd-set--stack' : ''}` }, [
@@ -363,7 +383,7 @@ function modulesTab(rerender: () => void): HTMLElement {
 function sectionContent(section: SectionId, rerender: () => void): HTMLElement {
   const root = el('div', {});
   for (const m of getModules().filter((x) => x.section === section)) {
-    const extra = m.id === 'naming' ? namingExtra : m.id === 'history' ? historyExtra : undefined;
+    const extra = m.id === 'naming' ? namingExtra : m.id === 'history' ? historyExtra : m.settingsExtra ? () => m.settingsExtra!(rerender) : undefined;
     root.append(moduleGroup(m, rerender, extra));
   }
   return root;

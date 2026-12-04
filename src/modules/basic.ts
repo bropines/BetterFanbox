@@ -1,3 +1,4 @@
+import { getModuleSetting } from '../core/registry';
 import type { PfdModule, SettingValue } from '../core/types';
 import { LANG_SETTING, LANGUAGES, reloadLanguage } from '../i18n';
 import { FILE_TYPE_NAMES } from '../services/filters';
@@ -12,8 +13,15 @@ import { mountUi, refreshPanel } from '../ui/panel';
 
 function applyTheme(value: SettingValue): void {
   const theme = value === 'light' || value === 'dark' ? value : null;
-  const dark = theme ? theme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  // "Like the system" follows the site theme when one is on
+  const site = document.documentElement.dataset.pfdSiteTheme;
+  const dark = theme ? theme === 'dark' : site ? site === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
   setKitTheme((dark ? 'dark' : 'light') as KitTheme);
+}
+
+/** Re-applies the panel theme (the site theme module calls it when it switches). */
+export function applyKitTheme(): void {
+  applyTheme(getModuleSetting('core', 'theme'));
 }
 
 export const coreModule: PfdModule = {

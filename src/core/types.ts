@@ -22,7 +22,7 @@ export interface SettingOption {
 
 export interface SettingDef {
   key: string;
-  type: 'boolean' | 'number' | 'select' | 'text' | 'list' | 'date';
+  type: 'boolean' | 'number' | 'select' | 'text' | 'list' | 'date' | 'color' | 'code';
   default: SettingValue;
   /** English fallback; translated through `mod.<id>.setting.<key>`. */
   label: string;
@@ -72,6 +72,8 @@ export interface PfdModule {
   /** Modules that must be on for this one to work; switching one of them off switches this off too. */
   requires?: string[];
   settings?: SettingDef[];
+  /** Extra controls shown under the module's settings (buttons, previews). */
+  settingsExtra?: (rerender: () => void) => HTMLElement | null;
   /** CSS added to the kit shadow root while the module is enabled. */
   styles?: string;
   /** Once, before the first mount. */

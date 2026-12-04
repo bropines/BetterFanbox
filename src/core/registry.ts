@@ -63,8 +63,11 @@ function coerce(def: SettingDef, value: unknown): SettingValue {
       return def.options?.some((o) => o.value === value) ? (value as string) : (def.default as string);
     case 'list':
       return Array.isArray(value) ? value.map(String).filter(Boolean) : (def.default as string[]);
+    case 'color':
+      return typeof value === 'string' && /^#[0-9a-f]{6}$/i.test(value) ? value : String(def.default);
     case 'date':
     case 'text':
+    case 'code':
       return typeof value === 'string' ? value : String(def.default);
   }
 }

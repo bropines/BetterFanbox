@@ -193,6 +193,19 @@ export const en = {
   'unit.GiB': 'GiB',
   'unit.MB': 'MB',
   'unit.JPY': 'JPY',
+  'unit.px': 'px',
+  'unit.%': '%',
+
+  'theme.pickPicture': 'Picture from a file…',
+  'theme.pictureFailed': 'Could not read the picture',
+  'theme.exportStylus': 'Export for Stylus',
+  'theme.copyCss': 'Copy CSS',
+  'theme.copied': 'Theme CSS copied',
+  'theme.copyFailed': 'Could not copy to the clipboard',
+  'theme.exported': 'Saved the .user.css file',
+  'theme.exportFailed': 'Could not save the file',
+  'theme.stylusHint':
+    'Stylus installs the exported .user.css when you open the file in the browser (allow Stylus access to file URLs), or paste the copied CSS into a new style. It is a snapshot: Fanbox renames its classes on updates, export again then.',
 } as const;
 
 export type UiKey = keyof typeof en;
