@@ -8,7 +8,7 @@ import { formatBytes, formatNumber, onLanguageChange, t } from '../i18n';
 import type { ActivityItem, Job } from '../services/job';
 import { el } from '../utils/dom';
 import type { IconName } from './icons';
-import { addKitStyles, button, checkbox, kitIcon, portal, progress, setProgress } from './kit';
+import { addKitStyles, button, checkbox, getKitRoot, kitIcon, portal, progress, setProgress } from './kit';
 import { bump, enterRow, popIn, popOut } from './motion';
 import { openSettings } from './settings';
 import { appStyles } from './styles';
@@ -130,7 +130,7 @@ class JobView {
     else if (!state.crawlDone) this.steps.setStep(0);
     else this.steps.setStep(1);
 
-    this.sPosts.set(formatNumber(posts.read));
+    this.sPosts.set(formatNumber(posts.read + posts.fromCache));
     this.sFiles.set(`${formatNumber(files.done)}`, files.done ? 'success' : 'default');
     this.sSkipped.set(formatNumber(files.skipped + posts.skippedFilter + posts.skippedKnown + posts.skippedRestricted));
     this.sFailed.set(formatNumber(files.failed + posts.failed), files.failed + posts.failed ? 'danger' : 'default');
@@ -389,6 +389,13 @@ export function mountUi(): void {
     if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyX') {
       e.preventDefault();
       togglePanel();
+      return;
+    }
+    // Escape closes the panel when focus is not in the page's own fields and no dialog is open
+    if (e.key === 'Escape' && panelOpen && !e.defaultPrevented) {
+      const active = document.activeElement;
+      const inPage = active && active !== document.body && active.id !== 'pfd-root';
+      if (!inPage && !getKitRoot().querySelector('.pfd-ui-dialog')) togglePanel(false);
     }
   });
 }

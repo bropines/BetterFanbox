@@ -25,10 +25,17 @@ export const EASE_IN = 'cubic-bezier(0.4, 0, 1, 1)';
 export function animate(el: Element, keyframes: Keyframe[], options: KeyframeAnimationOptions): Promise<void> {
   if (!motionEnabled() || typeof el.animate !== 'function') return Promise.resolve();
   const animation = el.animate(keyframes, options);
-  return animation.finished.then(
-    () => undefined,
-    () => undefined,
-  );
+  // `finished` does not always settle (seen in background tabs on Fanbox); a timer backs it up so
+  // code waiting to remove a node never hangs
+  const duration = typeof options.duration === 'number' ? options.duration : 300;
+  return new Promise((resolve) => {
+    const done = () => {
+      clearTimeout(timer);
+      resolve();
+    };
+    const timer = setTimeout(done, duration + (Number(options.delay) || 0) + 80);
+    animation.finished.then(done, done);
+  });
 }
 
 /** Panel / popover entering from its anchor corner. */

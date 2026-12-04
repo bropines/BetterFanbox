@@ -98,10 +98,10 @@ export const notifyModule: PfdModule = {
       if (!job) return;
       const a = job.on('change', () => {
         if (frame) return;
-        frame = requestAnimationFrame(() => {
+        frame = window.setTimeout(() => {
           frame = 0;
           paintTitle(currentJob());
-        });
+        }, 500);
       });
       const b = job.on('finish', (state) => {
         paintTitle(null);

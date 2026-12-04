@@ -70,6 +70,8 @@ function decorate(): void {
   for (const link of document.querySelectorAll<HTMLAnchorElement>('a[href*="/posts/"]:not([data-pfd-card])')) {
     const match = link.getAttribute('href')?.match(POST_HREF);
     if (!match || link.closest('[data-pfd], #pfd-root, article')) continue;
+    // Fanbox nests the cover link inside the card link: only the outer one gets a checkbox
+    if (link.parentElement?.closest('a[href*="/posts/"]')) continue;
     // A card is a link of some size; tiny "next post" links in the footer are not
     if (link.offsetWidth < 120 || link.offsetHeight < 80) continue;
     link.dataset.pfdCard = match[1]!;
