@@ -25,8 +25,8 @@ const modDesc = (m: PfdModule) => (m.description ? tx(`mod.${m.id}.description`,
 import { colorPicker } from './colorPicker';
 import { ACCENTS, PRESETS } from '../services/siteTheme';
 
-/** Ready colours in the picker: the accents, then the palette backgrounds and cards. */
-const COLOR_SWATCHES = [...Object.values(ACCENTS), '#ff6f91', ...PRESETS.flatMap((p) => [p.accent, p.bg, p.surface]), '#ffffff', '#000000'];
+/** Ready colours in the picker: the accents, the palette accents, white and black. */
+const COLOR_SWATCHES = [...Object.values(ACCENTS), '#ff6f91', ...PRESETS.map((p) => p.accent), '#ffffff', '#000000'];
 
 const setLabel = (m: PfdModule, s: SettingDef) => tx(`mod.${m.id}.setting.${s.key}`, s.label);
 const setHint = (m: PfdModule, s: SettingDef) => (s.hint ? tx(`mod.${m.id}.setting.${s.key}.hint`, s.hint) : '');

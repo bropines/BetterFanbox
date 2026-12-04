@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            BetterFanbox
 // @namespace       https://github.com/bropines/BetterFanbox
-// @version         6.1.6
+// @version         6.1.7
 // @author          bropines (rework), xuejianxianzun (original)
 // @description     pixivFANBOX, better: download posts, images and files (one post, a creator, supported creators, a tag) as an archive or folders; site themes.
 // @description:ru  pixivFANBOX, только лучше: скачивание постов, картинок и файлов (пост, автор, поддерживаемые, тег) архивом или по папкам; темы сайта.
@@ -6896,11 +6896,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 	var COLOR_SWATCHES = [
 		...Object.values(ACCENTS),
 		"#ff6f91",
-		...PRESETS.flatMap((p) => [
-			p.accent,
-			p.bg,
-			p.surface
-		]),
+		...PRESETS.map((p) => p.accent),
 		"#ffffff",
 		"#000000"
 	];
@@ -7291,7 +7287,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			el("div", {}, [
 				el("b", {}, ["BetterFanbox "]),
 				badge({
-					text: "6.1.6",
+					text: "6.1.7",
 					variant: "secondary"
 				}),
 				" ",
@@ -10849,8 +10845,8 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			setup() {
 				const storage = getPlatform().storage;
 				storage.get(SEEN_KEY).then((seen) => {
-					if (seen === "6.1.6") return;
-					storage.set(SEEN_KEY, "6.1.6");
+					if (seen === "6.1.7") return;
+					storage.set(SEEN_KEY, "6.1.7");
 					if (!seen) toast({
 						title: t("welcome.title"),
 						description: t("welcome.text"),
@@ -10861,7 +10857,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 						}
 					});
 					else toast({
-						title: t("welcome.updated", { version: "6.1.6" }),
+						title: t("welcome.updated", { version: "6.1.7" }),
 						duration: 1e4,
 						link: {
 							label: t("welcome.whatsNew"),
