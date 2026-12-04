@@ -427,9 +427,9 @@ export function backdropCss(b: Backdrop): string {
 export function userCss(css: string, name: string, version: string): string {
   return `/* ==UserStyle==
 @name         Fanbox: ${name}
-@namespace    github.com/bropines/PixivFanboxDownloader
+@namespace    github.com/bropines/BetterFanbox
 @version      ${version}
-@description  Site theme exported from Pixiv Fanbox Downloader. Fanbox renames its classes on updates; export again then.
+@description  Site theme exported from BetterFanbox. Fanbox renames its classes on updates; export again then.
 @license      GPL-3.0-or-later
 ==/UserStyle== */
 

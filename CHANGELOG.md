@@ -2,7 +2,7 @@
 
 The history of the original extension (versions up to 5.x) is in [CHANGELOG-legacy.md](CHANGELOG-legacy.md).
 
-## 6.0.0 (unreleased): the rework
+## 6.0.0 (unreleased): the rework, renamed BetterFanbox
 
 A new codebase; settings and history of 5.x are not migrated automatically, but the old history
 export (`[{url}]`) can be imported.

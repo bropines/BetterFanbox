@@ -3,13 +3,13 @@ import { defineConfig } from 'vite';
 import monkey from 'vite-plugin-monkey';
 
 const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
-const REPO = 'https://github.com/bropines/PixivFanboxDownloader';
+const REPO = 'https://github.com/bropines/BetterFanbox';
 const RAW = `${REPO}/raw/complex-rework/dist/userscript`;
 
 export default defineConfig(({ mode }) => {
   // Greasy Fork / Sleazy Fork require readable code: same script, not minified, own update URLs
   const forks = mode === 'greasyfork';
-  const fileName = forks ? 'pixiv-fanbox-downloader.greasyfork.user.js' : 'pixiv-fanbox-downloader.user.js';
+  const fileName = forks ? 'better-fanbox.greasyfork.user.js' : 'better-fanbox.user.js';
   return {
     define: { __PFD_VERSION__: JSON.stringify(version), __PFD_TARGET__: JSON.stringify('userscript') },
     publicDir: false,
@@ -22,18 +22,18 @@ export default defineConfig(({ mode }) => {
       monkey({
         entry: 'src/entries/userscript.ts',
         userscript: {
-          name: 'Pixiv Fanbox Downloader',
+          name: 'BetterFanbox',
           namespace: REPO,
           version,
           description: {
-            '': 'Download posts, images and files from pixivFANBOX: one post, a creator, your supported creators or a tag.',
-            ru: 'Скачивание постов, картинок и файлов с pixivFANBOX: один пост, автор, все поддерживаемые авторы или тег.',
+            '': 'pixivFANBOX, better: download posts, images and files (one post, a creator, supported creators, a tag) as an archive or folders; site themes.',
+            ru: 'pixivFANBOX, только лучше: скачивание постов, картинок и файлов (пост, автор, поддерживаемые, тег) архивом или по папкам; темы сайта.',
           },
           author: 'bropines (rework), xuejianxianzun (original)',
           license: 'GPL-3.0-or-later',
           homepage: REPO,
           supportURL: `${REPO}/issues`,
-          ...(forks ? {} : { downloadURL: `${RAW}/${fileName}`, updateURL: `${RAW}/pixiv-fanbox-downloader.meta.js` }),
+          ...(forks ? {} : { downloadURL: `${RAW}/${fileName}`, updateURL: `${RAW}/better-fanbox.meta.js` }),
           icon: 'https://www.fanbox.cc/favicon.ico',
           match: ['https://*.fanbox.cc/*'],
           exclude: ['https://api.fanbox.cc/*', 'https://downloads.fanbox.cc/*'],
@@ -53,7 +53,7 @@ export default defineConfig(({ mode }) => {
         },
         build: {
           fileName,
-          metaFileName: forks ? false : 'pixiv-fanbox-downloader.meta.js',
+          metaFileName: forks ? false : 'better-fanbox.meta.js',
           autoGrant: false,
         },
       }),

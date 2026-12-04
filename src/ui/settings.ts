@@ -358,10 +358,10 @@ function historyExtra(): HTMLElement {
 }
 
 function aboutTab(): HTMLElement {
-  const repo = 'https://github.com/bropines/PixivFanboxDownloader';
+  const repo = 'https://github.com/bropines/BetterFanbox';
   return el('div', { className: 'pfd-about' }, [
     el('div', {}, [
-      el('b', {}, ['Pixiv Fanbox Downloader ']),
+      el('b', {}, ['BetterFanbox ']),
       badge({ text: __PFD_VERSION__, variant: 'secondary' }),
       ' ',
       badge({ text: getPlatform().kind === 'extension' ? t('about.extension') : t('about.userscript'), variant: 'outline' }),

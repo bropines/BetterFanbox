@@ -1,4 +1,4 @@
-# Pixiv Fanbox Downloader
+# BetterFanbox
 
 English · [Русский](README.md)
 
@@ -6,14 +6,15 @@ Downloads images, files, post text and fan cards from pixiv FANBOX: one post, se
 creator, a tag, your supporting feed or every creator you follow. It can also recolour the site: dark and
 light palettes, backdrops, and an export of the theme to Stylus.
 
-A rework of [the original extension by xuejianxianzun](https://github.com/xuejianxianzun/PixivFanboxDownloader):
-modular code, an extension and a userscript from one codebase, and gentle networking.
+Formerly Pixiv Fanbox Downloader. It grew out of [the extension by xuejianxianzun](https://github.com/xuejianxianzun/PixivFanboxDownloader):
+everything the original did is kept, the code is rewritten as modules, the extension and the userscript build
+from one codebase, and networking is gentle. More Fanbox improvements land here, not only downloads.
 
 ## Install
 
 **Userscript** (Tampermonkey, Violentmonkey, ScriptCat, AdGuard):
-[pixiv-fanbox-downloader.user.js](https://raw.githubusercontent.com/bropines/PixivFanboxDownloader/complex-rework/dist/userscript/pixiv-fanbox-downloader.user.js).
-For Greasy Fork / Sleazy Fork there is an unminified build, `dist/userscript/pixiv-fanbox-downloader.greasyfork.user.js`.
+[better-fanbox.user.js](https://raw.githubusercontent.com/bropines/BetterFanbox/complex-rework/dist/userscript/better-fanbox.user.js).
+For Greasy Fork / Sleazy Fork there is an unminified build, `dist/userscript/better-fanbox.greasyfork.user.js`.
 
 **Extension** (Chrome, Edge, Firefox 128+): build it (`npm run build:ext`) and load `dist/extension`
 unpacked, or take the ZIP from `npm run zip`.

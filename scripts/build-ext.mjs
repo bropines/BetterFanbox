@@ -7,7 +7,7 @@ import { build } from 'vite';
 const root = new URL('..', import.meta.url);
 const out = new URL('dist/extension/', root);
 const { version } = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
-const REPO = 'https://github.com/bropines/PixivFanboxDownloader';
+const REPO = 'https://github.com/bropines/BetterFanbox';
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
@@ -40,12 +40,12 @@ cpSync(new URL('public/', root), out, { recursive: true });
 const icons = { 16: 'icons/logo16.png', 32: 'icons/logo32.png', 48: 'icons/logo48.png', 128: 'icons/logo128.png' };
 const manifest = {
   manifest_version: 3,
-  name: 'Pixiv Fanbox Downloader',
+  name: 'BetterFanbox',
   version,
   description: '__MSG_extDescription__',
   default_locale: 'en',
   icons,
-  action: { default_icon: icons, default_title: 'Pixiv Fanbox Downloader' },
+  action: { default_icon: icons, default_title: 'BetterFanbox' },
   content_scripts: [
     {
       js: ['js/content.js'],
@@ -65,7 +65,7 @@ const manifest = {
   homepage_url: REPO,
   browser_specific_settings: {
     gecko: {
-      id: 'pixiv-fanbox-downloader-rework@bropines',
+      id: 'better-fanbox@bropines',
       strict_min_version: '128.0',
       data_collection_permissions: { required: ['none'] },
     },

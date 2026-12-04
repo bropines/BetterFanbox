@@ -10,7 +10,7 @@ import {
 } from '$';
 import type { DownloadRequest, DownloadResult, Platform } from '../types';
 
-const ASSET_BASE = 'https://raw.githubusercontent.com/bropines/PixivFanboxDownloader/complex-rework/public/';
+const ASSET_BASE = 'https://raw.githubusercontent.com/bropines/BetterFanbox/complex-rework/public/';
 const REFERER = 'https://www.fanbox.cc/';
 
 const handler = (() => {
@@ -153,7 +153,7 @@ export const userscriptPlatform: Platform = {
     else if ('Notification' in window && Notification.permission === 'granted') new Notification(title, { body: text });
   },
   onOpenRequest: (fn) => {
-    if (typeof GM_registerMenuCommand === 'function') GM_registerMenuCommand('Pixiv Fanbox Downloader', fn);
+    if (typeof GM_registerMenuCommand === 'function') GM_registerMenuCommand('BetterFanbox', fn);
   },
   assetUrl: (path) => ASSET_BASE + path,
 };

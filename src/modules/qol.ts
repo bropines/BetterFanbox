@@ -43,7 +43,7 @@ export const unifiedUrlModule: PfdModule = {
 };
 
 const SEEN_KEY = 'pfd.seenVersion';
-const CHANGELOG = 'https://github.com/bropines/PixivFanboxDownloader/blob/complex-rework/CHANGELOG.md';
+const CHANGELOG = 'https://github.com/bropines/BetterFanbox/blob/complex-rework/CHANGELOG.md';
 
 export const welcomeModule: PfdModule = {
   id: 'welcome',

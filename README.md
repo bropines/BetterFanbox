@@ -1,4 +1,4 @@
-# Pixiv Fanbox Downloader
+# BetterFanbox
 
 [English](README.en.md) · Русский
 
@@ -6,14 +6,15 @@
 всего автора, тег, ленту поддержки или всех отслеживаемых авторов. Умеет перекрашивать сам сайт:
 тёмные и светлые палитры, подложки, экспорт темы в Stylus.
 
-Это переработка [оригинального расширения xuejianxianzun](https://github.com/xuejianxianzun/PixivFanboxDownloader):
-новый код на модулях, расширение и userscript из одной кодовой базы, бережная работа с сетью.
+Раньше проект назывался Pixiv Fanbox Downloader. Он вырос из [расширения xuejianxianzun](https://github.com/xuejianxianzun/PixivFanboxDownloader):
+весь функционал оригинала сохранён, код переписан на модулях, расширение и userscript собираются из одной
+кодовой базы, сеть используется бережно. Дальше здесь появляются и другие улучшения для Fanbox, не только скачивание.
 
 ## Установка
 
 **Userscript** (Tampermonkey, Violentmonkey, ScriptCat, AdGuard):
-[pixiv-fanbox-downloader.user.js](https://raw.githubusercontent.com/bropines/PixivFanboxDownloader/complex-rework/dist/userscript/pixiv-fanbox-downloader.user.js).
-Для Greasy Fork / Sleazy Fork есть неминифицированный вариант `dist/userscript/pixiv-fanbox-downloader.greasyfork.user.js`.
+[better-fanbox.user.js](https://raw.githubusercontent.com/bropines/BetterFanbox/complex-rework/dist/userscript/better-fanbox.user.js).
+Для Greasy Fork / Sleazy Fork есть неминифицированный вариант `dist/userscript/better-fanbox.greasyfork.user.js`.
 
 **Расширение** (Chrome, Edge, Firefox 128+): соберите (`npm run build:ext`) и загрузите папку
 `dist/extension` как распакованное расширение, или возьмите ZIP из `npm run zip`.

@@ -5,8 +5,8 @@
     "common.close": "Закрыть",
     "common.dismiss": "Скрыть",
     "common.notifications": "Уведомления",
-    "dock.label": "Fanbox Downloader",
-    "dock.title": "Fanbox Downloader (Alt+X)",
+    "dock.label": "BetterFanbox",
+    "dock.title": "BetterFanbox (Alt+X)",
     "panel.context.post": "Пост {id} автора {creator}",
     "panel.context.creator": "Автор {creator}",
     "panel.context.tag": "Тег «{tag}» автора {creator}",
@@ -373,10 +373,10 @@
     "naming.useSaved": "Использовать эти шаблоны",
     "naming.deleteSaved": "Удалить",
     "naming.noSaved": "Пока нет.",
-    "welcome.title": "Fanbox Downloader готов",
+    "welcome.title": "BetterFanbox готов",
     "welcome.text": "Кнопка справа внизу (Alt+X) открывает панель со скачиванием для текущей страницы. В настройках есть и палитры для самого сайта.",
     "welcome.open": "Открыть панель",
-    "welcome.updated": "Fanbox Downloader обновлён до {version}",
+    "welcome.updated": "BetterFanbox обновлён до {version}",
     "welcome.whatsNew": "Что нового"
   }
 }

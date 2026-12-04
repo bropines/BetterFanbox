@@ -6,8 +6,8 @@ export const en = {
   'common.dismiss': 'Dismiss',
   'common.notifications': 'Notifications',
 
-  'dock.label': 'Fanbox Downloader',
-  'dock.title': 'Fanbox Downloader (Alt+X)',
+  'dock.label': 'BetterFanbox',
+  'dock.title': 'BetterFanbox (Alt+X)',
 
   'panel.context.post': 'Post {id} by {creator}',
   'panel.context.creator': 'Creator {creator}',
@@ -206,10 +206,10 @@ export const en = {
   'unit.px': 'px',
   'unit.%': '%',
 
-  'welcome.title': 'Fanbox Downloader is ready',
+  'welcome.title': 'BetterFanbox is ready',
   'welcome.text': 'The button at the bottom right (Alt+X) opens the panel with downloads for the current page. Settings hold palettes for the site, too.',
   'welcome.open': 'Open the panel',
-  'welcome.updated': 'Fanbox Downloader updated to {version}',
+  'welcome.updated': 'BetterFanbox updated to {version}',
   'welcome.whatsNew': 'What is new',
 
   'theme.pickPicture': 'Picture from a file…',

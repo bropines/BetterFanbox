@@ -1,4 +1,4 @@
-// Packs dist/extension into dist/pixiv-fanbox-downloader-<version>.zip (for the Chrome Web Store and AMO).
+// Packs dist/extension into dist/better-fanbox-<version>.zip (for the Chrome Web Store and AMO).
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { zipSync } from 'fflate';
@@ -16,6 +16,6 @@ const walk = (path) => {
   }
 };
 walk(dir);
-const out = join(root, 'dist', `pixiv-fanbox-downloader-${version}.zip`);
+const out = join(root, 'dist', `better-fanbox-${version}.zip`);
 writeFileSync(out, zipSync(files, { level: 9 }));
 console.log(`${Object.keys(files).length} files -> ${relative(root, out)}`);

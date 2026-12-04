@@ -315,7 +315,7 @@ function buildPanel(): HTMLElement {
     el('div', { className: 'pfd-panel__head' }, [
       el('div', { className: 'pfd-panel__logo' }, [kitIcon('download')]),
       el('div', { className: 'pfd-panel__titles' }, [
-        el('div', { className: 'pfd-panel__title' }, ['Fanbox Downloader']),
+        el('div', { className: 'pfd-panel__title' }, ['BetterFanbox']),
         el('div', { className: 'pfd-panel__context' }),
       ]),
       settings,
@@ -323,7 +323,7 @@ function buildPanel(): HTMLElement {
     ]),
     el('div', { className: 'pfd-panel__body' }),
   ]);
-  node.setAttribute('aria-label', 'Fanbox Downloader');
+  node.setAttribute('aria-label', 'BetterFanbox');
   node.dataset.side = side();
   node.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
