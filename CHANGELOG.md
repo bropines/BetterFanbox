@@ -20,6 +20,14 @@ export (`[{url}]`) can be imported.
 - Resume an interrupted task; desktop notification and progress in the tab title.
 - One ZIP per post where the download method cannot make folders.
 - Russian translation; locale files in `locales/`, a locale check and a template for translators.
+- One archive per task by default: streamed to a file you pick in Chrome and Edge (any size), saved in
+  parts elsewhere. "Files in folders" and "Only list, choose later" next to every Download button.
+- Site theme module: 10 palettes and custom colours, accent colour, gradient, pattern or picture backdrops,
+  extra CSS, export to Stylus (UserCSS).
+- Language changes apply at once, the settings dialog included.
+- Back from 5.x: saved name templates, "ask every time" on file conflicts, retry failed files and save
+  their list, downloads per day for 30 days, unified creator addresses, a tip on first start and a note
+  after updates.
 
 ### Changed
 
@@ -28,10 +36,11 @@ export (`[{url}]`) can be imported.
 - Fewer requests: IndexedDB post cache, posts your plan does not unlock are not requested (their cover
   comes from the list), creator lists read 300 posts per page, comments only when wanted.
 - History shared by all fanbox.cc subdomains; stores files and finished posts (for "only new").
+- Userscript downloads now count their size, so the daily limit works there too.
 - File name templates: fixed double slashes and stray "undefined" in names.
 - Navigation is detected without polling.
 
 ### Removed
 
-- Background image, bold keywords, unified URL option, the old log window, shop downloads and other
-  unused code.
+- The old panel's background picture (the site theme has backdrops now), bold keywords, the old log
+  window and the unfinished shop page.

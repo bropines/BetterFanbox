@@ -3,7 +3,8 @@
 English · [Русский](README.md)
 
 Downloads images, files, post text and fan cards from pixiv FANBOX: one post, selected posts, a whole
-creator, a tag, your supporting feed or every creator you follow.
+creator, a tag, your supporting feed or every creator you follow. It can also recolour the site: dark and
+light palettes, backdrops, and an export of the theme to Stylus.
 
 A rework of [the original extension by xuejianxianzun](https://github.com/xuejianxianzun/PixivFanboxDownloader):
 modular code, an extension and a userscript from one codebase, and gentle networking.
@@ -17,8 +18,15 @@ For Greasy Fork / Sleazy Fork there is an unminified build, `dist/userscript/pix
 **Extension** (Chrome, Edge, Firefox 128+): build it (`npm run build:ext`) and load `dist/extension`
 unpacked, or take the ZIP from `npm run zip`.
 
-Tampermonkey and ScriptCat save into folders. Violentmonkey and AdGuard cannot make folders, so there
-each post goes into one ZIP by default (setting "One ZIP per post").
+By default a task is saved as **one archive**. Chrome and Edge ask where to save it and write it to disk
+while downloading, so its size has no limit. Firefox builds it in memory and saves it in parts (1 GB by default).
+
+Next to "Download" there are two more buttons:
+- "Files in folders", as in the old versions. Tampermonkey and ScriptCat save into folders; Violentmonkey and
+  AdGuard cannot make folders, so there each post goes into its own ZIP (setting "One ZIP per post");
+- "Only list": read the posts first, then choose how to save (archive or files).
+
+The default is in the settings (Downloading → Save as).
 
 ## Use
 
@@ -35,7 +43,8 @@ Post cards on creator pages get checkboxes: click selects a post, Shift+click se
 selects a card without opening it. A "Download" bar appears at the bottom.
 
 While a task runs, the panel shows its steps, counters, the current file and an activity feed. When
-Fanbox asks to slow down, it shows how long the wait is.
+Fanbox asks to slow down, it shows how long the wait is. Files that failed can be retried at the end, and
+their list (with addresses and errors) saved.
 
 ## Modules
 
@@ -58,12 +67,30 @@ Every module can be switched off in the settings (Modules tab).
 | Daily limit | on, 10 GiB | Pauses after that much in a day |
 | Fan cards | on | Your supporter card, drawn as Fanbox draws it |
 | Notifications | on | A notification at the end and progress in the tab title |
+| Site theme | off | Recolours Fanbox: 10 palettes and custom colours, accent, backdrops (gradients, patterns, your picture), extra CSS, Stylus export |
+| One address for creators | off | Opens creator.fanbox.cc at www.fanbox.cc/@creator |
+| Tips and what is new | on | A tip on first start and a note after an update |
+
+### Site theme
+
+Fanbox has no CSS variables and its class names change between builds. So the module reads the page's own
+rules and sorts each colour into a role: page, card, raised surface, border, text, secondary text, accent.
+A palette sets those roles, and new parts of the page are recoloured as they appear.
+
+Palettes: dark, midnight (OLED black), dim blue, Nord, dusk, forest, rose, coffee, sepia, soft light, or your
+own colours. The accent replaces Fanbox blue. Backdrops: aurora, nebula, sunset, ocean, dots, grid, or your
+picture (a link or a file) with dimming and blur; cards over a backdrop turn translucent.
+
+"Export for Stylus" saves the theme as a `.user.css` file. Stylus installs it when you open the file in the
+browser (allow Stylus access to file URLs), or copy the CSS and paste it into a new style. It is a snapshot:
+export again after Fanbox updates.
 
 ### Name templates
 
 Defaults: `fanbox/{user}/{date}-{title}/{index}` for images and `fanbox/{user}/{date}-{title}/{name}` for
 other files. `/` makes folders. Tokens: `{user}` `{creator_id}` `{user_id}` `{postid}` `{title}` `{date}`
-`{task_date}` `{index}` `{name}` `{ext}` `{tags}` `{fee}` `{PVA}`. The settings show a live preview.
+`{task_date}` `{index}` `{name}` `{ext}` `{tags}` `{fee}` `{PVA}`. The settings show a live preview, and good
+templates can be saved and picked again in one click. Inside an archive the leading `fanbox/` folder is dropped.
 
 ## Networking: gentle with your account
 

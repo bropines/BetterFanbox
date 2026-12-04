@@ -11,8 +11,9 @@ src/
   platform/       Platform interface; ext/ (chrome.*), userscript/ (GM_*). Nothing else touches chrome.* or GM_*
   core/           registry (modules), router (SPA navigation), settings, page (URL -> page kind)
   api/            gate.ts (polite request gate), fanbox.ts (endpoints), cache.ts (IndexedDB post cache), types.ts
-  services/       parse, naming, filters, history, queue (CDN downloads), job (crawl + queue), textExport, limits
-  modules/        feature modules (basic.ts, download.ts, selection.ts, extras.ts) and index.ts (registration order)
+  services/       parse, naming, filters, history, queue (CDN downloads), job (crawl + queue), archive (task ZIP),
+                  siteTheme (CSSOM colour remap), textExport, limits
+  modules/        feature modules (basic, download, selection, extras, theme, qol) and index.ts (registration order)
   ui/             kit/ (shadcn-like primitives), panel.ts, settings.ts, widgets.ts, motion.ts, styles.ts, icons.ts
   i18n/           en.ts (source strings), index.ts (t, tx), format.ts (ICU-lite), catalog.ts (all keys)
 locales/          ru.json, ja.json, ko.json, zh-CN.json, zh-TW.json
@@ -61,3 +62,12 @@ after a release build (the minified script is what users auto-update from).
 Unit tests cover naming, filters, the gate, parsing, the queue, history and the job pipeline (fake API).
 For a live check, load the userscript build in a manager, or inject it into the page with GM_* shims;
 keep live tests small (one post, filters narrowing a creator to a few posts) and never mass-download.
+
+## Archive and site theme
+
+- `services/archive.ts`: one ZIP per task. Streams into a `FileSystemFileHandle` when the user picked one
+  (`showSaveFilePicker` needs a click, so `startJob` asks first), otherwise builds parts in memory. Files go
+  to the history only when their archive or part is on disk (`onCommit`).
+- `services/siteTheme.ts`: reads page rules through the CSSOM and maps colours to `--pfd-t-*` roles. Keep
+  it free of DOM side effects (tests feed it fake rules); `modules/theme.ts` owns the `<style>` element and
+  re-themes when the rule count changes (checked in `update`, no polling).
