@@ -158,8 +158,12 @@ export const selectionModule: PfdModule = {
       if (event.key === 'Escape' && selected.size) clear();
     };
     window.addEventListener('keydown', onKey);
+    // Hidden tabs have no layout, so cards measure 0x0 there: look again when the tab is shown
+    const onVisible = () => !document.hidden && decorate();
+    document.addEventListener('visibilitychange', onVisible);
     ctx.onCleanup(() => {
       document.removeEventListener('click', onCardClick, true);
+      document.removeEventListener('visibilitychange', onVisible);
       window.removeEventListener('keydown', onKey);
       clear();
       for (const card of cards()) {

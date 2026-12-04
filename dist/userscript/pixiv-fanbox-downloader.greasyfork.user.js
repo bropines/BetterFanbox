@@ -7418,8 +7418,11 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 					if (event.key === "Escape" && selected.size) clear();
 				};
 				window.addEventListener("keydown", onKey);
+				const onVisible = () => !document.hidden && decorate();
+				document.addEventListener("visibilitychange", onVisible);
 				ctx.onCleanup(() => {
 					document.removeEventListener("click", onCardClick, true);
+					document.removeEventListener("visibilitychange", onVisible);
 					window.removeEventListener("keydown", onKey);
 					clear();
 					for (const card of cards()) {
