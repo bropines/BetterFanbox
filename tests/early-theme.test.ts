@@ -31,3 +31,27 @@ describe('early theme', () => {
     expect(early()).toBeNull();
   });
 });
+
+describe('early theme rules', async () => {
+  const { loadEarlyRules, saveEarlyRules } = await import('../src/services/earlyTheme');
+  const { themeSheetRules } = await import('../src/services/siteTheme');
+
+  it('keeps the rules for one brightness and accent choice', () => {
+    saveEarlyRules('true|true', ['.a{color:var(--pfd-t-text) !important;}']);
+    expect(loadEarlyRules('true|true')).toEqual(['.a{color:var(--pfd-t-text) !important;}']);
+    expect(loadEarlyRules('false|true')).toEqual([]);
+    saveEarlyRules('true|true', null);
+    expect(loadEarlyRules('true|true')).toEqual([]);
+  });
+
+  it('themes a sheet into one string per rule', () => {
+    const style = document.createElement('style');
+    style.textContent = '.card{background-color:#ffffff;color:#000} .plain{margin:0} @media (min-width:1px){.x{color:#000}}';
+    document.head.append(style);
+    const rules = themeSheetRules([style.sheet!], { dark: true, accent: true });
+    style.remove();
+    expect(rules.length).toBe(2);
+    expect(rules[0]).toMatch(/^\.card\{/);
+    expect(rules[1]).toMatch(/^@media/);
+  });
+});

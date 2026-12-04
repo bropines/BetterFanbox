@@ -18,6 +18,9 @@ The history of the original extension (versions up to 5.x) is in [CHANGELOG-lega
 - No white flash before the site theme: the script now starts at document start and first of all puts the
   last theme (cached in the site's localStorage) on the page. In the extension this is before the page is
   drawn; userscript managers are almost always in time too.
+- Parts of Fanbox that load their styles late no longer flash white: the theme themes new rules before
+  they are drawn (appended, not a rebuild) and remembers every rule it has seen, so the next visit starts
+  with them in place.
 - Optional "no flash on load" userstyle (`extras/pfd-preload.user.css`, for Stylus or AdGuard): paints Fanbox in
   the site theme palette from the first frame and hides the light layout until the script applies the theme
   (2 s at most). The site theme settings show whether it is installed, outdated, or set to another palette.

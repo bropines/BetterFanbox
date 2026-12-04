@@ -12,6 +12,7 @@ import {
   paletteVars,
   PRESETS,
   sheetSignature,
+  themeSheetRules,
   themeSheets,
   userCss,
   type BackdropKind,
@@ -22,7 +23,7 @@ import { button, toast } from '../ui/kit';
 import { el } from '../utils/dom';
 import { applyKitTheme } from './basic';
 import { setSitePalette } from '../ui/kitPalette';
-import { dropEarlyTheme, EARLY_MAX_CHARS, saveEarlyTheme } from '../services/earlyTheme';
+import { dropEarlyTheme, EARLY_MAX_CHARS, loadEarlyRules, saveEarlyRules, saveEarlyTheme } from '../services/earlyTheme';
 import { installedPreload, preloadOptionLabel, PRELOAD_STYLE_REVISION, PRELOAD_STYLE_URL, STYLUS_URL } from '../services/preloadStyle';
 import { badge } from '../ui/kit';
 import { backdropSample, colorDot, glyph, paletteSwatch, previewBlock, sitePreview } from '../ui/previews';
@@ -41,11 +42,20 @@ const FILE_PREFIX = 'file:';
 const get = <T>(key: string) => getModuleSetting(ID, key) as T;
 
 let styleEl: HTMLStyleElement | null = null;
+let customEl: HTMLStyleElement | null = null;
 let cache = new WeakMap<CSSRule, string>();
 let cacheKey = '';
 let signature = '';
 let imageData = '';
 const darkQuery = typeof matchMedia === 'function' ? matchMedia('(prefers-color-scheme: dark)') : null;
+
+// Every theme rule seen so far, in this visit and earlier ones (kept with the early copy). Fanbox loads
+// the styles of its parts lazily, as they render; with the rules of earlier visits on the page from the
+// start, a part that comes in late is already themed. The rules use the palette's variables, so they
+// hold for any palette with the same brightness and accent choice (the key).
+let known = new Set<string>();
+let ruleList: string[] = [];
+let ruleKey = '';
 
 function palette(): PaletteBase {
   const preset = get<string>('preset');
@@ -68,27 +78,77 @@ function active(): boolean {
   return get<string>('when') !== 'system' || !!darkQuery?.matches;
 }
 
-/** The whole theme as CSS. */
-export function buildThemeCss(useCache = true): string {
-  const base = palette();
-  const kind = get<BackdropKind>('backdrop');
-  const backdrop = backdropCss({ kind, image: backdropImage(), blur: get('backdropBlur'), dim: get('backdropDim') });
-  const opts: MapOptions = { dark: isDarkPalette(base), accent: get<string>('accent') !== 'keep' };
+function mapOptions(): MapOptions {
+  return { dark: isDarkPalette(palette()), accent: get<string>('accent') !== 'keep' };
+}
+
+function useKey(opts: MapOptions): string {
   const key = `${opts.dark}|${opts.accent}`;
   if (key !== cacheKey) {
     cache = new WeakMap();
     cacheKey = key;
   }
-  const sheets = pageSheets(document);
-  signature = sheetSignature(sheets);
+  return key;
+}
+
+/** Palette variables, base rules and the backdrop: everything but the remapped page rules. */
+function themeHead(withBackdrop = true): string {
+  const base = palette();
+  const kind = get<BackdropKind>('backdrop');
+  const backdrop = backdropCss({ kind, image: backdropImage(), blur: get('backdropBlur'), dim: get('backdropDim') });
   return [
     paletteVars(base, { backdrop: !!backdrop, surfaceOpacity: get('surfaceOpacity') }),
     BASE_CSS,
-    opts.dark ? DARK_EXTRA_CSS : '',
-    backdrop,
-    themeSheets(sheets, opts, useCache ? cache : undefined),
-    get<string>('customCss'),
+    isDarkPalette(base) ? DARK_EXTRA_CSS : '',
+    withBackdrop ? backdrop : '',
   ].join('\n');
+}
+
+/** The whole theme as CSS, from the rules on this page only (the export and the copy button). */
+export function buildThemeCss(useCache = true): string {
+  const opts = mapOptions();
+  useKey(opts);
+  return [themeHead(), themeSheets(pageSheets(document), opts, useCache ? cache : undefined), get<string>('customCss')].join('\n');
+}
+
+/** Adds the rules of this page that are new; returns the ones added. */
+function collectRules(): string[] {
+  const opts = mapOptions();
+  const key = useKey(opts);
+  if (key !== ruleKey) {
+    // Another brightness or accent choice: the rules seen so far are kept only if they were made for it
+    const seed = loadEarlyRules(key);
+    ruleList = seed;
+    known = new Set(seed);
+    ruleKey = key;
+  }
+  const sheets = pageSheets(document);
+  signature = sheetSignature(sheets);
+  const added: string[] = [];
+  for (const rule of themeSheetRules(sheets, opts, cache)) {
+    if (known.has(rule)) continue;
+    known.add(rule);
+    ruleList.push(rule);
+    added.push(rule);
+  }
+  return added;
+}
+
+function ensureStyles(): void {
+  const parent = document.head ?? document.documentElement;
+  if (!styleEl || !styleEl.isConnected) {
+    styleEl = document.createElement('style');
+    styleEl.id = STYLE_ID;
+    styleEl.dataset.pfd = '';
+    parent.append(styleEl);
+  }
+  if (!customEl || !customEl.isConnected) {
+    customEl = document.createElement('style');
+    customEl.id = `${STYLE_ID}-custom`;
+    customEl.dataset.pfd = '';
+  }
+  // The user's CSS stays after the theme, also when rules are added later
+  styleEl.after(customEl);
 }
 
 function apply(): void {
@@ -96,49 +156,72 @@ function apply(): void {
     remove();
     return;
   }
-  if (!styleEl || !styleEl.isConnected) {
-    styleEl = document.createElement('style');
-    styleEl.id = STYLE_ID;
-    styleEl.dataset.pfd = '';
-    (document.head ?? document.documentElement).append(styleEl);
-  }
-  const css = buildThemeCss();
-  styleEl.textContent = css;
+  ensureStyles();
+  collectRules();
+  styleEl!.textContent = `${themeHead()}\n${ruleList.join('')}`;
+  customEl!.textContent = get<string>('customCss');
   dropEarlyTheme();
-  cacheEarly(css);
+  cacheEarly();
   const base = palette();
   document.documentElement.dataset.pfdSiteTheme = isDarkPalette(base) ? 'dark' : 'light';
   setSitePalette(base);
   applyKitTheme();
 }
 
+/**
+ * New rules on the page (Fanbox renders a part and inserts its styles): theme just those, appended to
+ * the sheet, without rebuilding it. Called from a MutationObserver, which runs before the frame is
+ * drawn, so a part that just came in shows themed from its first frame.
+ */
+function rescan(): void {
+  if (!styleEl?.isConnected) return;
+  if (sheetSignature(pageSheets(document)) === signature) return;
+  const added = collectRules();
+  if (!added.length) return;
+  const sheet = styleEl.sheet;
+  if (!sheet) return apply();
+  for (const rule of added) {
+    try {
+      sheet.insertRule(rule, sheet.cssRules.length);
+    } catch {
+      // A rule the parser refuses on its own: rebuild the whole sheet instead
+      return apply();
+    }
+  }
+  cacheEarly();
+}
+
 let cacheTimer = 0;
 
 /** Keeps the theme for the next page load (src/services/earlyTheme.ts); not on every colour drag. */
-function cacheEarly(css: string): void {
+function cacheEarly(): void {
   clearTimeout(cacheTimer);
   cacheTimer = window.setTimeout(() => {
-    let cached = css;
+    let head = themeHead();
+    const custom = get<string>('customCss');
     // A picked picture can be megabytes: cache the theme without the backdrop then
-    if (cached.length > EARLY_MAX_CHARS) cached = buildThemeCss().replace(/html::before{[^}]*}/, '');
+    if (head.length > EARLY_MAX_CHARS / 4) head = themeHead(false);
+    // The oldest rules go first when the cache would be too big
+    let rules = ruleList;
+    let size = rules.reduce((n, r) => n + r.length, head.length + custom.length);
+    let drop = 0;
+    while (size > EARLY_MAX_CHARS && drop < rules.length) size -= rules[drop++]!.length;
+    if (drop) rules = rules.slice(drop);
+    saveEarlyRules(ruleKey, rules);
+    const css = `${head}\n${rules.join('')}\n${custom}`;
     // "When the system is dark": the cached copy keeps the condition
-    saveEarlyTheme(get<string>('when') === 'system' ? `@media (prefers-color-scheme: dark){${cached}}` : cached);
+    saveEarlyTheme(get<string>('when') === 'system' ? `@media (prefers-color-scheme: dark){${css}}` : css);
   }, 600);
 }
 
 function remove(): void {
   dropEarlyTheme();
   styleEl?.remove();
-  styleEl = null;
+  customEl?.remove();
+  styleEl = customEl = null;
   delete document.documentElement.dataset.pfdSiteTheme;
   setSitePalette(null);
   applyKitTheme();
-}
-
-/** New rules appear as Fanbox renders new parts of the page: re-theme when the rule count moves. */
-function rescan(): void {
-  if (!styleEl || document.hidden) return;
-  if (sheetSignature(pageSheets(document)) !== signature) apply();
 }
 
 // ---- settings extras -----------------------------------------------------------------------
@@ -390,6 +473,10 @@ export const siteThemeModule: PfdModule = {
     const onScheme = () => apply();
     darkQuery?.addEventListener('change', onScheme);
     document.addEventListener('visibilitychange', rescan);
+    // Parts Fanbox renders later bring their styles: theme them before they are drawn
+    const observer = new MutationObserver(rescan);
+    observer.observe(document.documentElement, { childList: true, subtree: true });
+    ctx.onCleanup(() => observer.disconnect());
     ctx.onCleanup(() => {
       darkQuery?.removeEventListener('change', onScheme);
       document.removeEventListener('visibilitychange', rescan);

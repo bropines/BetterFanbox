@@ -319,6 +319,24 @@ export function sheetSignature(sheets: CSSStyleSheet[]): string {
   return `${sheets.length}:${total}`;
 }
 
+/** Theme rules of the sheets, one string per top-level rule (empty ones left out). */
+export function themeSheetRules(sheets: CSSStyleSheet[], opts: MapOptions, cache?: WeakMap<CSSRule, string>): string[] {
+  const out: string[] = [];
+  for (const sheet of sheets) {
+    let rules: CSSRuleList;
+    try {
+      rules = sheet.cssRules;
+    } catch {
+      continue;
+    }
+    for (const rule of Array.from(rules)) {
+      const themed = themeRule(rule as RuleLike, opts, cache);
+      if (themed) out.push(themed);
+    }
+  }
+  return out;
+}
+
 export function themeSheets(sheets: CSSStyleSheet[], opts: MapOptions, cache?: WeakMap<CSSRule, string>): string {
   let out = '';
   for (const sheet of sheets) {

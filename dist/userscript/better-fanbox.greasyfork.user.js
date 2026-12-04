@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            BetterFanbox
 // @namespace       https://github.com/bropines/BetterFanbox
-// @version         6.1.11
+// @version         6.1.13
 // @author          bropines (rework), xuejianxianzun (original)
 // @description     pixivFANBOX, better: download posts, images and files (one post, a creator, supported creators, a tag) as an archive or folders; site themes.
 // @description:ru  pixivFANBOX, только лучше: скачивание постов, картинок и файлов (пост, автор, поддерживаемые, тег) архивом или по папкам; темы сайта.
@@ -3540,6 +3540,22 @@
 			total += sheet.cssRules.length;
 		} catch {}
 		return `${sheets.length}:${total}`;
+	}
+	function themeSheetRules(sheets, opts, cache) {
+		const out = [];
+		for (const sheet of sheets) {
+			let rules;
+			try {
+				rules = sheet.cssRules;
+			} catch {
+				continue;
+			}
+			for (const rule of Array.from(rules)) {
+				const themed = themeRule(rule, opts, cache);
+				if (themed) out.push(themed);
+			}
+		}
+		return out;
 	}
 	function themeSheets(sheets, opts, cache) {
 		let out = "";
@@ -7303,7 +7319,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			el("div", {}, [
 				el("b", {}, ["BetterFanbox "]),
 				badge({
-					text: "6.1.11",
+					text: "6.1.13",
 					variant: "secondary"
 				}),
 				" ",
@@ -10491,10 +10507,11 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		}
 	};
 	var KEY = "pfd.earlyTheme";
+	var RULES_KEY = "pfd.earlyRules";
 	var EARLY_STYLE_ID = "pfd-site-theme-early";
 	function saveEarlyTheme(css) {
 		try {
-			if (css && css.length <= 15e5) localStorage.setItem(KEY, css);
+			if (css && css.length <= 8e5) localStorage.setItem(KEY, css);
 			else localStorage.removeItem(KEY);
 		} catch {}
 	}
@@ -10511,6 +10528,23 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 	}
 	function dropEarlyTheme() {
 		document.getElementById(EARLY_STYLE_ID)?.remove();
+	}
+	function loadEarlyRules(key) {
+		try {
+			const data = JSON.parse(localStorage.getItem(RULES_KEY) ?? "null");
+			return data?.key === key && Array.isArray(data.rules) ? data.rules.filter((r) => typeof r === "string") : [];
+		} catch {
+			return [];
+		}
+	}
+	function saveEarlyRules(key, rules) {
+		try {
+			if (rules) localStorage.setItem(RULES_KEY, JSON.stringify({
+				key,
+				rules
+			}));
+			else localStorage.removeItem(RULES_KEY);
+		} catch {}
 	}
 	var PRELOAD_STYLE_URL = "https://raw.githubusercontent.com/bropines/BetterFanbox/complex-rework/extras/pfd-preload.user.css";
 	var STYLUS_URL = "https://github.com/openstyles/stylus#readme";
@@ -10533,11 +10567,15 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 	var FILE_PREFIX = "file:";
 	var get = (key) => getModuleSetting(ID, key);
 	var styleEl = null;
+	var customEl = null;
 	var cache = new WeakMap();
 	var cacheKey = "";
 	var signature = "";
 	var imageData = "";
 	var darkQuery = typeof matchMedia === "function" ? matchMedia("(prefers-color-scheme: dark)") : null;
+	var known = new Set();
+	var ruleList = [];
+	var ruleKey = "";
 	function palette() {
 		const preset = get("preset");
 		const found = PRESETS.find((p) => p.id === preset);
@@ -10564,7 +10602,21 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 	function active() {
 		return get("when") !== "system" || !!darkQuery?.matches;
 	}
-	function buildThemeCss(useCache = true) {
+	function mapOptions() {
+		return {
+			dark: isDarkPalette(palette()),
+			accent: get("accent") !== "keep"
+		};
+	}
+	function useKey(opts) {
+		const key = `${opts.dark}|${opts.accent}`;
+		if (key !== cacheKey) {
+			cache = new WeakMap();
+			cacheKey = key;
+		}
+		return key;
+	}
+	function themeHead(withBackdrop = true) {
 		const base = palette();
 		const backdrop = backdropCss({
 			kind: get("backdrop"),
@@ -10572,69 +10624,115 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			blur: get("backdropBlur"),
 			dim: get("backdropDim")
 		});
-		const opts = {
-			dark: isDarkPalette(base),
-			accent: get("accent") !== "keep"
-		};
-		const key = `${opts.dark}|${opts.accent}`;
-		if (key !== cacheKey) {
-			cache = new WeakMap();
-			cacheKey = key;
-		}
-		const sheets = pageSheets(document);
-		signature = sheetSignature(sheets);
 		return [
 			paletteVars(base, {
 				backdrop: !!backdrop,
 				surfaceOpacity: get("surfaceOpacity")
 			}),
 			BASE_CSS,
-			opts.dark ? DARK_EXTRA_CSS : "",
-			backdrop,
-			themeSheets(sheets, opts, useCache ? cache : void 0),
+			isDarkPalette(base) ? DARK_EXTRA_CSS : "",
+			withBackdrop ? backdrop : ""
+		].join("\n");
+	}
+	function buildThemeCss(useCache = true) {
+		const opts = mapOptions();
+		useKey(opts);
+		return [
+			themeHead(),
+			themeSheets(pageSheets(document), opts, useCache ? cache : void 0),
 			get("customCss")
 		].join("\n");
+	}
+	function collectRules() {
+		const opts = mapOptions();
+		const key = useKey(opts);
+		if (key !== ruleKey) {
+			const seed = loadEarlyRules(key);
+			ruleList = seed;
+			known = new Set(seed);
+			ruleKey = key;
+		}
+		const sheets = pageSheets(document);
+		signature = sheetSignature(sheets);
+		const added = [];
+		for (const rule of themeSheetRules(sheets, opts, cache)) {
+			if (known.has(rule)) continue;
+			known.add(rule);
+			ruleList.push(rule);
+			added.push(rule);
+		}
+		return added;
+	}
+	function ensureStyles() {
+		const parent = document.head ?? document.documentElement;
+		if (!styleEl || !styleEl.isConnected) {
+			styleEl = document.createElement("style");
+			styleEl.id = STYLE_ID;
+			styleEl.dataset.pfd = "";
+			parent.append(styleEl);
+		}
+		if (!customEl || !customEl.isConnected) {
+			customEl = document.createElement("style");
+			customEl.id = `${STYLE_ID}-custom`;
+			customEl.dataset.pfd = "";
+		}
+		styleEl.after(customEl);
 	}
 	function apply() {
 		if (!active()) {
 			remove();
 			return;
 		}
-		if (!styleEl || !styleEl.isConnected) {
-			styleEl = document.createElement("style");
-			styleEl.id = STYLE_ID;
-			styleEl.dataset.pfd = "";
-			(document.head ?? document.documentElement).append(styleEl);
-		}
-		const css = buildThemeCss();
-		styleEl.textContent = css;
+		ensureStyles();
+		collectRules();
+		styleEl.textContent = `${themeHead()}\n${ruleList.join("")}`;
+		customEl.textContent = get("customCss");
 		dropEarlyTheme();
-		cacheEarly(css);
+		cacheEarly();
 		const base = palette();
 		document.documentElement.dataset.pfdSiteTheme = isDarkPalette(base) ? "dark" : "light";
 		setSitePalette(base);
 		applyKitTheme();
 	}
+	function rescan() {
+		if (!styleEl?.isConnected) return;
+		if (sheetSignature(pageSheets(document)) === signature) return;
+		const added = collectRules();
+		if (!added.length) return;
+		const sheet = styleEl.sheet;
+		if (!sheet) return apply();
+		for (const rule of added) try {
+			sheet.insertRule(rule, sheet.cssRules.length);
+		} catch {
+			return apply();
+		}
+		cacheEarly();
+	}
 	var cacheTimer = 0;
-	function cacheEarly(css) {
+	function cacheEarly() {
 		clearTimeout(cacheTimer);
 		cacheTimer = window.setTimeout(() => {
-			let cached = css;
-			if (cached.length > 15e5) cached = buildThemeCss().replace(/html::before{[^}]*}/, "");
-			saveEarlyTheme(get("when") === "system" ? `@media (prefers-color-scheme: dark){${cached}}` : cached);
+			let head = themeHead();
+			const custom = get("customCss");
+			if (head.length > 2e5) head = themeHead(false);
+			let rules = ruleList;
+			let size = rules.reduce((n, r) => n + r.length, head.length + custom.length);
+			let drop = 0;
+			while (size > 8e5 && drop < rules.length) size -= rules[drop++].length;
+			if (drop) rules = rules.slice(drop);
+			saveEarlyRules(ruleKey, rules);
+			const css = `${head}\n${rules.join("")}\n${custom}`;
+			saveEarlyTheme(get("when") === "system" ? `@media (prefers-color-scheme: dark){${css}}` : css);
 		}, 600);
 	}
 	function remove() {
 		dropEarlyTheme();
 		styleEl?.remove();
-		styleEl = null;
+		customEl?.remove();
+		styleEl = customEl = null;
 		delete document.documentElement.dataset.pfdSiteTheme;
 		setSitePalette(null);
 		applyKitTheme();
-	}
-	function rescan() {
-		if (!styleEl || document.hidden) return;
-		if (sheetSignature(pageSheets(document)) !== signature) apply();
 	}
 	async function readPicture(file) {
 		const bitmap = await createImageBitmap(file);
@@ -10972,6 +11070,12 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			const onScheme = () => apply();
 			darkQuery?.addEventListener("change", onScheme);
 			document.addEventListener("visibilitychange", rescan);
+			const observer = new MutationObserver(rescan);
+			observer.observe(document.documentElement, {
+				childList: true,
+				subtree: true
+			});
+			ctx.onCleanup(() => observer.disconnect());
 			ctx.onCleanup(() => {
 				darkQuery?.removeEventListener("change", onScheme);
 				document.removeEventListener("visibilitychange", rescan);
@@ -11053,8 +11157,8 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			setup() {
 				const storage = getPlatform().storage;
 				storage.get(SEEN_KEY).then((seen) => {
-					if (seen === "6.1.11") return;
-					storage.set(SEEN_KEY, "6.1.11");
+					if (seen === "6.1.13") return;
+					storage.set(SEEN_KEY, "6.1.13");
 					if (!seen) toast({
 						title: t("welcome.title"),
 						description: t("welcome.text"),
@@ -11065,7 +11169,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 						}
 					});
 					else toast({
-						title: t("welcome.updated", { version: "6.1.11" }),
+						title: t("welcome.updated", { version: "6.1.13" }),
 						duration: 1e4,
 						link: {
 							label: t("welcome.whatsNew"),

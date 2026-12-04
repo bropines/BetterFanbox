@@ -4,9 +4,10 @@
 // site's localStorage, which can be read synchronously, and boot() puts it on the page first thing.
 // The real theme replaces it once it mounts; with the theme off the cache is gone.
 const KEY = 'pfd.earlyTheme';
+const RULES_KEY = 'pfd.earlyRules';
 export const EARLY_STYLE_ID = 'pfd-site-theme-early';
 /** Bigger themes (a picked backdrop picture) are cached without the picture. */
-export const EARLY_MAX_CHARS = 1_500_000;
+export const EARLY_MAX_CHARS = 800_000;
 
 /** The CSS to cache, or null to forget it. */
 export function saveEarlyTheme(css: string | null): void {
@@ -35,4 +36,23 @@ export function paintEarlyTheme(): void {
 
 export function dropEarlyTheme(): void {
   document.getElementById(EARLY_STYLE_ID)?.remove();
+}
+
+/** The theme rules seen on earlier visits, for a brightness and accent choice ("true|true"). */
+export function loadEarlyRules(key: string): string[] {
+  try {
+    const data = JSON.parse(localStorage.getItem(RULES_KEY) ?? 'null') as { key?: string; rules?: unknown } | null;
+    return data?.key === key && Array.isArray(data.rules) ? data.rules.filter((r): r is string => typeof r === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveEarlyRules(key: string, rules: string[] | null): void {
+  try {
+    if (rules) localStorage.setItem(RULES_KEY, JSON.stringify({ key, rules }));
+    else localStorage.removeItem(RULES_KEY);
+  } catch {
+    // Storage full or blocked: the next visit starts with this page's rules only
+  }
 }
