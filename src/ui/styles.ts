@@ -138,6 +138,16 @@ export const appStyles = String.raw`
 .pfd-set__color { width: 44px !important; height: 30px; padding: 2px !important; cursor: pointer; }
 .pfd-set__code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; tab-size: 2; }
 .pfd-row--wrap { flex-wrap: wrap; }
+.pfd-saved { display: flex; flex-direction: column; gap: 4px; }
+.pfd-saved__row { display: flex; align-items: center; gap: 4px; }
+.pfd-saved__use { flex: 1; min-width: 0; text-align: left; display: flex; flex-direction: column; gap: 1px; padding: 6px 8px; border-radius: var(--pfd-radius);
+  border: 1px solid var(--pfd-border); background: transparent; color: inherit; font: 12px ui-monospace, Consolas, monospace; cursor: pointer; }
+.pfd-saved__use:hover { background: var(--pfd-secondary); }
+.pfd-saved__use span, .pfd-saved__use small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pfd-saved__use small { color: var(--pfd-muted-foreground); }
+.pfd-days { display: flex; flex-direction: column; gap: 2px; font-size: 12px; max-height: 180px; overflow: auto; }
+.pfd-days__head { font-weight: 600; margin-bottom: 4px; }
+.pfd-days__row { display: flex; justify-content: space-between; color: var(--pfd-muted-foreground); font-variant-numeric: tabular-nums; }
 .pfd-set__control .pfd-ui-select { min-width: 150px; }
 .pfd-set__unit { font-size: 12px; color: var(--pfd-muted-foreground); }
 .pfd-set[data-advanced] .pfd-set__label::after { content: attr(data-advanced); margin-left: 8px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--pfd-warning); }

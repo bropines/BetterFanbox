@@ -74,6 +74,7 @@ export const downloadModule: PfdModule = {
       options: [
         { value: 'uniquify', label: 'Keep both (add a number)' },
         { value: 'overwrite', label: 'Overwrite' },
+        { value: 'prompt', label: 'Ask every time' },
       ],
     },
     { key: 'threads', type: 'number', default: 2, min: 1, max: 3, label: 'Parallel file downloads', hint: 'Files come from the CDN; at most 3.' },

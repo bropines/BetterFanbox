@@ -4,7 +4,9 @@ import { LANG_SETTING, LANGUAGES, reloadLanguage } from '../i18n';
 import { FILE_TYPE_NAMES } from '../services/filters';
 import { DEFAULT_FILE_TEMPLATE, DEFAULT_IMAGE_TEMPLATE } from '../services/naming';
 import { loadHistory } from '../services/history';
-import { loadLimits } from '../services/limits';
+import { dailyHistory, loadLimits } from '../services/limits';
+import { formatBytes, t } from '../i18n';
+import { el } from '../utils/dom';
 import { setKitTheme, type KitTheme } from '../ui/kit';
 import { setMotionPreference } from '../ui/motion';
 import { mountUi, refreshPanel } from '../ui/panel';
@@ -206,6 +208,8 @@ export const namingModule: PfdModule = {
     { key: 'dateFormat', type: 'text', default: 'YYYY-MM-DD', label: 'Date format', hint: 'YYYY MM DD hh mm ss' },
     { key: 'zeroPadding', type: 'boolean', default: false, label: 'Pad numbers with zeros' },
     { key: 'zeroPaddingLength', type: 'number', default: 3, min: 2, max: 9, label: 'Digits', visibleIf: (get) => get('zeroPadding') === true },
+    // Saved template pairs, JSON [image, file] each; edited through the list under the settings
+    { key: 'saved', type: 'list', default: [], label: 'Saved templates', visibleIf: () => false },
   ],
 };
 
@@ -233,6 +237,22 @@ export const limitsModule: PfdModule = {
   section: 'download',
   pages: 'any',
   settings: [{ key: 'dailyGiB', type: 'number', default: 10, min: 1, max: 1000, unit: 'GiB', label: 'Limit per day' }],
+  settingsExtra: () => {
+    // Downloaded per day over the last 30 days
+    const list = el('div', { className: 'pfd-days' });
+    void dailyHistory().then((rows) => {
+      if (!rows.length) {
+        list.append(el('div', { className: 'pfd-set__hint' }, [t('limits.noHistory')]));
+        return;
+      }
+      const total = rows.reduce((sum, r) => sum + r.bytes, 0);
+      list.append(
+        el('div', { className: 'pfd-days__head' }, [t('limits.history', { total: formatBytes(total) })]),
+        ...rows.map((r) => el('div', { className: 'pfd-days__row' }, [el('span', {}, [r.date]), el('span', {}, [formatBytes(r.bytes)])])),
+      );
+    });
+    return el('div', { className: 'pfd-set pfd-set--stack' }, [list]);
+  },
   setup() {
     void loadLimits();
   },

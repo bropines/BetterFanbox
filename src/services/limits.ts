@@ -17,6 +17,14 @@ export async function loadLimits(): Promise<void> {
   days = stored && typeof stored === 'object' ? stored : {};
 }
 
+/** Bytes per day, newest first (up to 30 days). */
+export async function dailyHistory(): Promise<Array<{ date: string; bytes: number }>> {
+  await loadLimits();
+  return Object.entries(days!)
+    .map(([date, bytes]) => ({ date, bytes }))
+    .sort((a, b) => b.date.localeCompare(a.date));
+}
+
 export function bytesToday(): number {
   return days?.[today()] ?? 0;
 }

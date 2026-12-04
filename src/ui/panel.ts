@@ -1,5 +1,5 @@
 import { actionEvents, actionsFor, type PanelAction } from '../app/actions';
-import { clearFinishedJob, currentJob, defaultMode, isBusy, jobEvents } from '../app/jobs';
+import { clearFinishedJob, currentJob, defaultMode, isBusy, jobEvents, retryFailed, saveFailedList } from '../app/jobs';
 import { getModuleSetting, isModuleEnabled, setModuleSetting } from '../core/registry';
 import { getCurrentPage } from '../core/registry';
 import { onPageChange } from '../core/router';
@@ -195,6 +195,20 @@ class JobView {
       nodes.push(actionButton({ label: t('job.pause'), icon: 'pause', variant: 'secondary', onClick: () => job.pause() }));
       nodes.push(actionButton({ label: t('job.stop'), icon: 'x', variant: 'outline', onClick: () => job.stop() }));
     } else {
+      if (job.failedItems.length) {
+        nodes.push(
+          actionButton({
+            label: t('job.retryFailed', { count: job.failedItems.length }),
+            icon: 'refresh-cw',
+            onClick: async () => {
+              clearFinishedJob();
+              await retryFailed(job);
+            },
+          }),
+        );
+        const list = button({ icon: 'file', variant: 'ghost', size: 'icon', ariaLabel: t('job.saveFailedList'), onClick: () => saveFailedList(job) });
+        nodes.push(tooltip(list, { text: t('job.saveFailedList') }));
+      }
       nodes.push(
         actionButton({
           label: t('job.close'),

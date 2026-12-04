@@ -7,7 +7,7 @@ export interface DownloadMessage {
   url?: string;
   blob?: Blob;
   filename: string;
-  conflict: 'uniquify' | 'overwrite';
+  conflict: 'uniquify' | 'overwrite' | 'prompt';
 }
 
 export interface CancelMessage {

@@ -185,4 +185,26 @@ describe('job pipeline', () => {
     expect(zips.length).toBeGreaterThan(1);
     expect(zips[0]).toBe('task (part 1).zip');
   });
+
+  it('keeps files that failed and can run just those again', async () => {
+    let fail = true;
+    setPlatform(
+      memoryPlatform({
+        download: async (r: DownloadRequest) =>
+          fail && r.filename.endsWith('/1.png') ? { ok: false, error: 'boom' } : (saved.push(r.filename), { ok: true }),
+      }),
+    );
+    const { api } = fakeApi();
+    const queue = { concurrency: () => 2, interval: () => 0, conflict: () => 'uniquify' as const, maxAttempts: 1 };
+    const first = new Job({ kind: 'creator', creatorId: 'artist' }, 'test', env(api, { queue }));
+    const state = await runToEnd(first);
+    expect(state.files.failed).toBeGreaterThan(0);
+    expect(first.failedItems.map((f) => f.error)).toContain('boom');
+    fail = false;
+    saved = [];
+    const retry = new Job({ kind: 'items', items: first.failedItems.map((f) => f.item) }, 'retry', env(api, { queue }));
+    const again = await runToEnd(retry);
+    expect(again.files.done).toBe(first.failedItems.length);
+    expect(saved).toEqual(first.failedItems.map((f) => f.item.filename));
+  });
 });

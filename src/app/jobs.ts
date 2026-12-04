@@ -1,6 +1,6 @@
 import { getModuleSetting, isModuleEnabled } from '../core/registry';
 import { getLanguage, t } from '../i18n';
-import { getPlatform } from '../platform';
+import { getPlatform, type ConflictAction } from '../platform';
 import { OPEN_FILE_FILTER, OPEN_POST_FILTER, FILE_TYPE_NAMES, splitWords, type FileFilter, type PostFilter } from '../services/filters';
 import { DEFAULT_FILE_TEMPLATE, DEFAULT_IMAGE_TEMPLATE } from '../services/naming';
 import { canStreamArchive, pickArchiveFile } from '../services/archive';
@@ -145,7 +145,7 @@ export function buildEnv(options: StartOptions = {}, label = ''): JobEnv {
     queue: {
       concurrency: () => getModuleSetting<number>('download', 'threads'),
       interval: () => getModuleSetting<number>('download', 'downloadInterval') * 1000,
-      conflict: () => getModuleSetting<'uniquify' | 'overwrite'>('download', 'conflict'),
+      conflict: () => getModuleSetting<ConflictAction>('download', 'conflict'),
       gate: () => {
         const limit = dailyLimitBytes();
         return limit !== null && bytesToday() >= limit ? t('limits.reached') : null;
@@ -175,6 +175,23 @@ export async function startJob(source: JobSource, label: string, options: StartO
   jobEvents.emit('job', job);
   void job.run();
   return job;
+}
+
+/** Runs the failed files of a finished task again, saved the same way. */
+export function retryFailed(job: Job): Promise<Job | null | 'cancelled'> {
+  const items = job.failedItems.map((f) => f.item);
+  return startJob({ kind: 'items', items }, t('label.retry', { label: job.label }), {
+    mode: job.downloadMode ?? defaultMode(),
+    dedup: false,
+  });
+}
+
+/** A text file listing the failed files: name, address, error. */
+export function saveFailedList(job: Job): void {
+  const lines = job.failedItems.flatMap(({ item, error }) => [item.filename, item.url ?? '', error, '']);
+  const blob = new Blob([[job.label, '', ...lines].join('\r\n')], { type: 'text/plain;charset=utf-8' });
+  const stamp = new Date().toISOString().slice(0, 16).replace(/[T:]/g, '-');
+  void getPlatform().download({ blob, filename: `fanbox/failed ${stamp}.txt`, conflict: 'uniquify' });
 }
 
 export function clearFinishedJob(): void {

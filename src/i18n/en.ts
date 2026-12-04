@@ -51,6 +51,7 @@ export const en = {
   'label.supporting': 'Supporting feed',
   'label.following': 'Followed creators',
   'label.selection': '{count, plural, one{# selected post} other{# selected posts}}',
+  'label.retry': '{label}: failed files again',
 
   'select.card': 'Select post',
   'select.count': '{count, plural, one{# post} other{# posts}}',
@@ -76,6 +77,8 @@ export const en = {
   'job.stop': 'Stop',
   'job.pause': 'Pause',
   'job.close': 'Close',
+  'job.retryFailed': 'Retry failed ({count})',
+  'job.saveFailedList': 'Save the list of failed files',
   'job.started': 'Started: {label}',
   'job.rateLimited': 'Fanbox is limiting requests; waiting {seconds} s.',
   'job.crawlFailed': 'Could not read the posts: {error}',
@@ -106,6 +109,8 @@ export const en = {
   'text.source': 'Source',
   'text.restricted': 'This post is for a higher plan; its text is not available.',
 
+  'limits.history': 'Last 30 days: {total}',
+  'limits.noHistory': 'Nothing downloaded in the last 30 days.',
   'limits.reached': 'Daily download limit reached. Downloads continue tomorrow, or raise the limit in the settings.',
 
   'resume.title': 'A download was interrupted',
@@ -148,6 +153,11 @@ export const en = {
 
   'naming.tokens': 'Tokens',
   'naming.tokensHint': 'Click a token to copy it.',
+  'naming.saved': 'Saved templates',
+  'naming.saveCurrent': 'Save the current templates',
+  'naming.useSaved': 'Use these templates',
+  'naming.deleteSaved': 'Delete',
+  'naming.noSaved': 'None yet.',
   'naming.preview': 'Preview',
   'naming.copied': 'Copied {token}',
   'naming.sampleTitle': 'Summer illustration',
@@ -195,6 +205,12 @@ export const en = {
   'unit.JPY': 'JPY',
   'unit.px': 'px',
   'unit.%': '%',
+
+  'welcome.title': 'Fanbox Downloader is ready',
+  'welcome.text': 'The button at the bottom right (Alt+X) opens the panel with downloads for the current page. Settings hold palettes for the site, too.',
+  'welcome.open': 'Open the panel',
+  'welcome.updated': 'Fanbox Downloader updated to {version}',
+  'welcome.whatsNew': 'What is new',
 
   'theme.pickPicture': 'Picture from a file…',
   'theme.pictureFailed': 'Could not read the picture',

@@ -148,7 +148,66 @@ function moduleGroup(m: PfdModule, rerender: () => void, extra?: () => HTMLEleme
 
 // ---- special blocks --------------------------------------------------------------------------
 
-function namingExtra(): HTMLElement {
+/** Saved template pairs: apply one, delete one, save the current pair. */
+function savedTemplates(rerender: () => void): HTMLElement {
+  const read = () =>
+    getModuleSetting<string[]>('naming', 'saved')
+      .map((entry) => {
+        try {
+          const [image, file] = JSON.parse(entry) as [string, string];
+          return typeof image === 'string' && typeof file === 'string' ? { image, file, entry } : null;
+        } catch {
+          return null;
+        }
+      })
+      .filter((x): x is { image: string; file: string; entry: string } => !!x);
+  const list = el('div', { className: 'pfd-saved' });
+  const fill = () => {
+    const items = read();
+    list.replaceChildren(
+      ...items.map(({ image, file, entry }) => {
+        const use = el('button', { type: 'button', className: 'pfd-saved__use', title: t('naming.useSaved') }, [
+          el('span', {}, [image]),
+          image !== file ? el('small', {}, [file]) : null,
+        ]);
+        use.addEventListener('click', () => {
+          setModuleSetting('naming', 'imageTemplate', image);
+          setModuleSetting('naming', 'fileTemplate', file);
+          rerender();
+        });
+        const del = button({
+          icon: 'x',
+          variant: 'ghost',
+          size: 'icon',
+          ariaLabel: t('naming.deleteSaved'),
+          onClick: () => {
+            setModuleSetting('naming', 'saved', getModuleSetting<string[]>('naming', 'saved').filter((e) => e !== entry));
+            fill();
+          },
+        });
+        return el('div', { className: 'pfd-saved__row' }, [use, del]);
+      }),
+    );
+    if (!items.length) list.append(el('div', { className: 'pfd-set__hint' }, [t('naming.noSaved')]));
+  };
+  fill();
+  const save = button({
+    icon: 'plus',
+    variant: 'outline',
+    size: 'sm',
+    label: t('naming.saveCurrent'),
+    onClick: () => {
+      const naming = namingFromSettings();
+      const entry = JSON.stringify([naming.image, naming.file]);
+      const saved = getModuleSetting<string[]>('naming', 'saved');
+      if (!saved.includes(entry)) setModuleSetting('naming', 'saved', [...saved, entry].slice(-20));
+      fill();
+    },
+  });
+  return el('div', { className: 'pfd-set pfd-set--stack' }, [el('div', { className: 'pfd-set__label' }, [t('naming.saved')]), list, el('div', {}, [save])]);
+}
+
+function namingExtra(rerender: () => void): HTMLElement {
   const preview = el('div', { className: 'pfd-preview' });
   const sample = (ext: string, name: string, index: number) => {
     const naming = namingFromSettings();
@@ -206,6 +265,7 @@ function namingExtra(): HTMLElement {
     chips,
     el('div', { className: 'pfd-set__label' }, [t('naming.preview')]),
     preview,
+    savedTemplates(rerender),
   ]);
   // Detach the listener when the dialog closes (the node leaves the DOM)
   new MutationObserver((_, obs) => {
@@ -383,7 +443,7 @@ function modulesTab(rerender: () => void): HTMLElement {
 function sectionContent(section: SectionId, rerender: () => void): HTMLElement {
   const root = el('div', {});
   for (const m of getModules().filter((x) => x.section === section)) {
-    const extra = m.id === 'naming' ? namingExtra : m.id === 'history' ? historyExtra : m.settingsExtra ? () => m.settingsExtra!(rerender) : undefined;
+    const extra = m.id === 'naming' ? () => namingExtra(rerender) : m.id === 'history' ? historyExtra : m.settingsExtra ? () => m.settingsExtra!(rerender) : undefined;
     root.append(moduleGroup(m, rerender, extra));
   }
   return root;
@@ -395,7 +455,7 @@ function searchResults(query: string, rerender: () => void): HTMLElement {
   for (const m of getModules()) {
     const name = modName(m);
     const hits = (m.settings ?? []).filter(
-      (s) => (!s.advanced || showAdvanced()) && `${setLabel(m, s)} ${setHint(m, s)} ${name}`.toLowerCase().includes(q),
+      (s) => visible(m, s) && `${setLabel(m, s)} ${setHint(m, s)} ${name}`.toLowerCase().includes(q),
     );
     const moduleHit = `${name} ${modDesc(m)}`.toLowerCase().includes(q);
     if (!hits.length && !moduleHit) continue;

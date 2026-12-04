@@ -3,7 +3,7 @@
  * only to this interface (`getPlatform()`), never to `chrome.*` or `GM_*` directly.
  */
 
-export type ConflictAction = 'uniquify' | 'overwrite';
+export type ConflictAction = 'uniquify' | 'overwrite' | 'prompt';
 
 export interface DownloadRequest {
   /** Remote file (downloads.fanbox.cc, pixiv.pximg.net). */

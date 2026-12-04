@@ -22,6 +22,7 @@ import {
 import { fanCardModule, notifyModule, resumeModule } from './extras';
 import { selectionModule } from './selection';
 import { siteThemeModule } from './theme';
+import { unifiedUrlModule, welcomeModule } from './qol';
 
 /** Every module, in the order they set up (core first: it mounts the dock). */
 export const MODULES: PfdModule[] = [
@@ -45,6 +46,8 @@ export const MODULES: PfdModule[] = [
   fanCardModule,
   notifyModule,
   siteThemeModule,
+  unifiedUrlModule,
+  welcomeModule,
 ];
 
 export function registerAllModules(): void {

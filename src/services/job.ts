@@ -26,7 +26,9 @@ export type JobSource =
   | { kind: 'creator'; creatorId: string }
   | { kind: 'supporting' }
   | { kind: 'following' }
-  | { kind: 'tag'; creatorId: string; tag: string };
+  | { kind: 'tag'; creatorId: string; tag: string }
+  /** Files left over from another task (retrying failed ones): no crawl. */
+  | { kind: 'items'; items: DownloadItem[] };
 
 export interface JobEnv {
   api: FanboxApi;
@@ -123,6 +125,8 @@ export class Job extends Emitter<JobEvents> {
     finishedAt: 0,
   };
   readonly activity: ActivityItem[] = [];
+  /** Files that failed after every attempt, for "retry failed" and the error list. */
+  readonly failedItems: Array<{ item: DownloadItem; error: string }> = [];
   readonly queue: DownloadQueue;
   private readonly controller = new AbortController();
   private readonly tracks = new Map<string, PostTrack>();
@@ -348,7 +352,7 @@ export class Job extends Emitter<JobEvents> {
   private settleTrack(postId: string, track: PostTrack): void {
     if (track.left > 0 || track.uncommitted > 0) return;
     this.tracks.delete(postId);
-    if (!track.failed && this.env.recordHistory) recordPost(postId, track.updated);
+    if (!track.failed && this.env.recordHistory && track.updated) recordPost(postId, track.updated);
   }
 
   // ---- crawl ---------------------------------------------------------------------------------
@@ -370,6 +374,20 @@ export class Job extends Emitter<JobEvents> {
       case 'creator':
         await this.crawlCreator(source.creatorId);
         break;
+      case 'items': {
+        const byPost = new Map<string, DownloadItem[]>();
+        for (const item of source.items) byPost.set(item.postId, [...(byPost.get(item.postId) ?? []), item]);
+        for (const [postId, items] of byPost) {
+          // No post body here: a stand-in with an empty update time, so no post is marked finished
+          const post = { id: postId, title: items[0]!.filename.split('/').slice(-2, -1)[0] ?? postId, updatedDatetime: '' } as PostBody;
+          if (this.mode) this.queueGroup({ post, items }, false, true);
+          else {
+            this.collected.push({ post, items });
+            this.state.files.total += items.length;
+          }
+        }
+        break;
+      }
       case 'supporting': {
         let next: string | null = null;
         do {
@@ -555,9 +573,9 @@ export class Job extends Emitter<JobEvents> {
   }
 
   /** listed: the files were already counted when the post was listed (collect mode). */
-  private queueGroup({ post, items }: PostGroup, listed = false): void {
+  private queueGroup({ post, items }: PostGroup, listed = false, ready = false): void {
     let queued = items;
-    if (this.mode === 'files' && this.env.zipPerPost && items.length > 1) {
+    if (!ready && this.mode === 'files' && this.env.zipPerPost && items.length > 1) {
       const folder = commonFolder(items.map((i) => i.filename)) || post.id;
       queued = [
         {
@@ -594,6 +612,7 @@ export class Job extends Emitter<JobEvents> {
     } else if (outcome === 'skipped') files.skipped++;
     else if (outcome === 'failed') {
       files.failed++;
+      this.failedItems.push({ item, error: error ?? '' });
       this.log('error', t('job.fileFailed', { name: item.filename.split('/').pop() ?? item.filename, error: error ?? '' }));
     }
 
