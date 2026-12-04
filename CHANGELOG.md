@@ -16,6 +16,9 @@ export (`[{url}]`) can be imported.
   rate-limit countdown and an activity feed. Settings dialog with tabs, search and a live file name preview.
 - Checkboxes on post cards with Shift (range) and Ctrl selection; download the selection.
 - Download by tag; "only new posts" for creators.
+- "Which posts" in the panel: all, a date range (week / month / 3 months / year presets), an ID range or the
+  newest N. A date range stops paging at the first page older than the range. "Only list" shows the found
+  posts with checkboxes and search before anything downloads, and saves the list as JSON.
 - Post text as TXT or a standalone HTML page; comments into the text file (optional).
 - Resume an interrupted task; desktop notification and progress in the tab title.
 - One ZIP per post where the download method cannot make folders.

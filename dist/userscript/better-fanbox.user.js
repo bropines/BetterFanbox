@@ -157,7 +157,7 @@ ${d.length?`<section class="comments"><h3>${W(r.comments)}</h3><ul>${Ma(d)}</ul>
 .pfd-w-act__label { position: relative; z-index: 1; }
 .pfd-w-hold__fill { position: absolute; inset: 0; background: color-mix(in srgb, var(--pfd-danger) 55%, transparent); transform: scaleX(0); transform-origin: left; }
 .pfd-row { display: flex; gap: 8px; flex-wrap: wrap; }
-.pfd-row > .pfd-w-act { flex: 1; }
+.pfd-row > .pfd-w-act { flex: 1 1 auto; }
 
 /* ---- task ---- */
 .pfd-job { display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: calc(var(--pfd-radius) + 2px); border: 1px solid var(--pfd-border); background: var(--pfd-card); }
