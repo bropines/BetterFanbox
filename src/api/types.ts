@@ -29,6 +29,8 @@ export interface PostListItem {
   commentCount: number;
   /** true: the viewer's plan does not unlock it (post.info would return body: null). */
   isRestricted: boolean;
+  /** Pinned by the creator: creator lists put it first, whatever its date. */
+  isPinned?: boolean;
   user: FanboxUser;
   creatorId: string;
   hasAdultContent: boolean;

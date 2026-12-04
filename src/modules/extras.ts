@@ -28,9 +28,22 @@ interface ResumeRecord {
   excluded?: string[];
 }
 
-/** List items without the excerpt (the only long field), to keep the stored list small. */
+/** List items with only what reading and naming need, to keep the stored list small. */
 function slim(items: PostListItem[]): PostListItem[] {
-  return items.map(({ excerpt: _excerpt, ...rest }) => rest);
+  return items.map((i) => ({
+    id: i.id,
+    title: i.title,
+    feeRequired: i.feeRequired,
+    publishedDatetime: i.publishedDatetime,
+    updatedDatetime: i.updatedDatetime,
+    tags: i.tags,
+    commentCount: i.commentCount,
+    isRestricted: i.isRestricted,
+    user: { userId: i.user?.userId, name: i.user?.name } as PostListItem['user'],
+    creatorId: i.creatorId,
+    hasAdultContent: i.hasAdultContent,
+    cover: i.cover ?? null,
+  }));
 }
 
 /**

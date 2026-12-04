@@ -157,7 +157,8 @@ class JobView {
       this.line.replaceChildren(el('span', {}, [scan]), el('span', {}, [filesText || formatBytes(files.bytes)]));
     } else {
       setProgress(this.bar, total ? (handled / total) * 100 : state.crawlDone ? 100 : null);
-      this.line.replaceChildren(el('span', {}, [filesText || t('job.looking')]), el('span', {}, [formatBytes(files.bytes)]));
+      const idle = this.job.downloadMode === null ? t('job.listedPosts', { count: this.job.listed.length }) : finished ? '' : t('job.looking');
+      this.line.replaceChildren(el('span', {}, [filesText || idle]), el('span', {}, [formatBytes(files.bytes)]));
     }
     const creator = c.creatorsTotal && !state.crawlDone ? t('job.scanCreator', { n: c.creators, total: c.creatorsTotal, name: c.creatorName }) : '';
     this.current.textContent = finished ? '' : [creator, state.current].filter(Boolean).join(' · ');

@@ -167,6 +167,8 @@ export class Job extends Emitter<JobEvents> {
   private readonly excluded = new Set<string>();
   /** Posts taken from the current list (for the newest-N limit). */
   private taken = 0;
+  /** Pinned posts held back from the newest-N count until their date is compared. */
+  private heldPinned: PostListItem[] = [];
 
   constructor(
     readonly source: JobSource,
@@ -574,6 +576,7 @@ export class Job extends Emitter<JobEvents> {
     }
     // The newest-N limit counts per creator
     this.taken = 0;
+    this.heldPinned = [];
     this.state.crawl.pagesTotal += urls.length;
     this.changed();
     const found: PostListItem[] = [];
@@ -587,7 +590,19 @@ export class Job extends Emitter<JobEvents> {
       // Lists are newest first: a page where everything is known means the rest is known too
       if (stop || (this.env.onlyNew && allKnown)) break;
     }
-    await this.takeListed(found);
+    await this.takeListed(this.withPinned(found));
+  }
+
+  /** A pinned post counts among the newest N only when its date puts it there. */
+  private withPinned(found: PostListItem[]): PostListItem[] {
+    const limit = this.env.scope?.limit ?? 0;
+    if (!this.heldPinned.length) return found;
+    const all = [...this.heldPinned, ...found];
+    this.heldPinned = [];
+    if (!limit) return all;
+    const time = (i: PostListItem) => Date.parse(i.publishedDatetime) || 0;
+    const keep = new Set([...all].sort((a, b) => time(b) - time(a)).slice(0, limit).map((i) => i.id));
+    return all.filter((i) => keep.has(i.id));
   }
 
   /** Listed posts: kept for the user to pick from ("only list"), or read right away. */
@@ -634,12 +649,18 @@ export class Job extends Emitter<JobEvents> {
         this.state.posts.skippedFilter++;
         continue;
       }
-      this.taken++;
       if (this.env.onlyNew && isPostDone(item.id, item.updatedDatetime)) {
+        this.taken += item.isPinned ? 0 : 1;
         this.state.posts.skippedKnown++;
         known++;
         continue;
       }
+      if (item.isPinned && scope.limit) {
+        // Creator lists put a pinned post first: compare its date once the newest N are known
+        this.heldPinned.push(item);
+        continue;
+      }
+      this.taken++;
       accepted.push(item);
     }
     return {

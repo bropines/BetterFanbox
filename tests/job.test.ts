@@ -228,6 +228,29 @@ describe('job pipeline', () => {
     expect(state.files.done).toBe(1);
   });
 
+  it('a pinned old post at the top does not count among the newest N', async () => {
+    const pinned = listItem('1', { id: '9', title: 'Pinned', isPinned: true });
+    const pages: Record<string, PostListItem[]> = { page1: [pinned, listItem('3'), listItem('2')] };
+    const api = {
+      creatorListUrls: async () => ['page1'],
+      creatorList: async (url: string) => pages[url]!,
+    } as unknown as FanboxApi;
+    const job = new Job({ kind: 'creator', creatorId: 'artist' }, 'test', env(api, { mode: 'collect', scope: { ...ALL_POSTS, limit: 2 } }));
+    await job.run();
+    expect(job.listed.map((p) => p.id)).toEqual(['3', '2']);
+  });
+
+  it('a pinned post that is also new still counts', async () => {
+    const pinned = listItem('4', { isPinned: true });
+    const api = {
+      creatorListUrls: async () => ['page1'],
+      creatorList: async () => [pinned, listItem('3'), listItem('2')],
+    } as unknown as FanboxApi;
+    const job = new Job({ kind: 'creator', creatorId: 'artist' }, 'test', env(api, { mode: 'collect', scope: { ...ALL_POSTS, limit: 2 } }));
+    await job.run();
+    expect(job.listed.map((p) => p.id)).toEqual(['4', '3']);
+  });
+
   it('an ID range skips posts outside it without reading them', async () => {
     const { api, calls } = fakeApi();
     await runToEnd(new Job({ kind: 'creator', creatorId: 'artist' }, 'test', env(api, { scope: { ...ALL_POSTS, idFrom: 1, idTo: 2 } })));
