@@ -8456,6 +8456,9 @@ input,textarea,select{background-color:var(--pfd-t-surface2);color:var(--pfd-t-t
 input::placeholder,textarea::placeholder{color:var(--pfd-t-subtle)!important;}
 a{caret-color:var(--pfd-t-accent);}
 `;
+	var DARK_EXTRA_CSS = `
+[class*="FanboxBrand-sc-"]{filter:invert(1) hue-rotate(180deg) brightness(1.15);}
+`;
 	var tint = (color, pct) => `color-mix(in srgb, ${color} ${pct}%, transparent)`;
 	function safeImageUrl(url) {
 		const u = url.trim();
@@ -8569,6 +8572,7 @@ ${css}
 				surfaceOpacity: get("surfaceOpacity")
 			}),
 			BASE_CSS,
+			opts.dark ? DARK_EXTRA_CSS : "",
 			backdrop,
 			themeSheets(sheets, opts, useCache ? cache : void 0),
 			get("customCss")
@@ -8582,6 +8586,7 @@ ${css}
 		if (!styleEl || !styleEl.isConnected) {
 			styleEl = document.createElement("style");
 			styleEl.id = STYLE_ID;
+			styleEl.dataset.pfd = "";
 			(document.head ?? document.documentElement).append(styleEl);
 		}
 		styleEl.textContent = buildThemeCss();
