@@ -5,6 +5,7 @@ import { getPlatform } from '../platform';
 import {
   ACCENTS,
   BASE_CSS,
+  DARK_EXTRA_CSS,
   backdropCss,
   isDarkPalette,
   pageSheets,
@@ -77,6 +78,7 @@ export function buildThemeCss(useCache = true): string {
   return [
     paletteVars(base, { backdrop: !!backdrop, surfaceOpacity: get('surfaceOpacity') }),
     BASE_CSS,
+    opts.dark ? DARK_EXTRA_CSS : '',
     backdrop,
     themeSheets(sheets, opts, useCache ? cache : undefined),
     get<string>('customCss'),
@@ -91,6 +93,7 @@ function apply(): void {
   if (!styleEl || !styleEl.isConnected) {
     styleEl = document.createElement('style');
     styleEl.id = STYLE_ID;
+    styleEl.dataset.pfd = '';
     (document.head ?? document.documentElement).append(styleEl);
   }
   styleEl.textContent = buildThemeCss();

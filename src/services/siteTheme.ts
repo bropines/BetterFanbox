@@ -343,6 +343,14 @@ input::placeholder,textarea::placeholder{color:var(--pfd-t-subtle)!important;}
 a{caret-color:var(--pfd-t-accent);}
 `;
 
+/**
+ * Dark palettes only: dark artwork drawn as background pictures. styled-components class names
+ * keep the component name before the hash ("FanboxBrand-sc-…"), which survives site updates.
+ */
+export const DARK_EXTRA_CSS = `
+[class*="FanboxBrand-sc-"]{filter:invert(1) hue-rotate(180deg) brightness(1.15);}
+`;
+
 // ---- backdrops -----------------------------------------------------------------------------
 
 export type BackdropKind = 'none' | 'aurora' | 'sunset' | 'ocean' | 'nebula' | 'dots' | 'grid' | 'image';
