@@ -21,6 +21,7 @@ export function catalog(modules: readonly PfdModule[]): Record<string, string> {
         continue;
       }
       for (const o of s.options ?? []) out[`${base}.option.${o.value}`] = o.label;
+      for (const [v, text] of Object.entries(s.optionHints ?? {})) out[`${base}.option.${v}.hint`] = text;
     }
   }
   return out;

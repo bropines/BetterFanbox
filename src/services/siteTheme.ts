@@ -373,7 +373,7 @@ export function safeImageUrl(url: string): string | null {
   return `url("${u.replace(/["\\\n\r]/g, (ch) => encodeURIComponent(ch))}")`;
 }
 
-function backdropLayers(b: Backdrop): string | null {
+export function backdropLayers(b: Backdrop): string | null {
   switch (b.kind) {
     case 'aurora':
       return [

@@ -16,11 +16,16 @@ The history of the original extension (versions up to 5.x) is in [CHANGELOG-lega
   "like the site theme", accent colour, corners; download button size and colour.
 - Language switch redraws in place, without reopening the settings dialog.
 - Newest N skips the place of a pinned post (Fanbox lists it first whatever its date).
+- Settings show what they change: colour, size, corner and position choices are tiles with a sample;
+  options like "Save as" or "When a file already exists" show an example for the chosen one; the
+  Interface tab has a live mock-up of the panel and button, the site theme a mini Fanbox page.
+- The download button can be dragged too; picking a corner in the settings puts it back.
 
 ### Fixed
 
 - The page froze when the language was changed while the panel or settings were open.
 - Task buttons no longer get cut off in a narrow panel.
+- Dragging the download button quickly no longer loses it when the pointer leaves the button.
 
 ### Build
 

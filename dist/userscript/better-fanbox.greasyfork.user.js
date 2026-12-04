@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            BetterFanbox
 // @namespace       https://github.com/bropines/BetterFanbox
-// @version         6.1.2
+// @version         6.1.3
 // @author          bropines (rework), xuejianxianzun (original)
 // @description     pixivFANBOX, better: download posts, images and files (one post, a creator, supported creators, a tag) as an archive or folders; site themes.
 // @description:ru  pixivFANBOX, только лучше: скачивание постов, картинок и файлов (пост, автор, поддерживаемые, тег) архивом или по папкам; темы сайта.
@@ -1640,7 +1640,7 @@
 	var ru_default = {
 		code: "ru",
 		name: "Русский",
-		ui: JSON.parse("{\"common.close\":\"Закрыть\",\"common.dismiss\":\"Скрыть\",\"common.notifications\":\"Уведомления\",\"dock.label\":\"BetterFanbox\",\"dock.title\":\"BetterFanbox (Alt+X). Перетащите, чтобы сдвинуть\",\"panel.context.post\":\"Пост {id} автора {creator}\",\"panel.context.creator\":\"Автор {creator}\",\"panel.context.tag\":\"Тег «{tag}» автора {creator}\",\"panel.context.home\":\"Главная\",\"panel.context.supporting\":\"Поддерживаемые авторы\",\"panel.context.following\":\"Отслеживаемые авторы\",\"panel.context.other\":\"На этой странице нечего скачать\",\"panel.actions\":\"Скачать\",\"panel.onlyNew\":\"Только новые посты\",\"panel.onlyNewHint\":\"Остановиться на первом посте, который уже есть\",\"panel.busy\":\"Уже идёт задача. Дождитесь её или остановите.\",\"panel.nothingHere\":\"Откройте автора, пост или ленту поддержки, чтобы скачать.\",\"panel.settings\":\"Настройки\",\"action.start\":\"Начать\",\"action.download\":\"Скачать\",\"action.asZip\":\"Скачать одним архивом\",\"action.asFiles\":\"Скачать файлами в папки\",\"action.collect\":\"Только собрать список постов, а как сохранить — выбрать потом\",\"action.hold\":\"Удерживайте…\",\"action.post.title\":\"Этот пост\",\"action.post.description\":\"Файлы открытого поста (Alt+Q)\",\"action.creator.title\":\"Все посты автора\",\"action.creator.titleNew\":\"Новые посты автора\",\"action.creator.description\":\"Все посты {creator}, которые вам доступны\",\"action.tag.title\":\"Посты с этим тегом\",\"action.tag.description\":\"Посты с тегом «{tag}»\",\"action.supporting.title\":\"Лента поддержки\",\"action.supporting.description\":\"Новые посты авторов, которых вы поддерживаете\",\"action.following.title\":\"Все отслеживаемые авторы\",\"action.following.description\":\"Все авторы, на которых вы подписаны, по очереди. Это долго.\",\"action.fanCard.title\":\"Карточка фаната\",\"action.fanCard.description\":\"Сохранить вашу карточку поддержки этого автора\",\"action.fanCards.title\":\"Все карточки фаната\",\"action.fanCards.description\":\"Карточки всех авторов, которых вы поддерживаете\",\"label.post\":\"Пост {id}\",\"label.creator\":\"Автор {creator}\",\"label.tag\":\"{creator}: тег {tag}\",\"label.supporting\":\"Лента поддержки\",\"label.following\":\"Отслеживаемые авторы\",\"label.selection\":\"{count, plural, one{# выбранный пост} few{# выбранных поста} many{# выбранных постов} other{# выбранного поста}}\",\"label.retry\":\"{label}: неудачные файлы ещё раз\",\"select.card\":\"Выбрать пост\",\"select.count\":\"{count, plural, one{# пост} few{# поста} many{# постов} other{# поста}}\",\"select.all\":\"Все\",\"select.clear\":\"Сбросить\",\"select.download\":\"Скачать\",\"job.step.crawl\":\"Чтение постов\",\"job.step.download\":\"Скачивание\",\"job.step.done\":\"Готово\",\"job.stat.posts\":\"Посты\",\"job.stat.files\":\"Сохранено\",\"job.stat.skipped\":\"Пропущено\",\"job.stat.failed\":\"Ошибки\",\"job.progress\":\"Прогресс\",\"job.filesOf\":\"{done} из {total} файлов\",\"job.looking\":\"Ищу файлы…\",\"job.waitBanner\":\"Fanbox просит притормозить. Следующий запрос через {time}.\",\"job.cancel\":\"Отмена\",\"job.saveZip\":\"Одним архивом\",\"job.saveFiles\":\"Файлами в папки\",\"job.resume\":\"Продолжить\",\"job.stop\":\"Стоп\",\"job.pause\":\"Пауза\",\"job.close\":\"Закрыть\",\"job.retryFailed\":\"Повторить неудачные ({count})\",\"job.saveFailedList\":\"Сохранить список неудачных файлов\",\"job.started\":\"Начато: {label}\",\"job.rateLimited\":\"Fanbox ограничивает запросы, жду {seconds} с.\",\"job.crawlFailed\":\"Не удалось прочитать посты: {error}\",\"job.crawlDone\":\"{read, plural, one{Прочитан # пост} few{Прочитано # поста} many{Прочитано # постов} other{Прочитано # поста}}, {files, plural, one{найден # файл} few{найдено # файла} many{найдено # файлов} other{найдено # файла}}, пропущено {skipped}.\",\"job.restricted\":\"{count, plural, one{# пост доступен} few{# поста доступны} many{# постов доступны} other{# поста доступны}} только на старшем плане; взяты только обложки.\",\"job.finished\":\"Готово: сохранено {done}, пропущено {skipped}, ошибок {failed}.\",\"job.stopped\":\"Остановлено.\",\"job.nothing\":\"Скачивать нечего.\",\"job.following\":\"{count, plural, one{# отслеживаемый автор} few{# отслеживаемых автора} many{# отслеживаемых авторов} other{# отслеживаемого автора}}.\",\"job.creatorFailed\":\"Не удалось прочитать {creator}: {error}\",\"job.commentsFailed\":\"Не удалось прочитать комментарии к «{title}».\",\"job.postGone\":\"Поста {id} больше нет.\",\"job.postForbidden\":\"Пост {id} вам недоступен.\",\"job.postFailed\":\"Не удалось прочитать пост {id}: {error}\",\"job.postQueued\":\"«{title}»: {count, plural, one{# файл} few{# файла} many{# файлов} other{# файла}}\",\"job.fileFailed\":\"Ошибка: {name} {error}\",\"job.postListed\":\"«{title}»: {count, plural, one{# файл} few{# файла} many{# файлов} other{# файла}} в списке\",\"job.packing\":\"Дописываю архив…\",\"job.archiveStream\":\"Архив пишется в выбранный файл.\",\"job.archiveParts\":\"Архив «{name}» собирается в памяти и сохраняется частями.\",\"job.archiveSaved\":\"Сохранено: {name}\",\"job.archiveFailed\":\"Не удалось сохранить архив: {error}\",\"job.archiveCancelled\":\"Файл для архива не выбран.\",\"text.links\":\"Ссылки\",\"text.comments\":\"Комментарии\",\"text.source\":\"Источник\",\"text.restricted\":\"Пост для старшего плана, его текст недоступен.\",\"limits.reached\":\"Дневной лимит скачивания исчерпан. Скачивание продолжится завтра, или поднимите лимит в настройках.\",\"limits.history\":\"За последние 30 дней: {total}\",\"limits.noHistory\":\"За последние 30 дней ничего не скачано.\",\"resume.title\":\"Скачивание было прервано\",\"resume.continue\":\"Продолжить\",\"notify.done\":\"Скачивание с Fanbox завершено\",\"fanCard.busy\":\"Карточки уже сохраняются.\",\"fanCard.working\":\"Сохраняю карточки фаната…\",\"fanCard.none\":\"Вы никого не поддерживаете, карточек нет.\",\"fanCard.notSupporter\":\"Вы не поддерживаете {creator}.\",\"fanCard.failed\":\"Не удалось сделать карточку {creator}.\",\"fanCard.done\":\"{count, plural, one{Сохранена # карточка} few{Сохранено # карточки} many{Сохранено # карточек} other{Сохранено # карточки}}\",\"fanCard.failedCount\":\"ошибок: {count}\",\"fanCard.listFailed\":\"Не удалось получить список поддерживаемых авторов.\",\"settings.title\":\"Настройки\",\"settings.description\":\"Изменения применяются сразу и общие для всех страниц fanbox.cc.\",\"settings.search\":\"Поиск по настройкам\",\"settings.noResults\":\"По запросу «{query}» ничего не найдено.\",\"settings.listPlaceholder\":\"По одному на строку\",\"settings.advancedBadge\":\"Расширенная\",\"settings.tab.general\":\"Общие\",\"settings.tab.download\":\"Скачивание\",\"settings.tab.content\":\"Содержимое\",\"settings.tab.naming\":\"Имена\",\"settings.tab.filters\":\"Фильтры\",\"settings.tab.history\":\"История\",\"settings.tab.interface\":\"Интерфейс\",\"settings.tab.modules\":\"Модули\",\"settings.tab.about\":\"О программе\",\"modules.group.core\":\"Основа\",\"modules.group.download\":\"Скачивание\",\"modules.group.content\":\"Содержимое\",\"modules.group.tools\":\"Инструменты\",\"modules.group.interface\":\"Интерфейс\",\"modules.always\":\"Всегда включён\",\"modules.requires\":\"Нужен: {list}\",\"naming.tokens\":\"Метки\",\"naming.tokensHint\":\"Нажмите на метку, чтобы скопировать.\",\"naming.preview\":\"Пример\",\"naming.copied\":\"Скопировано: {token}\",\"naming.sampleTitle\":\"Летняя иллюстрация\",\"naming.sampleUser\":\"Художник\",\"naming.token.user\":\"Имя автора\",\"naming.token.creator_id\":\"ID автора (поддомен)\",\"naming.token.user_id\":\"Пользовательский ID автора\",\"naming.token.postid\":\"ID поста\",\"naming.token.title\":\"Название поста\",\"naming.token.date\":\"Дата публикации\",\"naming.token.task_date\":\"Дата скачивания\",\"naming.token.index\":\"Номер файла в посте\",\"naming.token.name\":\"Исходное имя файла\",\"naming.token.ext\":\"Расширение\",\"naming.token.tags\":\"Теги поста\",\"naming.token.fee\":\"Цена плана\",\"naming.token.PVA\":\"Число картинок, видео и аудио\",\"history.data\":\"Сохранённые данные\",\"history.stats\":\"Запомнено файлов: {files}, постов: {posts}; в кэше постов: {cache}.\",\"history.export\":\"Экспорт\",\"history.import\":\"Импорт\",\"history.imported\":\"{count, plural, one{Добавлена # запись} few{Добавлено # записи} many{Добавлено # записей} other{Добавлено # записи}}\",\"history.importFailed\":\"Это не файл истории скачиваний.\",\"history.clear\":\"Очистить\",\"history.clearConfirm\":\"Забыть все скачанные файлы и посты?\",\"history.cleared\":\"История очищена.\",\"history.clearCache\":\"Очистить кэш постов\",\"about.extension\":\"Расширение\",\"about.userscript\":\"Userscript\",\"about.text\":\"Скачивает посты, файлы и карточки фаната с pixiv FANBOX бережно: по одному запросу к API, с паузами.\",\"about.credits\":\"Основано на оригинале xuejianxianzun:\",\"about.exportSettings\":\"Экспорт настроек\",\"about.importSettings\":\"Импорт настроек\",\"about.imported\":\"Настройки импортированы.\",\"about.importFailed\":\"Это не файл с настройками.\",\"about.reset\":\"Сбросить настройки\",\"about.resetConfirm\":\"Вернуть все настройки по умолчанию?\",\"about.resetDone\":\"Настройки сброшены.\",\"unit.s\":\"с\",\"unit.GiB\":\"ГиБ\",\"unit.MB\":\"МБ\",\"unit.JPY\":\"иен\",\"mod.core.name\":\"Общие\",\"mod.core.description\":\"Язык и расширенные настройки. Вид панели — во вкладке «Интерфейс».\",\"mod.core.setting.lang\":\"Язык\",\"mod.core.setting.lang.option.auto\":\"Авто (язык браузера)\",\"mod.core.setting.showAdvanced\":\"Показывать расширенные настройки\",\"mod.download.name\":\"Скачивание\",\"mod.download.description\":\"Как сохраняются файлы и как часто идут запросы к Fanbox.\",\"mod.download.setting.mode\":\"Сохранять\",\"mod.download.setting.mode.hint\":\"В панели есть кнопки для другого способа и для того, чтобы сначала только собрать список постов.\",\"mod.download.setting.mode.option.zip\":\"Одним архивом на задачу\",\"mod.download.setting.mode.option.files\":\"Файлами в папки\",\"mod.download.setting.archiveStream\":\"Спрашивать, куда сохранить архив\",\"mod.download.setting.archiveStream.hint\":\"Chrome и Edge пишут архив прямо на диск по ходу скачивания: любой размер, мало памяти. В других браузерах архив сохраняется частями.\",\"mod.download.setting.archivePartMB\":\"Размер части архива\",\"mod.download.setting.archivePartMB.hint\":\"Когда архив собирается в памяти, он сохраняется частями такого размера.\",\"mod.download.setting.imageSize\":\"Размер картинок\",\"mod.download.setting.imageSize.option.original\":\"Оригинал\",\"mod.download.setting.imageSize.option.thumbnail\":\"Уменьшенные (1200 px)\",\"mod.download.setting.zipPerPost\":\"Один ZIP на пост\",\"mod.download.setting.zipPerPost.hint\":\"Для режима «файлами в папки». «Авто» упаковывает посты в ZIP, только если способ скачивания не умеет создавать папки.\",\"mod.download.setting.zipPerPost.option.auto\":\"Авто\",\"mod.download.setting.zipPerPost.option.always\":\"Всегда\",\"mod.download.setting.zipPerPost.option.never\":\"Никогда\",\"mod.download.setting.conflict\":\"Если файл уже есть\",\"mod.download.setting.conflict.option.uniquify\":\"Оставить оба (добавить номер)\",\"mod.download.setting.conflict.option.overwrite\":\"Перезаписать\",\"mod.download.setting.conflict.option.prompt\":\"Спрашивать каждый раз\",\"mod.download.setting.threads\":\"Файлов одновременно\",\"mod.download.setting.threads.hint\":\"Файлы идут с CDN; не больше 3.\",\"mod.download.setting.downloadInterval\":\"Пауза между файлами\",\"mod.download.setting.crawlInterval\":\"Пауза между запросами к API Fanbox\",\"mod.download.setting.crawlInterval.hint\":\"Запросы идут по одному. На слишком частые Fanbox отвечает ошибками и может ограничить аккаунт.\",\"mod.download.setting.fastMode\":\"Ускоренные запросы к API (0,3 с)\",\"mod.download.setting.fastMode.hint\":\"Риск: частые запросы могут привести к ограничению или пометке аккаунта. Только для небольших задач.\",\"mod.naming.name\":\"Имена файлов\",\"mod.naming.description\":\"Шаблоны путей. «/» создаёт папки.\",\"mod.naming.setting.imageTemplate\":\"Картинки\",\"mod.naming.setting.fileTemplate\":\"Прочие файлы\",\"mod.naming.setting.dateFormat\":\"Формат даты\",\"mod.naming.setting.dateFormat.hint\":\"YYYY MM DD hh mm ss\",\"mod.naming.setting.zeroPadding\":\"Дополнять номера нулями\",\"mod.naming.setting.zeroPaddingLength\":\"Цифр\",\"mod.naming.setting.saved\":\"Сохранённые шаблоны\",\"mod.download.post.name\":\"Скачать этот пост\",\"mod.download.post.description\":\"Кнопка на странице поста и сочетание Alt+Q.\",\"mod.download.creator.name\":\"Скачать автора\",\"mod.download.creator.description\":\"Все посты автора или только новые. Выбранные карточки можно скачать отдельно.\",\"mod.download.selection.name\":\"Выбор постов\",\"mod.download.selection.description\":\"Галочки на карточках постов. Shift+клик выбирает диапазон, Ctrl+клик одну карточку.\",\"mod.download.tag.name\":\"Скачать тег\",\"mod.download.tag.description\":\"Посты автора с одним тегом.\",\"mod.download.supporting.name\":\"Скачать поддерживаемых авторов\",\"mod.download.supporting.description\":\"Лента авторов, которых вы поддерживаете.\",\"mod.download.following.name\":\"Скачать отслеживаемых авторов\",\"mod.download.following.description\":\"Все авторы, на которых вы подписаны, по очереди. Задача большая: чтобы начать, удерживайте кнопку.\",\"mod.filters.name\":\"Фильтры\",\"mod.filters.description\":\"Какие посты и файлы брать. Выключено: всё.\",\"mod.filters.setting.type.image\":\"Картинки\",\"mod.filters.setting.type.music\":\"Музыка\",\"mod.filters.setting.type.video\":\"Видео\",\"mod.filters.setting.type.compressed\":\"Архивы\",\"mod.filters.setting.type.ps\":\"Файлы Photoshop\",\"mod.filters.setting.type.other\":\"Прочие файлы\",\"mod.filters.setting.free\":\"Бесплатные посты\",\"mod.filters.setting.paid\":\"Платные посты\",\"mod.filters.setting.feeMode\":\"Цена плана\",\"mod.filters.setting.feeMode.option.off\":\"Любая\",\"mod.filters.setting.feeMode.option.>=\":\"Не меньше\",\"mod.filters.setting.feeMode.option.=\":\"Ровно\",\"mod.filters.setting.feeMode.option.<=\":\"Не больше\",\"mod.filters.setting.fee\":\"Цена\",\"mod.filters.setting.titleMust\":\"Название содержит одно из\",\"mod.filters.setting.titleMust.hint\":\"По одному слову на строку. Пусто: любое название.\",\"mod.filters.setting.titleNot\":\"Название не содержит\",\"mod.filters.setting.nameMust\":\"Имя файла содержит одно из\",\"mod.filters.setting.nameNot\":\"Имя файла не содержит\",\"mod.content.text.name\":\"Сохранять текст поста\",\"mod.content.text.description\":\"Текст поста рядом с файлами: обычным текстом или отдельной HTML-страницей.\",\"mod.content.text.setting.format\":\"Формат\",\"mod.content.text.setting.format.option.txt\":\"Текст (.txt)\",\"mod.content.text.setting.format.option.html\":\"Веб-страница (.html)\",\"mod.content.links.name\":\"Сохранять внешние ссылки\",\"mod.content.links.description\":\"Ссылки из поста (Google Drive, MEGA, встраивания) в текстовый файл.\",\"mod.content.comments.name\":\"Сохранять комментарии\",\"mod.content.comments.description\":\"Комментарии попадают в текстовый файл поста. Это лишние запросы к API на каждый пост.\",\"mod.content.cover.name\":\"Сохранять обложку\",\"mod.content.cover.description\":\"Обложка поста, в том числе у постов, которые вам недоступны.\",\"mod.history.name\":\"История скачиваний\",\"mod.history.description\":\"Запоминает сохранённые файлы и посты, чтобы пропускать их и брать только новые посты.\",\"mod.history.setting.dedup\":\"Пропускать уже скачанные файлы\",\"mod.history.setting.onlyNew\":\"Только новые посты\",\"mod.history.setting.onlyNew.hint\":\"Чтение автора останавливается на первом посте, который у вас уже есть.\",\"mod.resume.name\":\"Продолжение прерванных задач\",\"mod.resume.description\":\"Предлагает продолжить задачу или снова открыть собранный список постов, если страницу закрыли или перезагрузили.\",\"mod.limits.name\":\"Дневной лимит\",\"mod.limits.description\":\"Ставит скачивание на паузу после этого объёма за день, чтобы не нагружать Fanbox.\",\"mod.limits.setting.dailyGiB\":\"Лимит в день\",\"mod.fanCard.name\":\"Карточки фаната\",\"mod.fanCard.description\":\"Сохраняет карточку поддержки авторов, которых вы поддерживаете, как её рисует Fanbox.\",\"mod.fanCard.setting.showName\":\"Показывать моё имя на карточке\",\"mod.notify.name\":\"Уведомления\",\"mod.notify.description\":\"Уведомление на рабочем столе по окончании задачи и прогресс в заголовке вкладки.\",\"mod.notify.setting.desktop\":\"Уведомление, когда задача закончилась\",\"mod.notify.setting.onlyHidden\":\"Только если вкладка в фоне\",\"mod.notify.setting.title\":\"Прогресс в заголовке вкладки\",\"unit.px\":\"px\",\"unit.%\":\"%\",\"theme.pickPicture\":\"Картинка из файла…\",\"theme.pictureFailed\":\"Не удалось прочитать картинку\",\"theme.exportStylus\":\"Экспорт для Stylus\",\"theme.copyCss\":\"Скопировать CSS\",\"theme.copied\":\"CSS темы скопирован\",\"theme.copyFailed\":\"Не удалось скопировать в буфер обмена\",\"theme.exported\":\"Файл .user.css сохранён\",\"theme.exportFailed\":\"Не удалось сохранить файл\",\"theme.stylusHint\":\"Stylus установит экспортированный .user.css, если открыть файл в браузере (разрешите Stylus доступ к файлам), или вставьте скопированный CSS в новый стиль. Это снимок: Fanbox меняет имена классов при обновлениях, тогда экспортируйте заново.\",\"mod.site.theme.name\":\"Тема сайта\",\"mod.site.theme.description\":\"Перекрашивает Fanbox: тёмные и светлые палитры, цвет акцента, подложки, свой CSS. Экспорт в Stylus.\",\"mod.site.theme.setting.preset\":\"Палитра\",\"mod.site.theme.setting.preset.option.dark\":\"Тёмная\",\"mod.site.theme.setting.preset.option.midnight\":\"Полночь (чёрная для OLED)\",\"mod.site.theme.setting.preset.option.dim\":\"Приглушённая синяя\",\"mod.site.theme.setting.preset.option.nord\":\"Nord\",\"mod.site.theme.setting.preset.option.dusk\":\"Сумерки (фиолетовая)\",\"mod.site.theme.setting.preset.option.forest\":\"Лес\",\"mod.site.theme.setting.preset.option.rose\":\"Розовая\",\"mod.site.theme.setting.preset.option.coffee\":\"Кофе\",\"mod.site.theme.setting.preset.option.sepia\":\"Сепия (светлая)\",\"mod.site.theme.setting.preset.option.paper\":\"Мягкая светлая\",\"mod.site.theme.setting.preset.option.custom\":\"Свои цвета\",\"mod.site.theme.setting.when\":\"Когда\",\"mod.site.theme.setting.when.option.always\":\"Всегда\",\"mod.site.theme.setting.when.option.system\":\"Когда в системе тёмная тема\",\"mod.site.theme.setting.customBg\":\"Фон страницы\",\"mod.site.theme.setting.customSurface\":\"Карточки\",\"mod.site.theme.setting.customText\":\"Текст\",\"mod.site.theme.setting.accent\":\"Цвет акцента\",\"mod.site.theme.setting.accent.hint\":\"Заменяет синий цвет Fanbox на кнопках и ссылках.\",\"mod.site.theme.setting.accent.option.palette\":\"Из палитры\",\"mod.site.theme.setting.accent.option.keep\":\"Оставить синий Fanbox\",\"mod.site.theme.setting.accent.option.blue\":\"Синий\",\"mod.site.theme.setting.accent.option.cyan\":\"Бирюзовый\",\"mod.site.theme.setting.accent.option.green\":\"Зелёный\",\"mod.site.theme.setting.accent.option.yellow\":\"Жёлтый\",\"mod.site.theme.setting.accent.option.orange\":\"Оранжевый\",\"mod.site.theme.setting.accent.option.red\":\"Красный\",\"mod.site.theme.setting.accent.option.pink\":\"Розовый\",\"mod.site.theme.setting.accent.option.violet\":\"Фиолетовый\",\"mod.site.theme.setting.accent.option.custom\":\"Свой\",\"mod.site.theme.setting.accentColor\":\"Свой цвет акцента\",\"mod.site.theme.setting.backdrop\":\"Подложка\",\"mod.site.theme.setting.backdrop.option.none\":\"Нет\",\"mod.site.theme.setting.backdrop.option.aurora\":\"Сияние\",\"mod.site.theme.setting.backdrop.option.nebula\":\"Туманность\",\"mod.site.theme.setting.backdrop.option.sunset\":\"Закат\",\"mod.site.theme.setting.backdrop.option.ocean\":\"Океан\",\"mod.site.theme.setting.backdrop.option.dots\":\"Точки\",\"mod.site.theme.setting.backdrop.option.grid\":\"Сетка\",\"mod.site.theme.setting.backdrop.option.image\":\"Картинка\",\"mod.site.theme.setting.backdropImage\":\"Ссылка на картинку\",\"mod.site.theme.setting.backdropImage.hint\":\"Ссылка на картинку или файл (кнопка ниже).\",\"mod.site.theme.setting.backdropDim\":\"Затемнение картинки\",\"mod.site.theme.setting.backdropBlur\":\"Размытие картинки\",\"mod.site.theme.setting.surfaceOpacity\":\"Непрозрачность карточек поверх подложки\",\"mod.site.theme.setting.customCss\":\"Свой CSS\",\"mod.site.theme.setting.customCss.hint\":\"Добавляется после темы. Переменные палитры: --pfd-t-bg, --pfd-t-surface, --pfd-t-text, --pfd-t-muted, --pfd-t-border, --pfd-t-accent.\",\"mod.nav.unifiedUrl.name\":\"Один адрес для авторов\",\"mod.nav.unifiedUrl.description\":\"Открывает страницы author.fanbox.cc по адресу www.fanbox.cc/@author, чтобы настройки, история и вход были на одном сайте.\",\"mod.welcome.name\":\"Подсказки и новости\",\"mod.welcome.description\":\"Подсказка при первом запуске и заметка после обновления.\",\"naming.saved\":\"Сохранённые шаблоны\",\"naming.saveCurrent\":\"Сохранить текущие шаблоны\",\"naming.useSaved\":\"Использовать эти шаблоны\",\"naming.deleteSaved\":\"Удалить\",\"naming.noSaved\":\"Пока нет.\",\"welcome.title\":\"BetterFanbox готов\",\"welcome.text\":\"Кнопка справа внизу (Alt+X) открывает панель со скачиванием для текущей страницы. В настройках есть и палитры для самого сайта.\",\"welcome.open\":\"Открыть панель\",\"welcome.updated\":\"BetterFanbox обновлён до {version}\",\"welcome.whatsNew\":\"Что нового\",\"scope.title\":\"Какие посты\",\"scope.mode.all\":\"Все\",\"scope.mode.date\":\"По датам\",\"scope.mode.id\":\"По ID\",\"scope.mode.count\":\"Последние\",\"scope.from\":\"Опубликован с\",\"scope.to\":\"Опубликован до\",\"scope.idFrom\":\"С ID\",\"scope.idTo\":\"До ID\",\"scope.count\":\"Сколько последних постов\",\"scope.countUnit\":\"последних постов\",\"scope.preset.week\":\"Неделя\",\"scope.preset.month\":\"Месяц\",\"scope.preset.quarter\":\"3 месяца\",\"scope.preset.year\":\"Год\",\"scope.sum.all\":\"Все посты, включая старые страницы.\",\"scope.sum.dateBoth\":\"Посты с {from} по {to}. Более старые страницы не запрашиваются.\",\"scope.sum.dateFrom\":\"Посты с {from}. Более старые страницы не запрашиваются.\",\"scope.sum.dateTo\":\"Посты до {to}.\",\"scope.sum.idBoth\":\"ID постов от {from} до {to}.\",\"scope.sum.idFrom\":\"ID постов от {from}.\",\"scope.sum.idTo\":\"ID постов до {to}.\",\"scope.sum.count\":\"{count, plural, one{Последний # пост} few{Последние # поста} many{Последние # постов} other{Последние # поста}} (для подписок: у каждого автора).\",\"scope.filters\":\"{count, plural, one{+ # фильтр} few{+ # фильтра} many{+ # фильтров} other{+ # фильтра}}\",\"listed.search\":\"Найти в списке\",\"listed.all\":\"Выбрать все показанные\",\"listed.count\":\"{picked} из {total} постов · файлов: {files}\",\"listed.files\":\"{count, plural, one{# файл} few{# файла} many{# файлов} other{# файла}}\",\"listed.save\":\"Сохранить список (JSON)\",\"mod.scope.name\":\"Диапазон сбора\",\"mod.scope.description\":\"Все посты, по датам, по ID или последние. Это же выбирается в панели загрузки.\",\"mod.scope.setting.mode\":\"Брать\",\"mod.scope.setting.mode.option.all\":\"Все посты\",\"mod.scope.setting.mode.option.date\":\"По датам\",\"mod.scope.setting.mode.option.id\":\"По ID поста\",\"mod.scope.setting.mode.option.count\":\"Последние посты\",\"mod.scope.setting.dateFrom\":\"Опубликован с\",\"mod.scope.setting.dateTo\":\"Опубликован до\",\"mod.scope.setting.idFrom\":\"С ID поста\",\"mod.scope.setting.idTo\":\"До ID поста\",\"mod.scope.setting.idTo.hint\":\"0: без ограничения.\",\"mod.scope.setting.count\":\"Сколько\",\"mod.scope.setting.count.hint\":\"Для подписок считается у каждого автора.\",\"panel.dragHint\":\"Перетащите, чтобы сдвинуть панель; двойной щелчок вернёт её на место\",\"job.listedPosts\":\"{count, plural, one{В списке # пост} few{В списке # поста} many{В списке # постов} other{В списке # поста}}\",\"job.scanPosts\":\"Чтение постов: {read} из {total}\",\"job.scanPages\":\"Чтение списка: страница {page} из {total}\",\"job.scanPage\":\"Чтение списка: страница {page}\",\"job.scanCreator\":\"Автор {n} из {total}: {name}\",\"listed.countPosts\":\"{picked} из {total} постов · файлы посчитаются при чтении\",\"listed.free\":\"бесплатно\",\"listed.locked\":\"не входит в ваш план (только обложка)\",\"resume.listTitle\":\"Собранный список ждёт\",\"resume.listDescription\":\"{label}: {count, plural, one{# пост} few{# поста} many{# постов} other{# поста}}\",\"resume.openList\":\"Открыть список\",\"mod.look.setting.theme\":\"Тема панели\",\"mod.look.setting.theme.option.auto\":\"Как в системе\",\"mod.look.setting.theme.option.light\":\"Светлая\",\"mod.look.setting.theme.option.dark\":\"Тёмная\",\"mod.look.setting.motion\":\"Анимации\",\"mod.look.setting.motion.option.auto\":\"Как в системе\",\"mod.look.setting.motion.option.on\":\"Включены\",\"mod.look.setting.motion.option.off\":\"Выключены\",\"mod.look.setting.dockSide\":\"Положение кнопки\",\"mod.look.setting.dockSide.option.right\":\"Справа внизу\",\"mod.look.setting.dockSide.option.left\":\"Слева внизу\",\"mod.look.setting.theme.option.site\":\"Как тема сайта\",\"mod.look.setting.theme.option.preset.dark\":\"Тёмная (графит)\",\"mod.look.setting.theme.option.preset.midnight\":\"Полночь (чёрная для OLED)\",\"mod.look.setting.theme.option.preset.dim\":\"Приглушённая синяя\",\"mod.look.setting.theme.option.preset.nord\":\"Nord\",\"mod.look.setting.theme.option.preset.dusk\":\"Сумерки (фиолетовая)\",\"mod.look.setting.theme.option.preset.forest\":\"Лес\",\"mod.look.setting.theme.option.preset.rose\":\"Розовая\",\"mod.look.setting.theme.option.preset.coffee\":\"Кофе\",\"mod.look.setting.theme.option.preset.sepia\":\"Сепия (светлая)\",\"mod.look.setting.theme.option.preset.paper\":\"Мягкая светлая\",\"mod.look.setting.accent\":\"Акцентный цвет\",\"mod.look.setting.accent.option.auto\":\"Из темы\",\"mod.look.setting.accent.option.site\":\"Как тема сайта\",\"mod.look.setting.accent.option.fanbox\":\"Синий Fanbox\",\"mod.look.setting.accent.option.blue\":\"Синий\",\"mod.look.setting.accent.option.cyan\":\"Бирюзовый\",\"mod.look.setting.accent.option.green\":\"Зелёный\",\"mod.look.setting.accent.option.yellow\":\"Жёлтый\",\"mod.look.setting.accent.option.orange\":\"Оранжевый\",\"mod.look.setting.accent.option.red\":\"Красный\",\"mod.look.setting.accent.option.pink\":\"Розовый\",\"mod.look.setting.accent.option.violet\":\"Фиолетовый\",\"mod.look.setting.radius\":\"Углы\",\"mod.look.setting.radius.option.square\":\"Острые\",\"mod.look.setting.radius.option.default\":\"Скруглённые\",\"mod.look.setting.radius.option.round\":\"Очень круглые\",\"mod.look.setting.dockSize\":\"Размер кнопки скачивания\",\"mod.look.setting.dockSize.option.small\":\"Маленькая\",\"mod.look.setting.dockSize.option.medium\":\"Средняя\",\"mod.look.setting.dockSize.option.large\":\"Большая\",\"mod.look.setting.dockColor\":\"Цвет кнопки скачивания\",\"mod.look.setting.dockColor.option.theme\":\"Как панель\",\"mod.look.setting.dockColor.option.accent\":\"Акцентный цвет\",\"mod.look.setting.dockColor.option.fanbox\":\"Синий Fanbox\",\"mod.look.setting.dockColor.option.custom\":\"Свой\",\"mod.look.setting.dockCustom\":\"Цвет кнопки\",\"mod.look.setting.panelPos\":\"Положение панели\",\"mod.look.name\":\"Панель и кнопка\",\"mod.look.description\":\"Тема, цвета и углы панели; размер, цвет и место кнопки скачивания.\",\"mod.look.setting.dockSide.hint\":\"Кнопку и панель можно и перетащить. Выбор угла здесь вернёт обе на место.\",\"mod.look.setting.dockPos\":\"Положение кнопки\"}")
+		ui: JSON.parse("{\"common.close\":\"Закрыть\",\"common.dismiss\":\"Скрыть\",\"common.notifications\":\"Уведомления\",\"dock.label\":\"BetterFanbox\",\"dock.title\":\"BetterFanbox (Alt+X). Перетащите, чтобы сдвинуть\",\"panel.context.post\":\"Пост {id} автора {creator}\",\"panel.context.creator\":\"Автор {creator}\",\"panel.context.tag\":\"Тег «{tag}» автора {creator}\",\"panel.context.home\":\"Главная\",\"panel.context.supporting\":\"Поддерживаемые авторы\",\"panel.context.following\":\"Отслеживаемые авторы\",\"panel.context.other\":\"На этой странице нечего скачать\",\"panel.actions\":\"Скачать\",\"panel.onlyNew\":\"Только новые посты\",\"panel.onlyNewHint\":\"Остановиться на первом посте, который уже есть\",\"panel.busy\":\"Уже идёт задача. Дождитесь её или остановите.\",\"panel.nothingHere\":\"Откройте автора, пост или ленту поддержки, чтобы скачать.\",\"panel.settings\":\"Настройки\",\"action.start\":\"Начать\",\"action.download\":\"Скачать\",\"action.asZip\":\"Скачать одним архивом\",\"action.asFiles\":\"Скачать файлами в папки\",\"action.collect\":\"Только собрать список постов, а как сохранить — выбрать потом\",\"action.hold\":\"Удерживайте…\",\"action.post.title\":\"Этот пост\",\"action.post.description\":\"Файлы открытого поста (Alt+Q)\",\"action.creator.title\":\"Все посты автора\",\"action.creator.titleNew\":\"Новые посты автора\",\"action.creator.description\":\"Все посты {creator}, которые вам доступны\",\"action.tag.title\":\"Посты с этим тегом\",\"action.tag.description\":\"Посты с тегом «{tag}»\",\"action.supporting.title\":\"Лента поддержки\",\"action.supporting.description\":\"Новые посты авторов, которых вы поддерживаете\",\"action.following.title\":\"Все отслеживаемые авторы\",\"action.following.description\":\"Все авторы, на которых вы подписаны, по очереди. Это долго.\",\"action.fanCard.title\":\"Карточка фаната\",\"action.fanCard.description\":\"Сохранить вашу карточку поддержки этого автора\",\"action.fanCards.title\":\"Все карточки фаната\",\"action.fanCards.description\":\"Карточки всех авторов, которых вы поддерживаете\",\"label.post\":\"Пост {id}\",\"label.creator\":\"Автор {creator}\",\"label.tag\":\"{creator}: тег {tag}\",\"label.supporting\":\"Лента поддержки\",\"label.following\":\"Отслеживаемые авторы\",\"label.selection\":\"{count, plural, one{# выбранный пост} few{# выбранных поста} many{# выбранных постов} other{# выбранного поста}}\",\"label.retry\":\"{label}: неудачные файлы ещё раз\",\"select.card\":\"Выбрать пост\",\"select.count\":\"{count, plural, one{# пост} few{# поста} many{# постов} other{# поста}}\",\"select.all\":\"Все\",\"select.clear\":\"Сбросить\",\"select.download\":\"Скачать\",\"job.step.crawl\":\"Чтение постов\",\"job.step.download\":\"Скачивание\",\"job.step.done\":\"Готово\",\"job.stat.posts\":\"Посты\",\"job.stat.files\":\"Сохранено\",\"job.stat.skipped\":\"Пропущено\",\"job.stat.failed\":\"Ошибки\",\"job.progress\":\"Прогресс\",\"job.filesOf\":\"{done} из {total} файлов\",\"job.looking\":\"Ищу файлы…\",\"job.waitBanner\":\"Fanbox просит притормозить. Следующий запрос через {time}.\",\"job.cancel\":\"Отмена\",\"job.saveZip\":\"Одним архивом\",\"job.saveFiles\":\"Файлами в папки\",\"job.resume\":\"Продолжить\",\"job.stop\":\"Стоп\",\"job.pause\":\"Пауза\",\"job.close\":\"Закрыть\",\"job.retryFailed\":\"Повторить неудачные ({count})\",\"job.saveFailedList\":\"Сохранить список неудачных файлов\",\"job.started\":\"Начато: {label}\",\"job.rateLimited\":\"Fanbox ограничивает запросы, жду {seconds} с.\",\"job.crawlFailed\":\"Не удалось прочитать посты: {error}\",\"job.crawlDone\":\"{read, plural, one{Прочитан # пост} few{Прочитано # поста} many{Прочитано # постов} other{Прочитано # поста}}, {files, plural, one{найден # файл} few{найдено # файла} many{найдено # файлов} other{найдено # файла}}, пропущено {skipped}.\",\"job.restricted\":\"{count, plural, one{# пост доступен} few{# поста доступны} many{# постов доступны} other{# поста доступны}} только на старшем плане; взяты только обложки.\",\"job.finished\":\"Готово: сохранено {done}, пропущено {skipped}, ошибок {failed}.\",\"job.stopped\":\"Остановлено.\",\"job.nothing\":\"Скачивать нечего.\",\"job.following\":\"{count, plural, one{# отслеживаемый автор} few{# отслеживаемых автора} many{# отслеживаемых авторов} other{# отслеживаемого автора}}.\",\"job.creatorFailed\":\"Не удалось прочитать {creator}: {error}\",\"job.commentsFailed\":\"Не удалось прочитать комментарии к «{title}».\",\"job.postGone\":\"Поста {id} больше нет.\",\"job.postForbidden\":\"Пост {id} вам недоступен.\",\"job.postFailed\":\"Не удалось прочитать пост {id}: {error}\",\"job.postQueued\":\"«{title}»: {count, plural, one{# файл} few{# файла} many{# файлов} other{# файла}}\",\"job.fileFailed\":\"Ошибка: {name} {error}\",\"job.postListed\":\"«{title}»: {count, plural, one{# файл} few{# файла} many{# файлов} other{# файла}} в списке\",\"job.packing\":\"Дописываю архив…\",\"job.archiveStream\":\"Архив пишется в выбранный файл.\",\"job.archiveParts\":\"Архив «{name}» собирается в памяти и сохраняется частями.\",\"job.archiveSaved\":\"Сохранено: {name}\",\"job.archiveFailed\":\"Не удалось сохранить архив: {error}\",\"job.archiveCancelled\":\"Файл для архива не выбран.\",\"text.links\":\"Ссылки\",\"text.comments\":\"Комментарии\",\"text.source\":\"Источник\",\"text.restricted\":\"Пост для старшего плана, его текст недоступен.\",\"limits.reached\":\"Дневной лимит скачивания исчерпан. Скачивание продолжится завтра, или поднимите лимит в настройках.\",\"limits.history\":\"За последние 30 дней: {total}\",\"limits.noHistory\":\"За последние 30 дней ничего не скачано.\",\"resume.title\":\"Скачивание было прервано\",\"resume.continue\":\"Продолжить\",\"notify.done\":\"Скачивание с Fanbox завершено\",\"fanCard.busy\":\"Карточки уже сохраняются.\",\"fanCard.working\":\"Сохраняю карточки фаната…\",\"fanCard.none\":\"Вы никого не поддерживаете, карточек нет.\",\"fanCard.notSupporter\":\"Вы не поддерживаете {creator}.\",\"fanCard.failed\":\"Не удалось сделать карточку {creator}.\",\"fanCard.done\":\"{count, plural, one{Сохранена # карточка} few{Сохранено # карточки} many{Сохранено # карточек} other{Сохранено # карточки}}\",\"fanCard.failedCount\":\"ошибок: {count}\",\"fanCard.listFailed\":\"Не удалось получить список поддерживаемых авторов.\",\"settings.title\":\"Настройки\",\"settings.description\":\"Изменения применяются сразу и общие для всех страниц fanbox.cc.\",\"settings.search\":\"Поиск по настройкам\",\"settings.noResults\":\"По запросу «{query}» ничего не найдено.\",\"settings.listPlaceholder\":\"По одному на строку\",\"settings.advancedBadge\":\"Расширенная\",\"settings.tab.general\":\"Общие\",\"settings.tab.download\":\"Скачивание\",\"settings.tab.content\":\"Содержимое\",\"settings.tab.naming\":\"Имена\",\"settings.tab.filters\":\"Фильтры\",\"settings.tab.history\":\"История\",\"settings.tab.interface\":\"Интерфейс\",\"settings.tab.modules\":\"Модули\",\"settings.tab.about\":\"О программе\",\"modules.group.core\":\"Основа\",\"modules.group.download\":\"Скачивание\",\"modules.group.content\":\"Содержимое\",\"modules.group.tools\":\"Инструменты\",\"modules.group.interface\":\"Интерфейс\",\"modules.always\":\"Всегда включён\",\"modules.requires\":\"Нужен: {list}\",\"naming.tokens\":\"Метки\",\"naming.tokensHint\":\"Нажмите на метку, чтобы скопировать.\",\"naming.preview\":\"Пример\",\"naming.copied\":\"Скопировано: {token}\",\"naming.sampleTitle\":\"Летняя иллюстрация\",\"naming.sampleUser\":\"Художник\",\"naming.token.user\":\"Имя автора\",\"naming.token.creator_id\":\"ID автора (поддомен)\",\"naming.token.user_id\":\"Пользовательский ID автора\",\"naming.token.postid\":\"ID поста\",\"naming.token.title\":\"Название поста\",\"naming.token.date\":\"Дата публикации\",\"naming.token.task_date\":\"Дата скачивания\",\"naming.token.index\":\"Номер файла в посте\",\"naming.token.name\":\"Исходное имя файла\",\"naming.token.ext\":\"Расширение\",\"naming.token.tags\":\"Теги поста\",\"naming.token.fee\":\"Цена плана\",\"naming.token.PVA\":\"Число картинок, видео и аудио\",\"history.data\":\"Сохранённые данные\",\"history.stats\":\"Запомнено файлов: {files}, постов: {posts}; в кэше постов: {cache}.\",\"history.export\":\"Экспорт\",\"history.import\":\"Импорт\",\"history.imported\":\"{count, plural, one{Добавлена # запись} few{Добавлено # записи} many{Добавлено # записей} other{Добавлено # записи}}\",\"history.importFailed\":\"Это не файл истории скачиваний.\",\"history.clear\":\"Очистить\",\"history.clearConfirm\":\"Забыть все скачанные файлы и посты?\",\"history.cleared\":\"История очищена.\",\"history.clearCache\":\"Очистить кэш постов\",\"about.extension\":\"Расширение\",\"about.userscript\":\"Userscript\",\"about.text\":\"Скачивает посты, файлы и карточки фаната с pixiv FANBOX бережно: по одному запросу к API, с паузами.\",\"about.credits\":\"Основано на оригинале xuejianxianzun:\",\"about.exportSettings\":\"Экспорт настроек\",\"about.importSettings\":\"Импорт настроек\",\"about.imported\":\"Настройки импортированы.\",\"about.importFailed\":\"Это не файл с настройками.\",\"about.reset\":\"Сбросить настройки\",\"about.resetConfirm\":\"Вернуть все настройки по умолчанию?\",\"about.resetDone\":\"Настройки сброшены.\",\"unit.s\":\"с\",\"unit.GiB\":\"ГиБ\",\"unit.MB\":\"МБ\",\"unit.JPY\":\"иен\",\"mod.core.name\":\"Общие\",\"mod.core.description\":\"Язык и расширенные настройки. Вид панели — во вкладке «Интерфейс».\",\"mod.core.setting.lang\":\"Язык\",\"mod.core.setting.lang.option.auto\":\"Авто (язык браузера)\",\"mod.core.setting.showAdvanced\":\"Показывать расширенные настройки\",\"mod.download.name\":\"Скачивание\",\"mod.download.description\":\"Как сохраняются файлы и как часто идут запросы к Fanbox.\",\"mod.download.setting.mode\":\"Сохранять\",\"mod.download.setting.mode.hint\":\"В панели есть кнопки для другого способа и для того, чтобы сначала только собрать список постов.\",\"mod.download.setting.mode.option.zip\":\"Одним архивом на задачу\",\"mod.download.setting.mode.option.files\":\"Файлами в папки\",\"mod.download.setting.archiveStream\":\"Спрашивать, куда сохранить архив\",\"mod.download.setting.archiveStream.hint\":\"Chrome и Edge пишут архив прямо на диск по ходу скачивания: любой размер, мало памяти. В других браузерах архив сохраняется частями.\",\"mod.download.setting.archivePartMB\":\"Размер части архива\",\"mod.download.setting.archivePartMB.hint\":\"Когда архив собирается в памяти, он сохраняется частями такого размера.\",\"mod.download.setting.imageSize\":\"Размер картинок\",\"mod.download.setting.imageSize.option.original\":\"Оригинал\",\"mod.download.setting.imageSize.option.thumbnail\":\"Уменьшенные (1200 px)\",\"mod.download.setting.zipPerPost\":\"Один ZIP на пост\",\"mod.download.setting.zipPerPost.hint\":\"Для режима «файлами в папки». «Авто» упаковывает посты в ZIP, только если способ скачивания не умеет создавать папки.\",\"mod.download.setting.zipPerPost.option.auto\":\"Авто\",\"mod.download.setting.zipPerPost.option.always\":\"Всегда\",\"mod.download.setting.zipPerPost.option.never\":\"Никогда\",\"mod.download.setting.conflict\":\"Если файл уже есть\",\"mod.download.setting.conflict.option.uniquify\":\"Оставить оба (добавить номер)\",\"mod.download.setting.conflict.option.overwrite\":\"Перезаписать\",\"mod.download.setting.conflict.option.prompt\":\"Спрашивать каждый раз\",\"mod.download.setting.threads\":\"Файлов одновременно\",\"mod.download.setting.threads.hint\":\"Файлы идут с CDN; не больше 3.\",\"mod.download.setting.downloadInterval\":\"Пауза между файлами\",\"mod.download.setting.crawlInterval\":\"Пауза между запросами к API Fanbox\",\"mod.download.setting.crawlInterval.hint\":\"Запросы идут по одному. На слишком частые Fanbox отвечает ошибками и может ограничить аккаунт.\",\"mod.download.setting.fastMode\":\"Ускоренные запросы к API (0,3 с)\",\"mod.download.setting.fastMode.hint\":\"Риск: частые запросы могут привести к ограничению или пометке аккаунта. Только для небольших задач.\",\"mod.naming.name\":\"Имена файлов\",\"mod.naming.description\":\"Шаблоны путей. «/» создаёт папки.\",\"mod.naming.setting.imageTemplate\":\"Картинки\",\"mod.naming.setting.fileTemplate\":\"Прочие файлы\",\"mod.naming.setting.dateFormat\":\"Формат даты\",\"mod.naming.setting.dateFormat.hint\":\"YYYY MM DD hh mm ss\",\"mod.naming.setting.zeroPadding\":\"Дополнять номера нулями\",\"mod.naming.setting.zeroPaddingLength\":\"Цифр\",\"mod.naming.setting.saved\":\"Сохранённые шаблоны\",\"mod.download.post.name\":\"Скачать этот пост\",\"mod.download.post.description\":\"Кнопка на странице поста и сочетание Alt+Q.\",\"mod.download.creator.name\":\"Скачать автора\",\"mod.download.creator.description\":\"Все посты автора или только новые. Выбранные карточки можно скачать отдельно.\",\"mod.download.selection.name\":\"Выбор постов\",\"mod.download.selection.description\":\"Галочки на карточках постов. Shift+клик выбирает диапазон, Ctrl+клик одну карточку.\",\"mod.download.tag.name\":\"Скачать тег\",\"mod.download.tag.description\":\"Посты автора с одним тегом.\",\"mod.download.supporting.name\":\"Скачать поддерживаемых авторов\",\"mod.download.supporting.description\":\"Лента авторов, которых вы поддерживаете.\",\"mod.download.following.name\":\"Скачать отслеживаемых авторов\",\"mod.download.following.description\":\"Все авторы, на которых вы подписаны, по очереди. Задача большая: чтобы начать, удерживайте кнопку.\",\"mod.filters.name\":\"Фильтры\",\"mod.filters.description\":\"Какие посты и файлы брать. Выключено: всё.\",\"mod.filters.setting.type.image\":\"Картинки\",\"mod.filters.setting.type.music\":\"Музыка\",\"mod.filters.setting.type.video\":\"Видео\",\"mod.filters.setting.type.compressed\":\"Архивы\",\"mod.filters.setting.type.ps\":\"Файлы Photoshop\",\"mod.filters.setting.type.other\":\"Прочие файлы\",\"mod.filters.setting.free\":\"Бесплатные посты\",\"mod.filters.setting.paid\":\"Платные посты\",\"mod.filters.setting.feeMode\":\"Цена плана\",\"mod.filters.setting.feeMode.option.off\":\"Любая\",\"mod.filters.setting.feeMode.option.>=\":\"Не меньше\",\"mod.filters.setting.feeMode.option.=\":\"Ровно\",\"mod.filters.setting.feeMode.option.<=\":\"Не больше\",\"mod.filters.setting.fee\":\"Цена\",\"mod.filters.setting.titleMust\":\"Название содержит одно из\",\"mod.filters.setting.titleMust.hint\":\"По одному слову на строку. Пусто: любое название.\",\"mod.filters.setting.titleNot\":\"Название не содержит\",\"mod.filters.setting.nameMust\":\"Имя файла содержит одно из\",\"mod.filters.setting.nameNot\":\"Имя файла не содержит\",\"mod.content.text.name\":\"Сохранять текст поста\",\"mod.content.text.description\":\"Текст поста рядом с файлами: обычным текстом или отдельной HTML-страницей.\",\"mod.content.text.setting.format\":\"Формат\",\"mod.content.text.setting.format.option.txt\":\"Текст (.txt)\",\"mod.content.text.setting.format.option.html\":\"Веб-страница (.html)\",\"mod.content.links.name\":\"Сохранять внешние ссылки\",\"mod.content.links.description\":\"Ссылки из поста (Google Drive, MEGA, встраивания) в текстовый файл.\",\"mod.content.comments.name\":\"Сохранять комментарии\",\"mod.content.comments.description\":\"Комментарии попадают в текстовый файл поста. Это лишние запросы к API на каждый пост.\",\"mod.content.cover.name\":\"Сохранять обложку\",\"mod.content.cover.description\":\"Обложка поста, в том числе у постов, которые вам недоступны.\",\"mod.history.name\":\"История скачиваний\",\"mod.history.description\":\"Запоминает сохранённые файлы и посты, чтобы пропускать их и брать только новые посты.\",\"mod.history.setting.dedup\":\"Пропускать уже скачанные файлы\",\"mod.history.setting.onlyNew\":\"Только новые посты\",\"mod.history.setting.onlyNew.hint\":\"Чтение автора останавливается на первом посте, который у вас уже есть.\",\"mod.resume.name\":\"Продолжение прерванных задач\",\"mod.resume.description\":\"Предлагает продолжить задачу или снова открыть собранный список постов, если страницу закрыли или перезагрузили.\",\"mod.limits.name\":\"Дневной лимит\",\"mod.limits.description\":\"Ставит скачивание на паузу после этого объёма за день, чтобы не нагружать Fanbox.\",\"mod.limits.setting.dailyGiB\":\"Лимит в день\",\"mod.fanCard.name\":\"Карточки фаната\",\"mod.fanCard.description\":\"Сохраняет карточку поддержки авторов, которых вы поддерживаете, как её рисует Fanbox.\",\"mod.fanCard.setting.showName\":\"Показывать моё имя на карточке\",\"mod.notify.name\":\"Уведомления\",\"mod.notify.description\":\"Уведомление на рабочем столе по окончании задачи и прогресс в заголовке вкладки.\",\"mod.notify.setting.desktop\":\"Уведомление, когда задача закончилась\",\"mod.notify.setting.onlyHidden\":\"Только если вкладка в фоне\",\"mod.notify.setting.title\":\"Прогресс в заголовке вкладки\",\"unit.px\":\"px\",\"unit.%\":\"%\",\"theme.pickPicture\":\"Картинка из файла…\",\"theme.pictureFailed\":\"Не удалось прочитать картинку\",\"theme.exportStylus\":\"Экспорт для Stylus\",\"theme.copyCss\":\"Скопировать CSS\",\"theme.copied\":\"CSS темы скопирован\",\"theme.copyFailed\":\"Не удалось скопировать в буфер обмена\",\"theme.exported\":\"Файл .user.css сохранён\",\"theme.exportFailed\":\"Не удалось сохранить файл\",\"theme.stylusHint\":\"Stylus установит экспортированный .user.css, если открыть файл в браузере (разрешите Stylus доступ к файлам), или вставьте скопированный CSS в новый стиль. Это снимок: Fanbox меняет имена классов при обновлениях, тогда экспортируйте заново.\",\"mod.site.theme.name\":\"Тема сайта\",\"mod.site.theme.description\":\"Перекрашивает Fanbox: тёмные и светлые палитры, цвет акцента, подложки, свой CSS. Экспорт в Stylus.\",\"mod.site.theme.setting.preset\":\"Палитра\",\"mod.site.theme.setting.preset.option.dark\":\"Тёмная\",\"mod.site.theme.setting.preset.option.midnight\":\"Полночь (чёрная для OLED)\",\"mod.site.theme.setting.preset.option.dim\":\"Приглушённая синяя\",\"mod.site.theme.setting.preset.option.nord\":\"Nord\",\"mod.site.theme.setting.preset.option.dusk\":\"Сумерки (фиолетовая)\",\"mod.site.theme.setting.preset.option.forest\":\"Лес\",\"mod.site.theme.setting.preset.option.rose\":\"Розовая\",\"mod.site.theme.setting.preset.option.coffee\":\"Кофе\",\"mod.site.theme.setting.preset.option.sepia\":\"Сепия (светлая)\",\"mod.site.theme.setting.preset.option.paper\":\"Мягкая светлая\",\"mod.site.theme.setting.preset.option.custom\":\"Свои цвета\",\"mod.site.theme.setting.when\":\"Когда\",\"mod.site.theme.setting.when.option.always\":\"Всегда\",\"mod.site.theme.setting.when.option.system\":\"Когда в системе тёмная тема\",\"mod.site.theme.setting.customBg\":\"Фон страницы\",\"mod.site.theme.setting.customSurface\":\"Карточки\",\"mod.site.theme.setting.customText\":\"Текст\",\"mod.site.theme.setting.accent\":\"Цвет акцента\",\"mod.site.theme.setting.accent.hint\":\"Заменяет синий цвет Fanbox на кнопках и ссылках.\",\"mod.site.theme.setting.accent.option.palette\":\"Из палитры\",\"mod.site.theme.setting.accent.option.keep\":\"Оставить синий Fanbox\",\"mod.site.theme.setting.accent.option.blue\":\"Синий\",\"mod.site.theme.setting.accent.option.cyan\":\"Бирюзовый\",\"mod.site.theme.setting.accent.option.green\":\"Зелёный\",\"mod.site.theme.setting.accent.option.yellow\":\"Жёлтый\",\"mod.site.theme.setting.accent.option.orange\":\"Оранжевый\",\"mod.site.theme.setting.accent.option.red\":\"Красный\",\"mod.site.theme.setting.accent.option.pink\":\"Розовый\",\"mod.site.theme.setting.accent.option.violet\":\"Фиолетовый\",\"mod.site.theme.setting.accent.option.custom\":\"Свой\",\"mod.site.theme.setting.accentColor\":\"Свой цвет акцента\",\"mod.site.theme.setting.backdrop\":\"Подложка\",\"mod.site.theme.setting.backdrop.option.none\":\"Нет\",\"mod.site.theme.setting.backdrop.option.aurora\":\"Сияние\",\"mod.site.theme.setting.backdrop.option.nebula\":\"Туманность\",\"mod.site.theme.setting.backdrop.option.sunset\":\"Закат\",\"mod.site.theme.setting.backdrop.option.ocean\":\"Океан\",\"mod.site.theme.setting.backdrop.option.dots\":\"Точки\",\"mod.site.theme.setting.backdrop.option.grid\":\"Сетка\",\"mod.site.theme.setting.backdrop.option.image\":\"Картинка\",\"mod.site.theme.setting.backdropImage\":\"Ссылка на картинку\",\"mod.site.theme.setting.backdropImage.hint\":\"Ссылка на картинку или файл (кнопка ниже).\",\"mod.site.theme.setting.backdropDim\":\"Затемнение картинки\",\"mod.site.theme.setting.backdropBlur\":\"Размытие картинки\",\"mod.site.theme.setting.surfaceOpacity\":\"Непрозрачность карточек поверх подложки\",\"mod.site.theme.setting.customCss\":\"Свой CSS\",\"mod.site.theme.setting.customCss.hint\":\"Добавляется после темы. Переменные палитры: --pfd-t-bg, --pfd-t-surface, --pfd-t-text, --pfd-t-muted, --pfd-t-border, --pfd-t-accent.\",\"mod.nav.unifiedUrl.name\":\"Один адрес для авторов\",\"mod.nav.unifiedUrl.description\":\"Открывает страницы author.fanbox.cc по адресу www.fanbox.cc/@author, чтобы настройки, история и вход были на одном сайте.\",\"mod.welcome.name\":\"Подсказки и новости\",\"mod.welcome.description\":\"Подсказка при первом запуске и заметка после обновления.\",\"naming.saved\":\"Сохранённые шаблоны\",\"naming.saveCurrent\":\"Сохранить текущие шаблоны\",\"naming.useSaved\":\"Использовать эти шаблоны\",\"naming.deleteSaved\":\"Удалить\",\"naming.noSaved\":\"Пока нет.\",\"welcome.title\":\"BetterFanbox готов\",\"welcome.text\":\"Кнопка справа внизу (Alt+X) открывает панель со скачиванием для текущей страницы. В настройках есть и палитры для самого сайта.\",\"welcome.open\":\"Открыть панель\",\"welcome.updated\":\"BetterFanbox обновлён до {version}\",\"welcome.whatsNew\":\"Что нового\",\"scope.title\":\"Какие посты\",\"scope.mode.all\":\"Все\",\"scope.mode.date\":\"По датам\",\"scope.mode.id\":\"По ID\",\"scope.mode.count\":\"Последние\",\"scope.from\":\"Опубликован с\",\"scope.to\":\"Опубликован до\",\"scope.idFrom\":\"С ID\",\"scope.idTo\":\"До ID\",\"scope.count\":\"Сколько последних постов\",\"scope.countUnit\":\"последних постов\",\"scope.preset.week\":\"Неделя\",\"scope.preset.month\":\"Месяц\",\"scope.preset.quarter\":\"3 месяца\",\"scope.preset.year\":\"Год\",\"scope.sum.all\":\"Все посты, включая старые страницы.\",\"scope.sum.dateBoth\":\"Посты с {from} по {to}. Более старые страницы не запрашиваются.\",\"scope.sum.dateFrom\":\"Посты с {from}. Более старые страницы не запрашиваются.\",\"scope.sum.dateTo\":\"Посты до {to}.\",\"scope.sum.idBoth\":\"ID постов от {from} до {to}.\",\"scope.sum.idFrom\":\"ID постов от {from}.\",\"scope.sum.idTo\":\"ID постов до {to}.\",\"scope.sum.count\":\"{count, plural, one{Последний # пост} few{Последние # поста} many{Последние # постов} other{Последние # поста}} (для подписок: у каждого автора).\",\"scope.filters\":\"{count, plural, one{+ # фильтр} few{+ # фильтра} many{+ # фильтров} other{+ # фильтра}}\",\"listed.search\":\"Найти в списке\",\"listed.all\":\"Выбрать все показанные\",\"listed.count\":\"{picked} из {total} постов · файлов: {files}\",\"listed.files\":\"{count, plural, one{# файл} few{# файла} many{# файлов} other{# файла}}\",\"listed.save\":\"Сохранить список (JSON)\",\"mod.scope.name\":\"Диапазон сбора\",\"mod.scope.description\":\"Все посты, по датам, по ID или последние. Это же выбирается в панели загрузки.\",\"mod.scope.setting.mode\":\"Брать\",\"mod.scope.setting.mode.option.all\":\"Все посты\",\"mod.scope.setting.mode.option.date\":\"По датам\",\"mod.scope.setting.mode.option.id\":\"По ID поста\",\"mod.scope.setting.mode.option.count\":\"Последние посты\",\"mod.scope.setting.dateFrom\":\"Опубликован с\",\"mod.scope.setting.dateTo\":\"Опубликован до\",\"mod.scope.setting.idFrom\":\"С ID поста\",\"mod.scope.setting.idTo\":\"До ID поста\",\"mod.scope.setting.idTo.hint\":\"0: без ограничения.\",\"mod.scope.setting.count\":\"Сколько\",\"mod.scope.setting.count.hint\":\"Для подписок считается у каждого автора.\",\"panel.dragHint\":\"Перетащите, чтобы сдвинуть панель; двойной щелчок вернёт её на место\",\"job.listedPosts\":\"{count, plural, one{В списке # пост} few{В списке # поста} many{В списке # постов} other{В списке # поста}}\",\"job.scanPosts\":\"Чтение постов: {read} из {total}\",\"job.scanPages\":\"Чтение списка: страница {page} из {total}\",\"job.scanPage\":\"Чтение списка: страница {page}\",\"job.scanCreator\":\"Автор {n} из {total}: {name}\",\"listed.countPosts\":\"{picked} из {total} постов · файлы посчитаются при чтении\",\"listed.free\":\"бесплатно\",\"listed.locked\":\"не входит в ваш план (только обложка)\",\"resume.listTitle\":\"Собранный список ждёт\",\"resume.listDescription\":\"{label}: {count, plural, one{# пост} few{# поста} many{# постов} other{# поста}}\",\"resume.openList\":\"Открыть список\",\"mod.look.setting.theme\":\"Тема панели\",\"mod.look.setting.theme.option.auto\":\"Как в системе\",\"mod.look.setting.theme.option.light\":\"Светлая\",\"mod.look.setting.theme.option.dark\":\"Тёмная\",\"mod.look.setting.motion\":\"Анимации\",\"mod.look.setting.motion.option.auto\":\"Как в системе\",\"mod.look.setting.motion.option.on\":\"Включены\",\"mod.look.setting.motion.option.off\":\"Выключены\",\"mod.look.setting.dockSide\":\"Положение кнопки\",\"mod.look.setting.dockSide.option.right\":\"Справа внизу\",\"mod.look.setting.dockSide.option.left\":\"Слева внизу\",\"mod.look.setting.theme.option.site\":\"Как тема сайта\",\"mod.look.setting.theme.option.preset.dark\":\"Тёмная (графит)\",\"mod.look.setting.theme.option.preset.midnight\":\"Полночь (чёрная для OLED)\",\"mod.look.setting.theme.option.preset.dim\":\"Приглушённая синяя\",\"mod.look.setting.theme.option.preset.nord\":\"Nord\",\"mod.look.setting.theme.option.preset.dusk\":\"Сумерки (фиолетовая)\",\"mod.look.setting.theme.option.preset.forest\":\"Лес\",\"mod.look.setting.theme.option.preset.rose\":\"Розовая\",\"mod.look.setting.theme.option.preset.coffee\":\"Кофе\",\"mod.look.setting.theme.option.preset.sepia\":\"Сепия (светлая)\",\"mod.look.setting.theme.option.preset.paper\":\"Мягкая светлая\",\"mod.look.setting.accent\":\"Акцентный цвет\",\"mod.look.setting.accent.option.auto\":\"Из темы\",\"mod.look.setting.accent.option.site\":\"Как тема сайта\",\"mod.look.setting.accent.option.fanbox\":\"Синий Fanbox\",\"mod.look.setting.accent.option.blue\":\"Синий\",\"mod.look.setting.accent.option.cyan\":\"Бирюзовый\",\"mod.look.setting.accent.option.green\":\"Зелёный\",\"mod.look.setting.accent.option.yellow\":\"Жёлтый\",\"mod.look.setting.accent.option.orange\":\"Оранжевый\",\"mod.look.setting.accent.option.red\":\"Красный\",\"mod.look.setting.accent.option.pink\":\"Розовый\",\"mod.look.setting.accent.option.violet\":\"Фиолетовый\",\"mod.look.setting.radius\":\"Углы\",\"mod.look.setting.radius.option.square\":\"Острые\",\"mod.look.setting.radius.option.default\":\"Скруглённые\",\"mod.look.setting.radius.option.round\":\"Очень круглые\",\"mod.look.setting.dockSize\":\"Размер кнопки скачивания\",\"mod.look.setting.dockSize.option.small\":\"Маленькая\",\"mod.look.setting.dockSize.option.medium\":\"Средняя\",\"mod.look.setting.dockSize.option.large\":\"Большая\",\"mod.look.setting.dockColor\":\"Цвет кнопки скачивания\",\"mod.look.setting.dockColor.option.theme\":\"Как панель\",\"mod.look.setting.dockColor.option.accent\":\"Акцентный цвет\",\"mod.look.setting.dockColor.option.fanbox\":\"Синий Fanbox\",\"mod.look.setting.dockColor.option.custom\":\"Свой\",\"mod.look.setting.dockCustom\":\"Цвет кнопки\",\"mod.look.setting.panelPos\":\"Положение панели\",\"mod.look.name\":\"Панель и кнопка\",\"mod.look.description\":\"Тема, цвета и углы панели; размер, цвет и место кнопки скачивания.\",\"mod.look.setting.dockSide.hint\":\"Кнопку и панель можно и перетащить. Выбор угла здесь вернёт обе на место.\",\"mod.look.setting.dockPos\":\"Положение кнопки\",\"preview.title\":\"Как это выглядит\",\"preview.progress\":\"Пример прогресса\",\"preview.status\":\"Чтение постов: 8 из 12\",\"preview.download\":\"Скачать\",\"preview.list\":\"Только список\",\"preview.postTitle\":\"Название поста\",\"preview.files\":\"файлов\",\"preview.support\":\"Поддержать\",\"preview.link\":\"Ссылка\",\"mod.look.setting.motion.option.auto.hint\":\"Следует системной настройке «уменьшить движение».\",\"mod.look.setting.motion.option.on.hint\":\"Панель выезжает и проявляется, кнопка пружинит при нажатии.\",\"mod.look.setting.motion.option.off.hint\":\"Всё появляется сразу, без движения.\",\"mod.content.text.setting.format.option.txt.hint\":\"Только слова: абзацы строками, ссылки простыми адресами. Откроется где угодно.\",\"mod.content.text.setting.format.option.html.hint\":\"Страница, которая открывается в браузере и сохраняет заголовки, жирный текст и ссылки.\",\"mod.download.setting.mode.option.zip.hint\":\"Пример: «fanbox Artist 2026-12-04 15-30.zip», внутри fanbox/Artist/2026-11-27-Название поста/…\",\"mod.download.setting.mode.option.files.hint\":\"Пример: Загрузки/fanbox/Artist/2026-11-27-Название поста/… — по папке на пост.\",\"mod.download.setting.imageSize.option.original.hint\":\"Картинка такой, какой автор её загрузил: полное разрешение, часто несколько МБ.\",\"mod.download.setting.imageSize.option.thumbnail.hint\":\"Длинная сторона около 1200 px, несколько сотен КБ: быстрее и меньше, но детали теряются.\",\"mod.download.setting.zipPerPost.option.auto.hint\":\"Папки там, где их можно создать; иначе «2026-11-27-Название поста.zip».\",\"mod.download.setting.zipPerPost.option.always.hint\":\"Каждый пост сохраняется одним файлом «2026-11-27-Название поста.zip».\",\"mod.download.setting.zipPerPost.option.never.hint\":\"Всегда отдельные файлы, без упаковки.\",\"mod.download.setting.conflict.option.uniquify.hint\":\"photo.png уже есть: новый сохранится как «photo (1).png».\",\"mod.download.setting.conflict.option.overwrite.hint\":\"photo.png заменится новым файлом.\",\"mod.download.setting.conflict.option.prompt.hint\":\"Браузер спросит, куда сохранить каждый такой файл.\",\"mod.site.theme.setting.when.option.always.hint\":\"Fanbox в теме и днём, и ночью.\",\"mod.site.theme.setting.when.option.system.hint\":\"Тема только пока в системе тёмный режим; в светлом Fanbox выглядит как обычно.\"}")
 	};
 	var zh_CN_default = {
 		code: "zh-CN",
@@ -1892,7 +1892,16 @@
 		"listed.locked": "not in your plan (cover only)",
 		"resume.listTitle": "A collected list is waiting",
 		"resume.listDescription": "{label}: {count, plural, one{# post} other{# posts}}",
-		"resume.openList": "Open the list"
+		"resume.openList": "Open the list",
+		"preview.title": "Preview",
+		"preview.progress": "Example progress",
+		"preview.status": "Reading posts: 8 of 12",
+		"preview.download": "Download",
+		"preview.list": "List only",
+		"preview.postTitle": "Post title",
+		"preview.files": "files",
+		"preview.support": "Support",
+		"preview.link": "A link"
 	};
 	var pluralRules = new Map();
 	function pluralCategory(locale, n) {
@@ -3671,6 +3680,111 @@ ${css}
 			duration: 360,
 			easing: SPRING
 		});
+	}
+	function paletteSwatch(p) {
+		const node = el("span", { className: "pfd-sw pfd-sw-pal" });
+		node.style.background = `linear-gradient(90deg, ${p.bg} 0 42%, ${p.surface} 42% 76%, ${p.accent} 76%)`;
+		return node;
+	}
+	function splitSwatch(light, dark) {
+		const node = el("span", { className: "pfd-sw" });
+		node.style.background = `linear-gradient(135deg, ${light} 0 50%, ${dark} 50%)`;
+		return node;
+	}
+	function colorDot(color) {
+		const node = el("span", { className: "pfd-sw-dot" });
+		if (color) node.style.background = color;
+		else node.classList.add("pfd-sw-dot--none");
+		return node;
+	}
+	function glyph(text) {
+		return el("span", { className: "pfd-sw-text" }, [text]);
+	}
+	function cornerSample(radius) {
+		const node = el("span", { className: "pfd-sw-corner" });
+		node.style.borderRadius = radius;
+		return node;
+	}
+	function dockSample(size, color, fg) {
+		const px = Math.round(size * .5);
+		const node = el("span", { className: "pfd-sw-dock" }, [kitIcon("download")]);
+		node.style.width = node.style.height = `${px}px`;
+		if (color) node.style.background = color;
+		if (fg) node.style.color = fg;
+		return node;
+	}
+	function cornerOfScreen(side) {
+		return el("span", { className: "pfd-sw-screen" }, [el("span", { className: `pfd-sw-screen__dot pfd-sw-screen__dot--${side}` })]);
+	}
+	function setThemeVars(node, base, opts = {}) {
+		const css = paletteVars(base, opts);
+		node.style.cssText += css.slice(css.indexOf("{") + 1, css.lastIndexOf("}"));
+	}
+	function backdropSample(base, b) {
+		const node = el("span", { className: "pfd-sw pfd-sw-backdrop" });
+		setThemeVars(node, base);
+		const layers = backdropLayers(b);
+		node.style.background = layers ? `${layers}, ${base.bg}` : base.bg;
+		if (!layers && b.kind === "image") node.append(kitIcon("image"));
+		return node;
+	}
+	function panelPreview() {
+		const bar = progress({
+			value: 62,
+			ariaLabel: t("preview.progress")
+		});
+		const panel = el("div", { className: "pfd-lookpv__panel" }, [
+			el("div", { className: "pfd-lookpv__head" }, [el("b", {}, ["BetterFanbox"]), kitIcon("x")]),
+			el("div", { className: "pfd-lookpv__line" }, [t("preview.status")]),
+			bar,
+			el("div", { className: "pfd-lookpv__actions" }, [button({
+				icon: "download",
+				size: "sm",
+				label: t("preview.download")
+			}), button({
+				variant: "outline",
+				size: "sm",
+				label: t("preview.list")
+			})])
+		]);
+		for (const b of panel.querySelectorAll("button")) b.tabIndex = -1;
+		const node = el("div", { className: "pfd-preview pfd-lookpv" }, [panel, el("span", { className: "pfd-lookpv__dock" }, [kitIcon("download")])]);
+		node.setAttribute("aria-hidden", "true");
+		return node;
+	}
+	function sitePreview(base, b, surfaceOpacity) {
+		const layers = backdropLayers(b);
+		const page = el("div", { className: "pfd-preview pfd-sitepv" });
+		setThemeVars(page, base, {
+			backdrop: !!layers,
+			surfaceOpacity
+		});
+		const back = el("div", { className: "pfd-sitepv__back" });
+		back.style.background = layers ? `${layers}, ${base.bg}` : base.bg;
+		if (b.kind === "image" && b.blur) back.style.filter = `blur(${Math.min(40, b.blur) / 3}px)`;
+		const line = (w, cls = "") => {
+			const n = el("span", { className: `pfd-sitepv__line ${cls}` });
+			n.style.width = `${w}%`;
+			return n;
+		};
+		page.append(back, el("div", { className: "pfd-sitepv__bar" }, [
+			el("span", { className: "pfd-sitepv__logo" }),
+			line(28),
+			el("span", { className: "pfd-sitepv__avatar" })
+		]), el("div", { className: "pfd-sitepv__card" }, [
+			el("div", { className: "pfd-sitepv__title" }, [t("preview.postTitle")]),
+			el("div", { className: "pfd-sitepv__meta" }, ["2026-11-27 · 12 ", t("preview.files")]),
+			el("div", { className: "pfd-sitepv__image" }),
+			line(92),
+			line(76),
+			line(54, "pfd-sitepv__line--muted"),
+			el("div", { className: "pfd-sitepv__actions" }, [el("span", { className: "pfd-sitepv__btn" }, [t("preview.support")]), el("span", { className: "pfd-sitepv__link" }, [t("preview.link")])])
+		]));
+		page.setAttribute("aria-hidden", "true");
+		return page;
+	}
+	function previewBlock(content) {
+		return el("div", { className: "pfd-set pfd-set--stack" }, [el("div", { className: "pfd-preview__caption" }, [t("preview.title")]), content]);
 	}
 	var Emitter = class {
 		handlers = new Map();
@@ -6491,7 +6605,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		const value = getModuleSetting(m.id, s.key);
 		const set = (v) => {
 			setModuleSetting(m.id, s.key, v);
-			if (m.settings?.some((o) => o.visibleIf) || s.key === "showAdvanced") rerender();
+			if (m.settings?.some((o) => o.visibleIf || o.optionHints) || m.settingsExtra || s.key === "showAdvanced") rerender();
 		};
 		switch (s.type) {
 			case "boolean": return switchControl({
@@ -6514,15 +6628,17 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				});
 				return node;
 			}
-			case "select": return select({
-				value,
-				ariaLabel: setLabel(m, s),
-				options: (s.options ?? []).map((o) => ({
-					value: o.value,
-					label: tx(`mod.${m.id}.setting.${s.key}.option.${o.value}`, o.label)
-				})),
-				onChange: (v) => set(v)
-			});
+			case "select":
+				if (s.optionPreview) return optionTiles(m, s, value, set);
+				return select({
+					value,
+					ariaLabel: setLabel(m, s),
+					options: (s.options ?? []).map((o) => ({
+						value: o.value,
+						label: tx(`mod.${m.id}.setting.${s.key}.option.${o.value}`, o.label)
+					})),
+					onChange: (v) => set(v)
+				});
 			case "list": return textarea({
 				value: value.join("\n"),
 				rows: 3,
@@ -6570,14 +6686,44 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			});
 		}
 	}
+	function optionTiles(m, s, value, set) {
+		const group = el("div", {
+			className: "pfd-tiles",
+			role: "radiogroup"
+		});
+		group.setAttribute("aria-label", setLabel(m, s));
+		for (const o of s.options ?? []) {
+			const label = tx(`mod.${m.id}.setting.${s.key}.option.${o.value}`, o.label);
+			const tile = el("button", {
+				type: "button",
+				className: "pfd-tile",
+				role: "radio",
+				title: label
+			}, [el("span", { className: "pfd-tile__sample" }, [s.optionPreview(o.value)]), el("span", { className: "pfd-tile__label" }, [label])]);
+			tile.setAttribute("aria-checked", String(o.value === value));
+			tile.addEventListener("click", () => {
+				for (const other of group.querySelectorAll(".pfd-tile")) other.setAttribute("aria-checked", String(other === tile));
+				set(o.value);
+			});
+			group.append(tile);
+		}
+		return group;
+	}
+	function optionHint(m, s) {
+		const value = String(getModuleSetting(m.id, s.key));
+		const english = s.optionHints?.[value];
+		return english ? tx(`mod.${m.id}.setting.${s.key}.option.${value}.hint`, english) : "";
+	}
 	function settingRow(m, s, rerender) {
-		const stacked = s.type === "list" || s.type === "text" || s.type === "code";
+		const stacked = s.type === "list" || s.type === "text" || s.type === "code" || !!s.optionPreview;
 		const ctl = control(m, s, rerender);
 		const hint = setHint(m, s);
+		const example = optionHint(m, s);
 		const row = el("div", { className: `pfd-set${stacked ? " pfd-set--stack" : ""}` }, [
 			el("div", { className: "pfd-set__label" }, [setLabel(m, s)]),
 			el("div", { className: "pfd-set__control" }, [ctl, s.unit ? el("span", { className: "pfd-set__unit" }, [tx(`unit.${s.unit}`, s.unit)]) : null]),
-			hint ? el("div", { className: "pfd-set__hint" }, [hint]) : null
+			hint ? el("div", { className: "pfd-set__hint" }, [hint]) : null,
+			example ? el("div", { className: "pfd-set__example" }, [example]) : null
 		]);
 		if (s.advanced) row.dataset.advanced = t("settings.advancedBadge");
 		return row;
@@ -6839,7 +6985,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			el("div", {}, [
 				el("b", {}, ["BetterFanbox "]),
 				badge({
-					text: "6.1.2",
+					text: "6.1.3",
 					variant: "secondary"
 				}),
 				" ",
@@ -7408,6 +7554,62 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 .pfd-set { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; padding: 10px 2px; border-bottom: 1px solid var(--pfd-border); }
 .pfd-set:last-child { border-bottom: 0; }
 .pfd-set--stack { grid-template-columns: 1fr; }
+.pfd-set__example { grid-column: 1 / -1; font-size: 12px; line-height: 1.45; color: var(--pfd-foreground); opacity: .78; padding: 6px 8px; border-radius: var(--pfd-radius);
+  background: var(--pfd-muted); font-variant-numeric: tabular-nums; }
+
+/* ---- option tiles ---- */
+.pfd-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 6px; width: 100%; }
+.pfd-tile { display: flex; flex-direction: column; align-items: stretch; gap: 5px; padding: 6px; border-radius: calc(var(--pfd-radius) + 2px); cursor: pointer;
+  border: 1px solid var(--pfd-border); background: var(--pfd-card); color: var(--pfd-foreground); font: 500 11px/1.25 var(--pfd-font); text-align: left;
+  transition: border-color .15s, box-shadow .15s, transform .15s; }
+.pfd-tile:hover { border-color: color-mix(in srgb, var(--pfd-foreground) 30%, var(--pfd-border)); }
+.pfd-tile:active { transform: scale(.97); }
+.pfd-tile[aria-checked="true"] { border-color: var(--pfd-primary); box-shadow: 0 0 0 1px var(--pfd-primary); }
+.pfd-tile:focus-visible { outline: 2px solid var(--pfd-ring); outline-offset: 2px; }
+.pfd-tile__sample { display: grid; place-items: center; height: 38px; border-radius: var(--pfd-radius); overflow: hidden; background: var(--pfd-muted); }
+.pfd-tile__label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pfd-sw { display: block; width: 100%; height: 100%; }
+.pfd-sw-dot { display: block; width: 18px; height: 18px; border-radius: 999px; box-shadow: 0 0 0 2px rgba(255,255,255,.18), 0 1px 3px rgba(0,0,0,.3); }
+.pfd-sw-text { font-size: 18px; color: var(--pfd-muted-foreground); }
+
+/* ---- live previews ---- */
+.pfd-preview { border: 1px solid var(--pfd-border); border-radius: calc(var(--pfd-radius) + 4px); overflow: hidden; }
+.pfd-sw-dot--none { background: transparent; border: 1.5px dashed var(--pfd-muted-foreground); box-shadow: none; }
+.pfd-sw-corner { display: block; width: 26px; height: 26px; background: var(--pfd-primary); opacity: .85; }
+.pfd-sw-dock { display: grid; place-items: center; border-radius: 999px; background: var(--pfd-primary); color: var(--pfd-primary-foreground); box-shadow: 0 3px 8px -2px rgba(0,0,0,.4); }
+.pfd-sw-dock .pfd-ui-icon { width: 46%; height: 46%; }
+.pfd-sw-screen { position: relative; display: block; width: 46px; height: 30px; border-radius: 4px; border: 1.5px solid var(--pfd-muted-foreground); opacity: .9; }
+.pfd-sw-screen__dot { position: absolute; bottom: 3px; width: 8px; height: 8px; border-radius: 999px; background: var(--pfd-primary); }
+.pfd-sw-screen__dot--right { right: 3px; } .pfd-sw-screen__dot--left { left: 3px; }
+.pfd-sw-backdrop { display: grid; place-items: center; color: var(--pfd-t-text); }
+.pfd-sw-backdrop .pfd-ui-icon { width: 18px; height: 18px; opacity: .7; }
+
+.pfd-lookpv { position: relative; height: 168px; padding: 12px; background: repeating-linear-gradient(45deg, var(--pfd-muted) 0 10px, transparent 10px 20px); }
+.pfd-lookpv__panel { width: min(250px, 72%); display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; background: var(--pfd-card); color: var(--pfd-card-foreground);
+  border: 1px solid var(--pfd-border); border-radius: calc(var(--pfd-radius) + 4px); box-shadow: 0 10px 30px -10px rgba(0,0,0,.45); font-size: 12px; }
+.pfd-lookpv__head { display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+.pfd-lookpv__head .pfd-ui-icon { width: 14px; height: 14px; opacity: .6; }
+.pfd-lookpv__line { color: var(--pfd-muted-foreground); }
+.pfd-lookpv__actions { display: flex; gap: 6px; pointer-events: none; }
+.pfd-lookpv__dock { position: absolute; right: 14px; bottom: 14px; display: grid; place-items: center; width: var(--pfd-dock-size, 52px); height: var(--pfd-dock-size, 52px); border-radius: 999px;
+  border: 1px solid var(--pfd-border); background: var(--pfd-dock-bg, var(--pfd-primary)); color: var(--pfd-dock-fg, var(--pfd-primary-foreground)); box-shadow: 0 8px 24px -6px rgba(0,0,0,.45); }
+.pfd-lookpv__dock .pfd-ui-icon { width: calc(var(--pfd-dock-size, 52px) * .42); height: calc(var(--pfd-dock-size, 52px) * .42); }
+
+.pfd-sitepv { position: relative; isolation: isolate; height: 190px; padding: 0 12px 12px; color: var(--pfd-t-text); font-size: 12px; background: var(--pfd-t-bg); }
+.pfd-sitepv__back { position: absolute; inset: 0; z-index: -1; }
+.pfd-sitepv__bar { display: flex; align-items: center; gap: 8px; height: 30px; margin: 0 -12px 10px; padding: 0 12px; background: var(--pfd-t-surface); border-bottom: 1px solid var(--pfd-t-border); }
+.pfd-sitepv__logo { width: 16px; height: 16px; border-radius: 4px; background: var(--pfd-t-accent); }
+.pfd-sitepv__avatar { width: 16px; height: 16px; margin-left: auto; border-radius: 999px; background: var(--pfd-t-surface3); }
+.pfd-sitepv__card { display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 8px; background: var(--pfd-t-surface); border: 1px solid var(--pfd-t-border); }
+.pfd-sitepv__title { font-weight: 700; font-size: 13px; }
+.pfd-sitepv__meta { color: var(--pfd-t-muted); font-size: 11px; }
+.pfd-sitepv__image { height: 34px; border-radius: 6px; background: linear-gradient(120deg, var(--pfd-t-surface3), var(--pfd-t-surface2)); }
+.pfd-sitepv__line { display: block; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--pfd-t-text) 55%, transparent); }
+.pfd-sitepv__line--muted { background: var(--pfd-t-border-strong); }
+.pfd-sitepv__actions { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
+.pfd-sitepv__btn { padding: 3px 10px; border-radius: 999px; background: var(--pfd-t-accent); color: var(--pfd-t-accent-text); font-weight: 600; font-size: 11px; }
+.pfd-sitepv__link { color: var(--pfd-t-accent); text-decoration: underline; font-size: 11px; }
+.pfd-preview__caption { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--pfd-muted-foreground); margin-bottom: 6px; }
 .pfd-set__label { font-size: 13px; font-weight: 500; }
 .pfd-set__hint { font-size: 12px; color: var(--pfd-muted-foreground); line-height: 1.45; grid-column: 1 / -1; }
 .pfd-set__control { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
@@ -8114,11 +8316,11 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			const startX = event.clientX;
 			const startY = event.clientY;
 			dragged = false;
+			button.setPointerCapture(event.pointerId);
 			const move = (e) => {
 				if (!dragged && Math.hypot(e.clientX - startX, e.clientY - startY) < 6) return;
 				if (!dragged) {
 					dragged = true;
-					button.setPointerCapture(e.pointerId);
 					button.dataset.dragging = "";
 				}
 				placeDock(rect.left + e.clientX - startX, rect.top + e.clientY - startY);
@@ -8278,23 +8480,33 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		round: "0.9rem"
 	};
 	var appliedVars = [];
+	function themePalette(theme) {
+		if (theme === "site") return getSitePalette();
+		return theme?.startsWith("preset.") ? PRESETS.find((p) => `preset.${p.id}` === theme) ?? null : null;
+	}
+	function lookAccent() {
+		const key = getModuleSetting(LOOK, "accent");
+		return key === "site" ? getSitePalette()?.accent : ACCENTS[key];
+	}
+	function dockColorFor(choice) {
+		if (choice === "custom") return getModuleSetting(LOOK, "dockCustom");
+		if (choice === "fanbox") return ACCENTS.fanbox;
+		if (choice === "accent") return lookAccent() ?? themePalette(getModuleSetting(LOOK, "theme"))?.accent ?? getSitePalette()?.accent ?? ACCENTS.fanbox;
+		return null;
+	}
 	function applyAppearance() {
 		const g = (key) => getModuleSetting(LOOK, key);
 		const theme = g("theme");
-		let palette = null;
-		if (theme === "site") palette = getSitePalette();
-		else if (theme.startsWith("preset.")) palette = PRESETS.find((p) => `preset.${p.id}` === theme) ?? null;
+		const palette = themePalette(theme);
 		const site = document.documentElement.dataset.pfdSiteTheme;
 		const dark = palette ? isDarkPalette(palette) : theme === "light" || theme === "dark" ? theme === "dark" : site ? site === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
 		setKitTheme(dark ? "dark" : "light");
 		const vars = palette ? paletteTokens(palette) : {};
-		const accentKey = g("accent");
-		const accent = accentKey === "site" ? getSitePalette()?.accent : ACCENTS[accentKey];
+		const accent = lookAccent();
 		if (accent) Object.assign(vars, accentTokens(accent, vars["--pfd-muted-foreground"] ?? (dark ? "#a1a1aa" : "#71717a")));
 		vars["--pfd-radius"] = RADII[g("radius")] ?? RADII.default;
 		vars["--pfd-dock-size"] = `${DOCK_SIZES[g("dockSize")] ?? DOCK_SIZES.medium}px`;
-		const dockColor = g("dockColor");
-		const dockBg = dockColor === "custom" ? g("dockCustom") : dockColor === "fanbox" ? ACCENTS.fanbox : dockColor === "accent" ? accent ?? palette?.accent ?? getSitePalette()?.accent ?? ACCENTS.fanbox : null;
+		const dockBg = dockColorFor(g("dockColor"));
 		if (dockBg) {
 			vars["--pfd-dock-bg"] = dockBg;
 			vars["--pfd-dock-fg"] = readableOn(dockBg);
@@ -8378,6 +8590,21 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				type: "select",
 				default: "auto",
 				label: "Panel theme",
+				optionPreview: (v) => {
+					if (v === "auto") return splitSwatch("#f4f4f5", "#18181b");
+					if (v === "light") return paletteSwatch({
+						bg: "#ffffff",
+						surface: "#f4f4f5",
+						accent: "#18181b"
+					});
+					if (v === "dark") return paletteSwatch({
+						bg: "#09090b",
+						surface: "#27272a",
+						accent: "#fafafa"
+					});
+					const p = themePalette(v);
+					return p ? paletteSwatch(p) : glyph("—");
+				},
 				options: [
 					{
 						value: "auto",
@@ -8406,6 +8633,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				type: "select",
 				default: "auto",
 				label: "Accent colour",
+				optionPreview: (v) => v === "auto" ? glyph("◐") : colorDot(v === "site" ? getSitePalette()?.accent : ACCENTS[v]),
 				options: [
 					{
 						value: "auto",
@@ -8426,6 +8654,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				type: "select",
 				default: "default",
 				label: "Corners",
+				optionPreview: (v) => cornerSample(RADII[v] ?? RADII.default),
 				options: [
 					{
 						value: "square",
@@ -8446,6 +8675,11 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				type: "select",
 				default: "auto",
 				label: "Animations",
+				optionHints: {
+					auto: "Follows the system \"reduce motion\" setting.",
+					on: "The panel slides and fades in, the button springs when pressed.",
+					off: "Everything appears at once, without movement."
+				},
 				options: [
 					{
 						value: "auto",
@@ -8467,6 +8701,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				default: "right",
 				label: "Download button position",
 				hint: "You can also drag the button and the panel. Choosing a corner here puts both back.",
+				optionPreview: (v) => cornerOfScreen(v === "left" ? "left" : "right"),
 				options: [{
 					value: "right",
 					label: "Bottom right"
@@ -8480,6 +8715,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				type: "select",
 				default: "medium",
 				label: "Download button size",
+				optionPreview: (v) => dockSample(DOCK_SIZES[v] ?? 52),
 				options: [
 					{
 						value: "small",
@@ -8500,6 +8736,10 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				type: "select",
 				default: "theme",
 				label: "Download button colour",
+				optionPreview: (v) => {
+					const bg = dockColorFor(v);
+					return dockSample(52, bg ?? void 0, bg ? readableOn(bg) : void 0);
+				},
 				options: [
 					{
 						value: "theme",
@@ -8541,6 +8781,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				visibleIf: () => false
 			}
 		],
+		settingsExtra: () => previewBlock(panelPreview()),
 		setup(ctx) {
 			window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => applyAppearance());
 			for (const key of APPEARANCE_KEYS) ctx.settings.onChange(key, () => applyAppearance());
@@ -8760,6 +9001,10 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			type: "select",
 			default: "txt",
 			label: "Format",
+			optionHints: {
+				txt: "Only the words: paragraphs as lines, links as plain addresses. Opens anywhere.",
+				html: "A page that opens in the browser and keeps headings, bold text and links."
+			},
 			options: [{
 				value: "txt",
 				label: "Text (.txt)"
@@ -8943,6 +9188,10 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				default: "zip",
 				label: "Save as",
 				hint: "The panel also has buttons for the other way and for only listing the posts first.",
+				optionHints: {
+					zip: "Example: \"fanbox Artist 2026-12-04 15-30.zip\" with fanbox/Artist/2026-11-27-Post title/… inside.",
+					files: "Example: Downloads/fanbox/Artist/2026-11-27-Post title/… — one folder per post."
+				},
 				options: [{
 					value: "zip",
 					label: "One archive per task"
@@ -8976,6 +9225,10 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				type: "select",
 				default: "original",
 				label: "Image size",
+				optionHints: {
+					original: "The picture as the creator uploaded it: full resolution, often several MB.",
+					thumbnail: "Long side about 1200 px, a few hundred KB: faster and smaller, less detail."
+				},
 				options: [{
 					value: "original",
 					label: "Original"
@@ -8990,6 +9243,11 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				default: "auto",
 				label: "One ZIP per post",
 				hint: "For files in folders. Auto packs posts into ZIP only where the download method cannot create folders.",
+				optionHints: {
+					auto: "Folders where they can be made; elsewhere \"2026-11-27-Post title.zip\".",
+					always: "Every post is saved as one \"2026-11-27-Post title.zip\".",
+					never: "Always separate files, never packed."
+				},
 				options: [
 					{
 						value: "auto",
@@ -9010,6 +9268,11 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				type: "select",
 				default: "uniquify",
 				label: "When a file already exists",
+				optionHints: {
+					uniquify: "photo.png is already there: the new one is saved as \"photo (1).png\".",
+					overwrite: "photo.png is replaced by the new file.",
+					prompt: "The browser asks where to save each such file."
+				},
 				options: [
 					{
 						value: "uniquify",
@@ -9971,8 +10234,16 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			});
 		}
 	}
+	function currentBackdrop(kind = get("backdrop")) {
+		return {
+			kind,
+			image: backdropImage(),
+			blur: get("backdropBlur"),
+			dim: get("backdropDim")
+		};
+	}
 	function settingsExtra(rerender) {
-		return el("div", { className: "pfd-set pfd-set--stack" }, [el("div", { className: "pfd-set__control pfd-row pfd-row--wrap" }, [
+		const buttons = [
 			button({
 				icon: "image",
 				variant: "outline",
@@ -9994,7 +10265,8 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				label: t("theme.copyCss"),
 				onClick: () => void copyCss()
 			})
-		]), el("div", { className: "pfd-set__hint" }, [t("theme.stylusHint")])]);
+		];
+		return el("div", {}, [previewBlock(sitePreview(palette(), currentBackdrop(), get("surfaceOpacity"))), el("div", { className: "pfd-set pfd-set--stack" }, [el("div", { className: "pfd-set__control pfd-row pfd-row--wrap" }, buttons), el("div", { className: "pfd-set__hint" }, [t("theme.stylusHint")])])]);
 	}
 	var opt = (value, label) => ({
 		value,
@@ -10006,6 +10278,13 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			type: "select",
 			default: "dark",
 			label: "Palette",
+			optionPreview: (v) => {
+				return paletteSwatch(PRESETS.find((x) => x.id === v) ?? {
+					bg: get("customBg"),
+					surface: get("customSurface"),
+					accent: palette().accent
+				});
+			},
 			options: [...PRESETS.map((p) => opt(p.id, p.label)), opt("custom", "Custom colours")]
 		},
 		{
@@ -10013,6 +10292,10 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			type: "select",
 			default: "always",
 			label: "When",
+			optionHints: {
+				always: "Fanbox is themed day and night.",
+				system: "Themed only while the system is in dark mode; in light mode Fanbox looks as usual."
+			},
 			options: [opt("always", "Always"), opt("system", "When the system is dark")]
 		},
 		{
@@ -10042,6 +10325,12 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			default: "palette",
 			label: "Accent colour",
 			hint: "Replaces Fanbox blue on buttons and links.",
+			optionPreview: (v) => {
+				if (v === "palette") return colorDot(PRESETS.find((x) => x.id === get("preset"))?.accent ?? ACCENTS.fanbox);
+				if (v === "keep") return colorDot(ACCENTS.fanbox);
+				if (v === "custom") return colorDot(get("accentColor"));
+				return ACCENTS[v] ? colorDot(ACCENTS[v]) : glyph("?");
+			},
 			options: [
 				opt("palette", "From the palette"),
 				opt("keep", "Keep Fanbox blue"),
@@ -10061,6 +10350,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			type: "select",
 			default: "none",
 			label: "Backdrop",
+			optionPreview: (v) => backdropSample(palette(), currentBackdrop(v)),
 			options: [
 				opt("none", "None"),
 				opt("aurora", "Aurora"),
@@ -10223,8 +10513,8 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			setup() {
 				const storage = getPlatform().storage;
 				storage.get(SEEN_KEY).then((seen) => {
-					if (seen === "6.1.2") return;
-					storage.set(SEEN_KEY, "6.1.2");
+					if (seen === "6.1.3") return;
+					storage.set(SEEN_KEY, "6.1.3");
 					if (!seen) toast({
 						title: t("welcome.title"),
 						description: t("welcome.text"),
@@ -10235,7 +10525,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 						}
 					});
 					else toast({
-						title: t("welcome.updated", { version: "6.1.2" }),
+						title: t("welcome.updated", { version: "6.1.3" }),
 						duration: 1e4,
 						link: {
 							label: t("welcome.whatsNew"),

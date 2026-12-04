@@ -36,8 +36,8 @@ function control(m: PfdModule, s: SettingDef, rerender: () => void): HTMLElement
   const value = getModuleSetting(m.id, s.key);
   const set = (v: SettingValue) => {
     setModuleSetting(m.id, s.key, v);
-    // Settings that show or hide others redraw the list
-    if (m.settings?.some((o) => o.visibleIf) || s.key === 'showAdvanced') rerender();
+    // Settings that show or hide others, or have examples and previews, redraw the list
+    if (m.settings?.some((o) => o.visibleIf || o.optionHints) || m.settingsExtra || s.key === 'showAdvanced') rerender();
   };
   switch (s.type) {
     case 'boolean':
@@ -58,6 +58,7 @@ function control(m: PfdModule, s: SettingDef, rerender: () => void): HTMLElement
       return node;
     }
     case 'select':
+      if (s.optionPreview) return optionTiles(m, s, value as string, set);
       return select({
         value: value as string,
         ariaLabel: setLabel(m, s),
@@ -103,14 +104,43 @@ function control(m: PfdModule, s: SettingDef, rerender: () => void): HTMLElement
   }
 }
 
+/** Options as tiles with an example each (colours, sizes, corners), as a radio group. */
+function optionTiles(m: PfdModule, s: SettingDef, value: string, set: (v: SettingValue) => void): HTMLElement {
+  const group = el('div', { className: 'pfd-tiles', role: 'radiogroup' });
+  group.setAttribute('aria-label', setLabel(m, s));
+  for (const o of s.options ?? []) {
+    const label = tx(`mod.${m.id}.setting.${s.key}.option.${o.value}`, o.label);
+    const tile = el('button', { type: 'button', className: 'pfd-tile', role: 'radio', title: label }, [
+      el('span', { className: 'pfd-tile__sample' }, [s.optionPreview!(o.value)]),
+      el('span', { className: 'pfd-tile__label' }, [label]),
+    ]);
+    tile.setAttribute('aria-checked', String(o.value === value));
+    tile.addEventListener('click', () => {
+      for (const other of group.querySelectorAll('.pfd-tile')) other.setAttribute('aria-checked', String(other === tile));
+      set(o.value);
+    });
+    group.append(tile);
+  }
+  return group;
+}
+
+/** The example for the chosen option of a select, if the setting has them. */
+function optionHint(m: PfdModule, s: SettingDef): string {
+  const value = String(getModuleSetting(m.id, s.key));
+  const english = s.optionHints?.[value];
+  return english ? tx(`mod.${m.id}.setting.${s.key}.option.${value}.hint`, english) : '';
+}
+
 function settingRow(m: PfdModule, s: SettingDef, rerender: () => void): HTMLElement {
-  const stacked = s.type === 'list' || s.type === 'text' || s.type === 'code';
+  const stacked = s.type === 'list' || s.type === 'text' || s.type === 'code' || !!s.optionPreview;
   const ctl = control(m, s, rerender);
   const hint = setHint(m, s);
+  const example = optionHint(m, s);
   const row = el('div', { className: `pfd-set${stacked ? ' pfd-set--stack' : ''}` }, [
     el('div', { className: 'pfd-set__label' }, [setLabel(m, s)]),
     el('div', { className: 'pfd-set__control' }, [ctl, s.unit ? el('span', { className: 'pfd-set__unit' }, [tx(`unit.${s.unit}`, s.unit)]) : null]),
     hint ? el('div', { className: 'pfd-set__hint' }, [hint]) : null,
+    example ? el('div', { className: 'pfd-set__example' }, [example]) : null,
   ]);
   if (s.advanced) row.dataset.advanced = t('settings.advancedBadge');
   return row;

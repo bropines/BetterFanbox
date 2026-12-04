@@ -38,6 +38,13 @@ export interface SettingDef {
   /** Shown only when this returns true (other settings of the same module). */
   visibleIf?: (get: (key: string) => SettingValue) => boolean;
   placeholder?: string;
+  /**
+   * Selects only: an example of what each option gives (a colour tile, a size, a corner). With it the
+   * options show as tiles instead of a dropdown.
+   */
+  optionPreview?: (value: string) => HTMLElement | null;
+  /** Selects only: an example for each option, shown under the control for the chosen one. */
+  optionHints?: Record<string, string>;
 }
 
 export type ModuleGroup = 'core' | 'download' | 'content' | 'tools' | 'interface';

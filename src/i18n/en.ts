@@ -263,6 +263,15 @@ export const en = {
   'resume.listTitle': "A collected list is waiting",
   'resume.listDescription': "{label}: {count, plural, one{# post} other{# posts}}",
   'resume.openList': "Open the list",
+  'preview.title': "Preview",
+  'preview.progress': "Example progress",
+  'preview.status': "Reading posts: 8 of 12",
+  'preview.download': "Download",
+  'preview.list': "List only",
+  'preview.postTitle': "Post title",
+  'preview.files': "files",
+  'preview.support': "Support",
+  'preview.link': "A link",
 } as const;
 
 export type UiKey = keyof typeof en;

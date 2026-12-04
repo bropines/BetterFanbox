@@ -473,11 +473,12 @@ function makeDockDraggable(button: HTMLButtonElement): void {
     const startX = event.clientX;
     const startY = event.clientY;
     dragged = false;
+    // Capture now: a fast first move can already be outside the button
+    button.setPointerCapture(event.pointerId);
     const move = (e: PointerEvent) => {
       if (!dragged && Math.hypot(e.clientX - startX, e.clientY - startY) < 6) return;
       if (!dragged) {
         dragged = true;
-        button.setPointerCapture(e.pointerId);
         button.dataset.dragging = '';
       }
       placeDock(rect.left + e.clientX - startX, rect.top + e.clientY - startY);

@@ -24,6 +24,7 @@ const ACCENT_LABELS: Record<string, string> = {
   violet: 'Violet',
 };
 import { setMotionPreference } from '../ui/motion';
+import { colorDot, cornerOfScreen, cornerSample, dockSample, glyph, panelPreview, paletteSwatch, previewBlock, splitSwatch } from '../ui/previews';
 import { mountUi, refreshPanel } from '../ui/panel';
 
 /** Modules that are mostly settings read elsewhere (jobs.ts builds a task from them). */
@@ -37,12 +38,29 @@ let appliedVars: string[] = [];
  * accent, corners, and the dock button's colour and size. Palettes go on the kit host as inline
  * variables, which win over the built-in light and dark tokens.
  */
+function themePalette(theme: string | undefined): PaletteBase | null {
+  if (theme === 'site') return getSitePalette();
+  return theme?.startsWith('preset.') ? (PRESETS.find((p) => `preset.${p.id}` === theme) ?? null) : null;
+}
+
+/** The accent the panel uses, or undefined for the theme's own. */
+function lookAccent(): string | undefined {
+  const key = getModuleSetting<string>(LOOK, 'accent');
+  return key === 'site' ? getSitePalette()?.accent : ACCENTS[key];
+}
+
+/** Colour of the download button for a choice; null: the panel's main colour. */
+function dockColorFor(choice: string): string | null {
+  if (choice === 'custom') return getModuleSetting<string>(LOOK, 'dockCustom');
+  if (choice === 'fanbox') return ACCENTS.fanbox!;
+  if (choice === 'accent') return lookAccent() ?? themePalette(getModuleSetting<string>(LOOK, 'theme'))?.accent ?? getSitePalette()?.accent ?? ACCENTS.fanbox!;
+  return null;
+}
+
 function applyAppearance(): void {
   const g = <T>(key: string) => getModuleSetting(LOOK, key) as T;
   const theme = g<string>('theme');
-  let palette: PaletteBase | null = null;
-  if (theme === 'site') palette = getSitePalette();
-  else if (theme.startsWith('preset.')) palette = PRESETS.find((p) => `preset.${p.id}` === theme) ?? null;
+  const palette = themePalette(theme);
   // "Like the system" follows the site theme's brightness when one is on
   const site = document.documentElement.dataset.pfdSiteTheme;
   const dark = palette
@@ -55,16 +73,13 @@ function applyAppearance(): void {
   setKitTheme((dark ? 'dark' : 'light') as KitTheme);
 
   const vars: Record<string, string> = palette ? paletteTokens(palette) : {};
-  const accentKey = g<string>('accent');
-  const accent = accentKey === 'site' ? getSitePalette()?.accent : ACCENTS[accentKey];
+  const accent = lookAccent();
   if (accent) Object.assign(vars, accentTokens(accent, vars['--pfd-muted-foreground'] ?? (dark ? '#a1a1aa' : '#71717a')));
   vars['--pfd-radius'] = RADII[g<string>('radius')] ?? RADII.default!;
 
   const size = DOCK_SIZES[g<string>('dockSize')] ?? DOCK_SIZES.medium!;
   vars['--pfd-dock-size'] = `${size}px`;
-  const dockColor = g<string>('dockColor');
-  const dockBg =
-    dockColor === 'custom' ? g<string>('dockCustom') : dockColor === 'fanbox' ? ACCENTS.fanbox : dockColor === 'accent' ? (accent ?? palette?.accent ?? getSitePalette()?.accent ?? ACCENTS.fanbox) : null;
+  const dockBg = dockColorFor(g<string>('dockColor'));
   if (dockBg) {
     vars['--pfd-dock-bg'] = dockBg;
     vars['--pfd-dock-fg'] = readableOn(dockBg);
@@ -138,6 +153,13 @@ export const lookModule: PfdModule = {
       type: 'select',
       default: 'auto',
       label: 'Panel theme',
+      optionPreview: (v) => {
+        if (v === 'auto') return splitSwatch('#f4f4f5', '#18181b');
+        if (v === 'light') return paletteSwatch({ bg: '#ffffff', surface: '#f4f4f5', accent: '#18181b' });
+        if (v === 'dark') return paletteSwatch({ bg: '#09090b', surface: '#27272a', accent: '#fafafa' });
+        const p = themePalette(v);
+        return p ? paletteSwatch(p) : glyph('—');
+      },
       options: [
         { value: 'auto', label: 'Like the system' },
         { value: 'light', label: 'Light' },
@@ -151,6 +173,7 @@ export const lookModule: PfdModule = {
       type: 'select',
       default: 'auto',
       label: 'Accent colour',
+      optionPreview: (v) => (v === 'auto' ? glyph('◐') : colorDot(v === 'site' ? getSitePalette()?.accent : ACCENTS[v])),
       options: [
         { value: 'auto', label: 'From the theme' },
         { value: 'site', label: 'Like the site theme' },
@@ -162,6 +185,7 @@ export const lookModule: PfdModule = {
       type: 'select',
       default: 'default',
       label: 'Corners',
+      optionPreview: (v) => cornerSample(RADII[v] ?? RADII.default!),
       options: [
         { value: 'square', label: 'Sharp' },
         { value: 'default', label: 'Rounded' },
@@ -173,6 +197,11 @@ export const lookModule: PfdModule = {
       type: 'select',
       default: 'auto',
       label: 'Animations',
+      optionHints: {
+        auto: 'Follows the system "reduce motion" setting.',
+        on: 'The panel slides and fades in, the button springs when pressed.',
+        off: 'Everything appears at once, without movement.',
+      },
       options: [
         { value: 'auto', label: 'Like the system' },
         { value: 'on', label: 'On' },
@@ -185,6 +214,7 @@ export const lookModule: PfdModule = {
       default: 'right',
       label: 'Download button position',
       hint: 'You can also drag the button and the panel. Choosing a corner here puts both back.',
+      optionPreview: (v) => cornerOfScreen(v === 'left' ? 'left' : 'right'),
       options: [
         { value: 'right', label: 'Bottom right' },
         { value: 'left', label: 'Bottom left' },
@@ -195,6 +225,7 @@ export const lookModule: PfdModule = {
       type: 'select',
       default: 'medium',
       label: 'Download button size',
+      optionPreview: (v) => dockSample(DOCK_SIZES[v] ?? 52),
       options: [
         { value: 'small', label: 'Small' },
         { value: 'medium', label: 'Medium' },
@@ -206,6 +237,10 @@ export const lookModule: PfdModule = {
       type: 'select',
       default: 'theme',
       label: 'Download button colour',
+      optionPreview: (v) => {
+        const bg = dockColorFor(v);
+        return dockSample(52, bg ?? undefined, bg ? readableOn(bg) : undefined);
+      },
       options: [
         { value: 'theme', label: 'Like the panel' },
         { value: 'accent', label: 'Accent colour' },
@@ -218,6 +253,7 @@ export const lookModule: PfdModule = {
     { key: 'panelPos', type: 'text', default: '', label: 'Panel position', visibleIf: () => false },
     { key: 'dockPos', type: 'text', default: '', label: 'Button position', visibleIf: () => false },
   ],
+  settingsExtra: () => previewBlock(panelPreview()),
   setup(ctx) {
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyAppearance());
     for (const key of APPEARANCE_KEYS) ctx.settings.onChange(key, () => applyAppearance());
@@ -344,6 +380,10 @@ export const textModule: PfdModule = {
       type: 'select',
       default: 'txt',
       label: 'Format',
+      optionHints: {
+        txt: 'Only the words: paragraphs as lines, links as plain addresses. Opens anywhere.',
+        html: 'A page that opens in the browser and keeps headings, bold text and links.',
+      },
       options: [
         { value: 'txt', label: 'Text (.txt)' },
         { value: 'html', label: 'Web page (.html)' },

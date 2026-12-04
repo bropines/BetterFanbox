@@ -19,6 +19,10 @@ export const downloadModule: PfdModule = {
       default: 'zip',
       label: 'Save as',
       hint: 'The panel also has buttons for the other way and for only listing the posts first.',
+      optionHints: {
+        zip: 'Example: "fanbox Artist 2026-12-04 15-30.zip" with fanbox/Artist/2026-11-27-Post title/… inside.',
+        files: 'Example: Downloads/fanbox/Artist/2026-11-27-Post title/… — one folder per post.',
+      },
       options: [
         { value: 'zip', label: 'One archive per task' },
         { value: 'files', label: 'Files in folders' },
@@ -49,6 +53,10 @@ export const downloadModule: PfdModule = {
       type: 'select',
       default: 'original',
       label: 'Image size',
+      optionHints: {
+        original: 'The picture as the creator uploaded it: full resolution, often several MB.',
+        thumbnail: 'Long side about 1200 px, a few hundred KB: faster and smaller, less detail.',
+      },
       options: [
         { value: 'original', label: 'Original' },
         { value: 'thumbnail', label: 'Thumbnail (1200 px)' },
@@ -60,6 +68,11 @@ export const downloadModule: PfdModule = {
       default: 'auto',
       label: 'One ZIP per post',
       hint: 'For files in folders. Auto packs posts into ZIP only where the download method cannot create folders.',
+      optionHints: {
+        auto: 'Folders where they can be made; elsewhere "2026-11-27-Post title.zip".',
+        always: 'Every post is saved as one "2026-11-27-Post title.zip".',
+        never: 'Always separate files, never packed.',
+      },
       options: [
         { value: 'auto', label: 'Auto' },
         { value: 'always', label: 'Always' },
@@ -71,6 +84,11 @@ export const downloadModule: PfdModule = {
       type: 'select',
       default: 'uniquify',
       label: 'When a file already exists',
+      optionHints: {
+        uniquify: 'photo.png is already there: the new one is saved as "photo (1).png".',
+        overwrite: 'photo.png is replaced by the new file.',
+        prompt: 'The browser asks where to save each such file.',
+      },
       options: [
         { value: 'uniquify', label: 'Keep both (add a number)' },
         { value: 'overwrite', label: 'Overwrite' },

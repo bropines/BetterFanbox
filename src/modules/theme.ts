@@ -22,6 +22,8 @@ import { button, toast } from '../ui/kit';
 import { el } from '../utils/dom';
 import { applyKitTheme } from './basic';
 import { setSitePalette } from '../ui/kitPalette';
+import { backdropSample, colorDot, glyph, paletteSwatch, previewBlock, sitePreview } from '../ui/previews';
+import type { Backdrop } from '../services/siteTheme';
 
 /**
  * Site theme: recolours fanbox.cc (dark and light palettes, accent colour, backdrop gradients,
@@ -172,15 +174,22 @@ async function copyCss(): Promise<void> {
   }
 }
 
+function currentBackdrop(kind = get<string>('backdrop')): Backdrop {
+  return { kind: kind as BackdropKind, image: backdropImage(), blur: get<number>('backdropBlur'), dim: get<number>('backdropDim') };
+}
+
 function settingsExtra(rerender: () => void): HTMLElement {
   const buttons = [
     button({ icon: 'image', variant: 'outline', size: 'sm', label: t('theme.pickPicture'), onClick: () => pickPicture(rerender) }),
     button({ icon: 'download', variant: 'outline', size: 'sm', label: t('theme.exportStylus'), onClick: exportStylus }),
     button({ icon: 'copy', variant: 'outline', size: 'sm', label: t('theme.copyCss'), onClick: () => void copyCss() }),
   ];
-  return el('div', { className: 'pfd-set pfd-set--stack' }, [
-    el('div', { className: 'pfd-set__control pfd-row pfd-row--wrap' }, buttons),
-    el('div', { className: 'pfd-set__hint' }, [t('theme.stylusHint')]),
+  return el('div', {}, [
+    previewBlock(sitePreview(palette(), currentBackdrop(), get<number>('surfaceOpacity'))),
+    el('div', { className: 'pfd-set pfd-set--stack' }, [
+      el('div', { className: 'pfd-set__control pfd-row pfd-row--wrap' }, buttons),
+      el('div', { className: 'pfd-set__hint' }, [t('theme.stylusHint')]),
+    ]),
   ]);
 }
 
@@ -194,6 +203,10 @@ const SETTINGS: SettingDef[] = [
     type: 'select',
     default: 'dark',
     label: 'Palette',
+    optionPreview: (v) => {
+      const p = PRESETS.find((x) => x.id === v);
+      return paletteSwatch(p ?? { bg: get('customBg'), surface: get('customSurface'), accent: palette().accent });
+    },
     options: [...PRESETS.map((p) => opt(p.id, p.label)), opt('custom', 'Custom colours')],
   },
   {
@@ -201,6 +214,10 @@ const SETTINGS: SettingDef[] = [
     type: 'select',
     default: 'always',
     label: 'When',
+    optionHints: {
+      always: 'Fanbox is themed day and night.',
+      system: 'Themed only while the system is in dark mode; in light mode Fanbox looks as usual.',
+    },
     options: [opt('always', 'Always'), opt('system', 'When the system is dark')],
   },
   { key: 'customBg', type: 'color', default: '#141418', label: 'Page background', visibleIf: (g) => g('preset') === 'custom' },
@@ -212,6 +229,12 @@ const SETTINGS: SettingDef[] = [
     default: 'palette',
     label: 'Accent colour',
     hint: 'Replaces Fanbox blue on buttons and links.',
+    optionPreview: (v) => {
+      if (v === 'palette') return colorDot(PRESETS.find((x) => x.id === get<string>('preset'))?.accent ?? ACCENTS.fanbox);
+      if (v === 'keep') return colorDot(ACCENTS.fanbox);
+      if (v === 'custom') return colorDot(get<string>('accentColor'));
+      return ACCENTS[v] ? colorDot(ACCENTS[v]) : glyph('?');
+    },
     options: [
       opt('palette', 'From the palette'),
       opt('keep', 'Keep Fanbox blue'),
@@ -227,6 +250,7 @@ const SETTINGS: SettingDef[] = [
     type: 'select',
     default: 'none',
     label: 'Backdrop',
+    optionPreview: (v) => backdropSample(palette(), currentBackdrop(v)),
     options: [
       opt('none', 'None'),
       opt('aurora', 'Aurora'),
