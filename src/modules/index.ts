@@ -1,0 +1,50 @@
+import { registerModule } from '../core/registry';
+import type { PfdModule } from '../core/types';
+import {
+  commentsModule,
+  coreModule,
+  coverModule,
+  filtersModule,
+  historyModule,
+  limitsModule,
+  linksModule,
+  namingModule,
+  textModule,
+} from './basic';
+import {
+  downloadCreatorModule,
+  downloadFollowingModule,
+  downloadModule,
+  downloadPostModule,
+  downloadSupportingModule,
+  downloadTagModule,
+} from './download';
+import { fanCardModule, notifyModule, resumeModule } from './extras';
+import { selectionModule } from './selection';
+
+/** Every module, in the order they set up (core first: it mounts the dock). */
+export const MODULES: PfdModule[] = [
+  coreModule,
+  downloadModule,
+  namingModule,
+  downloadPostModule,
+  downloadCreatorModule,
+  selectionModule,
+  downloadTagModule,
+  downloadSupportingModule,
+  downloadFollowingModule,
+  filtersModule,
+  textModule,
+  linksModule,
+  commentsModule,
+  coverModule,
+  historyModule,
+  resumeModule,
+  limitsModule,
+  fanCardModule,
+  notifyModule,
+];
+
+export function registerAllModules(): void {
+  for (const module of MODULES) registerModule(module);
+}
