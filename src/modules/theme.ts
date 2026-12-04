@@ -1,6 +1,6 @@
 import { getModuleSetting, setModuleSetting } from '../core/registry';
 import type { ModuleContext, PfdModule, SettingDef } from '../core/types';
-import { t } from '../i18n';
+import { t, tx } from '../i18n';
 import { getPlatform } from '../platform';
 import {
   ACCENTS,
@@ -22,6 +22,8 @@ import { button, toast } from '../ui/kit';
 import { el } from '../utils/dom';
 import { applyKitTheme } from './basic';
 import { setSitePalette } from '../ui/kitPalette';
+import { installedPreload, PRELOAD_STYLE_REVISION, PRELOAD_STYLE_URL, STYLUS_URL } from '../services/preloadStyle';
+import { badge } from '../ui/kit';
 import { backdropSample, colorDot, glyph, paletteSwatch, previewBlock, sitePreview } from '../ui/previews';
 import type { Backdrop } from '../services/siteTheme';
 
@@ -178,6 +180,47 @@ function currentBackdrop(kind = get<string>('backdrop')): Backdrop {
   return { kind: kind as BackdropKind, image: backdropImage(), blur: get<number>('backdropBlur'), dim: get<number>('backdropDim') };
 }
 
+/** Status of the preload userstyle: installed, outdated, another palette, or an install button. */
+function preloadBlock(): HTMLElement {
+  const status = el('div', { className: 'pfd-set__control pfd-row pfd-row--wrap' });
+  const note = el('div', { className: 'pfd-set__hint' });
+  const render = () => {
+    const { revision, palette: picked } = installedPreload();
+    const preset = get<string>('preset');
+    const presetLabel = (id: string) =>
+      id === 'custom' ? t('preload.customColours') : tx(`mod.${ID}.setting.preset.option.${id}`, PRESETS.find((p) => p.id === id)?.label ?? id);
+    const install = (label: string, icon: 'download' | 'refresh-cw') =>
+      button({ icon, variant: 'secondary', size: 'sm', label, href: PRELOAD_STYLE_URL, target: '_blank' });
+    if (!revision) {
+      status.replaceChildren(
+        install(t('preload.install'), 'download'),
+        button({ icon: 'external-link', variant: 'ghost', size: 'sm', label: t('preload.getStylus'), href: STYLUS_URL, target: '_blank' }),
+      );
+      note.textContent = t('preload.description');
+    } else if (revision < PRELOAD_STYLE_REVISION) {
+      status.replaceChildren(badge({ text: t('preload.outdated'), icon: 'triangle-alert', variant: 'outline' }), install(t('preload.update'), 'refresh-cw'));
+      note.textContent = t('preload.description');
+    } else if (picked && picked !== preset) {
+      status.replaceChildren(badge({ text: t('preload.mismatch'), icon: 'triangle-alert', variant: 'outline' }));
+      note.textContent = t('preload.mismatchHint', { style: presetLabel(picked), theme: presetLabel(preset) });
+    } else {
+      status.replaceChildren(badge({ text: t('preload.installed'), icon: 'check', variant: 'secondary' }));
+      note.textContent = t('preload.installedHint');
+    }
+  };
+  render();
+  // Re-checked when the user comes back from the style manager's install page
+  const recheck = () => {
+    if (!status.isConnected) {
+      window.removeEventListener('focus', recheck);
+      document.removeEventListener('visibilitychange', recheck);
+    } else if (document.visibilityState === 'visible') render();
+  };
+  window.addEventListener('focus', recheck);
+  document.addEventListener('visibilitychange', recheck);
+  return el('div', { className: 'pfd-set pfd-set--stack' }, [el('div', { className: 'pfd-set__label' }, [t('preload.title')]), status, note]);
+}
+
 function settingsExtra(rerender: () => void): HTMLElement {
   const buttons = [
     button({ icon: 'image', variant: 'outline', size: 'sm', label: t('theme.pickPicture'), onClick: () => pickPicture(rerender) }),
@@ -190,6 +233,7 @@ function settingsExtra(rerender: () => void): HTMLElement {
       el('div', { className: 'pfd-set__control pfd-row pfd-row--wrap' }, buttons),
       el('div', { className: 'pfd-set__hint' }, [t('theme.stylusHint')]),
     ]),
+    preloadBlock(),
   ]);
 }
 

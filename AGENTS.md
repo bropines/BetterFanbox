@@ -58,6 +58,14 @@ manual bumps. For a feature release raise MINOR by hand (`6.1.0` → `6.2.0`): P
 number of that commit. Plain numbers only (the Chrome manifest refuses suffixes). Note the changes under
 a matching heading in CHANGELOG.md.
 
+## Preload userstyle
+
+`extras/pfd-preload.user.css` is generated from `src/services/preloadStyle.ts` (`npm run preload-style`); a test
+fails when the two differ. It paints Fanbox in a site theme palette from the first frame and hides the
+content until `boot()` sets `<html data-pfd-ready>` (2 s at most). When its output changes, raise
+`PRELOAD_STYLE_REVISION`: it is the style's @version and its `--pfd-preload` value, so managers offer the
+update and the settings flag an outdated copy.
+
 ## Gate
 
 ```powershell

@@ -275,6 +275,17 @@ export const en = {
   'color.shade': "Saturation and brightness",
   'color.hue': "Hue",
   'color.pick': "Pick a colour from the screen",
+  'preload.title': "No flash on load",
+  'preload.description': "Fanbox shows its light layout for a moment before the script applies the theme. This small userstyle paints the page in your palette from the first frame: style managers (Stylus, AdGuard) apply styles before userscripts start. Pick the same palette in its options.",
+  'preload.install': "Install the style",
+  'preload.update': "Update the style",
+  'preload.getStylus': "Get Stylus",
+  'preload.installed': "Installed",
+  'preload.installedHint': "The page opens in the theme colours; the script takes over once it starts.",
+  'preload.outdated': "Outdated version",
+  'preload.mismatch': "Another palette",
+  'preload.mismatchHint': "The style paints the page as “{style}”, the theme uses “{theme}”. Change the palette in the style's options in Stylus.",
+  'preload.customColours': "Custom colours",
 } as const;
 
 export type UiKey = keyof typeof en;

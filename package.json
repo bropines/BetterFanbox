@@ -8,6 +8,7 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "preload-style": "node scripts/preload-style.mjs",
     "test": "vitest run",
     "check-locales": "vitest run tests/locales.test.ts",
     "build:ext": "node scripts/build-ext.mjs",

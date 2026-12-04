@@ -1,0 +1,49 @@
+/* ==UserStyle==
+@name         BetterFanbox: no flash on load
+@namespace    github.com/bropines/BetterFanbox
+@version      1.0.0
+@homepageURL  https://github.com/bropines/BetterFanbox
+@updateURL    https://raw.githubusercontent.com/bropines/BetterFanbox/complex-rework/extras/pfd-preload.user.css
+@description  Paints Fanbox in your BetterFanbox site theme palette from the first frame, until the userscript applies the full theme. Style managers (Stylus, AdGuard) apply this before userscript managers inject scripts. Pick the same palette as in BetterFanbox.
+@author       bropines
+@license      GPL-3.0-or-later
+@preprocessor uso
+@var select   palette "Palette (the same as in BetterFanbox)" {
+  "Dark*": "--pfd-preload-palette:dark;--pfd-pre-bg:#111113;--pfd-pre-surface:#1b1b1f;--pfd-pre-text:#e6e6ea;color-scheme:dark",
+  "Midnight (OLED black)": "--pfd-preload-palette:midnight;--pfd-pre-bg:#000000;--pfd-pre-surface:#0d0d0f;--pfd-pre-text:#e4e4e7;color-scheme:dark",
+  "Dim blue": "--pfd-preload-palette:dim;--pfd-pre-bg:#15202b;--pfd-pre-surface:#1c2a38;--pfd-pre-text:#e1e8ed;color-scheme:dark",
+  "Nord": "--pfd-preload-palette:nord;--pfd-pre-bg:#2e3440;--pfd-pre-surface:#3b4252;--pfd-pre-text:#eceff4;color-scheme:dark",
+  "Dusk (violet)": "--pfd-preload-palette:dusk;--pfd-pre-bg:#17141f;--pfd-pre-surface:#221d2d;--pfd-pre-text:#ece6f5;color-scheme:dark",
+  "Forest": "--pfd-preload-palette:forest;--pfd-pre-bg:#0f1712;--pfd-pre-surface:#17221b;--pfd-pre-text:#e3efe6;color-scheme:dark",
+  "Rose": "--pfd-preload-palette:rose;--pfd-pre-bg:#1a1215;--pfd-pre-surface:#251a1e;--pfd-pre-text:#f3e6ea;color-scheme:dark",
+  "Coffee": "--pfd-preload-palette:coffee;--pfd-pre-bg:#1c1714;--pfd-pre-surface:#27201b;--pfd-pre-text:#efe5da;color-scheme:dark",
+  "Sepia (light)": "--pfd-preload-palette:sepia;--pfd-pre-bg:#efe6d6;--pfd-pre-surface:#faf5eb;--pfd-pre-text:#3d3326;color-scheme:light",
+  "Soft light": "--pfd-preload-palette:paper;--pfd-pre-bg:#e9ecf0;--pfd-pre-surface:#f6f7f9;--pfd-pre-text:#1f2328;color-scheme:light",
+  "Custom colours (below)": "--pfd-preload-palette:custom"
+}
+@var select   when "When" {"Always*": "all", "When the system is dark": "(prefers-color-scheme: dark)"}
+@var checkbox cloak "Hide the page until the theme is ready (2 s at most)" 1
+@var color    customBg "Custom: page background" #111113
+@var color    customSurface "Custom: cards" #1b1b1f
+@var color    customText "Custom: text" #e6e6ea
+==/UserStyle== */
+
+/* Generated from src/services/preloadStyle.ts (npm run preload-style): edit that, not this file. */
+@-moz-document domain("fanbox.cc") {
+  /* Lets the userscript see that this style is installed, which version and which palette */
+  html { --pfd-preload: 1; }
+
+  @media /*[[when]]*/ {
+    html { /*[[palette]]*/; }
+
+    /* Until the script marks <html data-pfd-ready>: the page colours of the theme */
+    html:not([data-pfd-ready]) { background-color: var(--pfd-pre-bg, /*[[customBg]]*/) !important; }
+    html:not([data-pfd-ready]) body { background-color: transparent !important; color: var(--pfd-pre-text, /*[[customText]]*/) !important; }
+
+    /* The content waits for the theme, so the light layout never shows; it is revealed anyway after
+       2s. The keyframes name is the style's own: a style and a script of different versions meet
+       on one page. */
+    html:not([data-pfd-ready]) body > * { opacity: calc(1 - /*[[cloak]]*/); animation: pfd-preload-reveal 0s linear 2s forwards; }
+    @keyframes pfd-preload-reveal { to { opacity: 1; } }
+  }
+}

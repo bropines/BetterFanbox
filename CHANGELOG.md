@@ -15,6 +15,9 @@ The history of the original extension (versions up to 5.x) is in [CHANGELOG-lega
 - Panel: drag it by the header (double-click puts it back); themes from the site theme presets or
   "like the site theme", accent colour, corners; download button size and colour.
 - Hovering the download button shows a settings shortcut beside it.
+- Optional "no flash on load" userstyle (`extras/pfd-preload.user.css`, for Stylus or AdGuard): paints Fanbox in
+  the site theme palette from the first frame and hides the light layout until the script applies the theme
+  (2 s at most). The site theme settings show whether it is installed, outdated, or set to another palette.
 - Colour settings open a picker in the panel theme instead of the white system one: shade square, hue
   strip, hex field, the eyedropper (Chrome, Edge) and ready colours from the accents and palettes.
 - Language switch redraws in place, without reopening the settings dialog.

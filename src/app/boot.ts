@@ -9,6 +9,7 @@ import { flushHistory } from '../services/history';
 import { ensureKit } from '../ui/kit';
 import { togglePanel } from '../ui/panel';
 import { pageStyles } from '../ui/styles';
+import { READY_ATTR } from '../services/preloadStyle';
 
 /** Shared start-up of the extension content script and the userscript. */
 export async function boot(platform: Platform): Promise<void> {
@@ -25,6 +26,8 @@ export async function boot(platform: Platform): Promise<void> {
   document.head.append(style);
   registerAllModules();
   startRouter();
+  // The modules have mounted, the site theme included: the optional preload userstyle steps aside
+  document.documentElement.setAttribute(READY_ATTR, '');
   platform.onOpenRequest(() => togglePanel());
   const flush = () => {
     void flushSettings();
