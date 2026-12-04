@@ -843,7 +843,7 @@
 		},
 		".pfd-ui-card > .pfd-ui-card__content:first-child": { paddingTop: "24px" }
 	});
-	var tint = (color) => ({
+	var tint$1 = (color) => ({
 		background: `color-mix(in srgb, var(${color}) 15%, transparent)`,
 		color: `var(${color})`,
 		borderColor: `color-mix(in srgb, var(${color}) 30%, transparent)`
@@ -881,8 +881,8 @@
 			background: "var(--pfd-destructive)",
 			color: "var(--pfd-destructive-foreground)"
 		},
-		".pfd-ui-badge--success": tint("--pfd-success"),
-		".pfd-ui-badge--warning": tint("--pfd-warning")
+		".pfd-ui-badge--success": tint$1("--pfd-success"),
+		".pfd-ui-badge--warning": tint$1("--pfd-warning")
 	});
 	var separatorStyles = css({
 		".pfd-ui-separator": {
@@ -1455,8 +1455,10 @@
 			}
 			case "select": return def.options?.some((o) => o.value === value) ? value : def.default;
 			case "list": return Array.isArray(value) ? value.map(String).filter(Boolean) : def.default;
+			case "color": return typeof value === "string" && /^#[0-9a-f]{6}$/i.test(value) ? value : String(def.default);
 			case "date":
-			case "text": return typeof value === "string" ? value : String(def.default);
+			case "text":
+			case "code": return typeof value === "string" ? value : String(def.default);
 		}
 	}
 	function getModuleSetting(id, key) {
@@ -1621,27 +1623,27 @@
 	var ja_default = {
 		code: "ja",
 		name: "日本語",
-		ui: JSON.parse("{\"common.close\":\"閉じる\",\"common.dismiss\":\"閉じる\",\"common.notifications\":\"通知\",\"dock.label\":\"Fanbox ダウンローダー\",\"dock.title\":\"Fanbox ダウンローダー (Alt+X)\",\"panel.context.post\":\"{creator} の投稿 {id}\",\"panel.context.creator\":\"クリエイター {creator}\",\"panel.context.tag\":\"{creator} のタグ「{tag}」\",\"panel.context.home\":\"ホーム\",\"panel.context.supporting\":\"支援中のクリエイター\",\"panel.context.following\":\"フォロー中のクリエイター\",\"panel.context.other\":\"このページにはダウンロードできるものがありません\",\"panel.actions\":\"ダウンロード\",\"panel.onlyNew\":\"新しい投稿のみ\",\"panel.onlyNewHint\":\"取得済みの投稿に達したら停止\",\"panel.busy\":\"タスクが実行中です。完了を待つか、先に停止してください。\",\"panel.nothingHere\":\"ダウンロードするには、クリエイターページ、投稿、または支援中フィードを開いてください。\",\"panel.settings\":\"設定\",\"action.start\":\"開始\",\"action.hold\":\"長押しして開始…\",\"action.post.title\":\"この投稿\",\"action.post.description\":\"開いている投稿のファイル (Alt+Q)\",\"action.creator.title\":\"クリエイターのすべての投稿\",\"action.creator.titleNew\":\"クリエイターの新しい投稿\",\"action.creator.description\":\"閲覧できる {creator} のすべての投稿\",\"action.tag.title\":\"このタグの投稿\",\"action.tag.description\":\"タグ「{tag}」が付いた投稿\",\"action.supporting.title\":\"支援中のフィード\",\"action.supporting.description\":\"支援中のクリエイターの新しい投稿\",\"action.following.title\":\"フォロー中のすべてのクリエイター\",\"action.following.description\":\"フォロー中のクリエイターを順番に取得します。時間がかかります。\",\"action.fanCard.title\":\"ファンのカード\",\"action.fanCard.description\":\"このクリエイターの支援者カードを保存\",\"action.fanCards.title\":\"すべてのファンのカード\",\"action.fanCards.description\":\"支援中の全クリエイターの支援者カードを保存\",\"label.post\":\"投稿 {id}\",\"label.creator\":\"クリエイター {creator}\",\"label.tag\":\"{creator}：タグ {tag}\",\"label.supporting\":\"支援中のフィード\",\"label.following\":\"フォロー中のクリエイター\",\"label.selection\":\"{count, plural, other{選択した投稿 # 件}}\",\"select.card\":\"投稿を選択\",\"select.count\":\"{count, plural, other{# 件の投稿}}\",\"select.all\":\"すべて選択\",\"select.clear\":\"クリア\",\"select.download\":\"ダウンロード\",\"job.step.crawl\":\"投稿を読み込み中\",\"job.step.download\":\"ダウンロード中\",\"job.step.done\":\"完了\",\"job.stat.posts\":\"投稿\",\"job.stat.files\":\"保存済み\",\"job.stat.skipped\":\"スキップ\",\"job.stat.failed\":\"失敗\",\"job.progress\":\"進捗\",\"job.filesOf\":\"{done} / {total} ファイル\",\"job.looking\":\"ファイルを検索中…\",\"job.waitBanner\":\"FANBOX から速度制限を求められました。次のリクエストまで {time}。\",\"job.startDownload\":\"ダウンロード\",\"job.cancel\":\"キャンセル\",\"job.resume\":\"再開\",\"job.stop\":\"停止\",\"job.pause\":\"一時停止\",\"job.close\":\"閉じる\",\"job.started\":\"開始：{label}\",\"job.rateLimited\":\"FANBOX がリクエストを制限しています。{seconds} 秒待機します。\",\"job.crawlFailed\":\"投稿を読み込めませんでした：{error}\",\"job.crawlDone\":\"{read, plural, other{# 件の投稿を読み込み}}、{files, plural, other{# 件のファイル}}を検出、{skipped} 件をスキップ。\",\"job.restricted\":\"{count, plural, other{# 件の投稿}}は上位プラン限定のため、表紙画像のみ取得しました。\",\"job.finished\":\"完了：保存 {done} 件、スキップ {skipped} 件、失敗 {failed} 件。\",\"job.stopped\":\"停止しました。\",\"job.nothing\":\"ダウンロードするものがありません。\",\"job.following\":\"{count, plural, other{フォロー中のクリエイター # 人}}。\",\"job.creatorFailed\":\"{creator} を読み込めませんでした：{error}\",\"job.commentsFailed\":\"「{title}」のコメントを読み込めませんでした。\",\"job.postGone\":\"投稿 {id} は存在しません。\",\"job.postForbidden\":\"投稿 {id} にはアクセスできません。\",\"job.postFailed\":\"投稿 {id} を読み込めませんでした：{error}\",\"job.postQueued\":\"「{title}」：{count, plural, other{# 件のファイル}}\",\"job.fileFailed\":\"失敗：{name} {error}\",\"text.links\":\"リンク\",\"text.comments\":\"コメント\",\"text.source\":\"ソース\",\"text.restricted\":\"この投稿は上位プラン限定のため、本文は取得できません。\",\"limits.reached\":\"1日のダウンロード上限に達しました。明日再開するか、設定で上限を引き上げてください。\",\"resume.title\":\"中断されたダウンロードがあります\",\"resume.continue\":\"続行\",\"notify.done\":\"FANBOX のダウンロードが完了しました\",\"fanCard.busy\":\"ファンのカードはすでに保存中です。\",\"fanCard.working\":\"ファンのカードを保存中…\",\"fanCard.none\":\"支援中のクリエイターがいないため、ファンのカードはありません。\",\"fanCard.notSupporter\":\"あなたは {creator} のサポーターではありません。\",\"fanCard.failed\":\"{creator} のファンのカードを作成できませんでした。\",\"fanCard.done\":\"{count, plural, other{# 枚のファンのカードを保存しました}}\",\"fanCard.failedCount\":\"{count} 件失敗\",\"fanCard.listFailed\":\"支援中のクリエイター一覧を取得できませんでした。\",\"settings.title\":\"設定\",\"settings.description\":\"変更はすぐに適用され、すべての fanbox.cc ページで共有されます。\",\"settings.search\":\"設定を検索\",\"settings.noResults\":\"「{query}」に一致する設定が見つかりません。\",\"settings.listPlaceholder\":\"1行に1件入力\",\"settings.advancedBadge\":\"詳細\",\"settings.tab.general\":\"一般\",\"settings.tab.download\":\"ダウンロード\",\"settings.tab.content\":\"コンテンツ\",\"settings.tab.naming\":\"命名\",\"settings.tab.filters\":\"フィルター\",\"settings.tab.history\":\"履歴\",\"settings.tab.interface\":\"画面\",\"settings.tab.modules\":\"モジュール\",\"settings.tab.about\":\"情報\",\"modules.group.core\":\"コア\",\"modules.group.download\":\"ダウンロード\",\"modules.group.content\":\"コンテンツ\",\"modules.group.tools\":\"ツール\",\"modules.group.interface\":\"画面\",\"modules.always\":\"常時オン\",\"modules.requires\":\"必須：{list}\",\"naming.tokens\":\"トークン\",\"naming.tokensHint\":\"トークンをクリックしてコピーします。\",\"naming.preview\":\"プレビュー\",\"naming.copied\":\"{token} をコピーしました\",\"naming.sampleTitle\":\"夏のイラスト\",\"naming.sampleUser\":\"クリエイター\",\"naming.token.user\":\"クリエイターの名前\",\"naming.token.creator_id\":\"クリエイター ID（サブドメイン）\",\"naming.token.user_id\":\"クリエイターのユーザー ID\",\"naming.token.postid\":\"投稿 ID\",\"naming.token.title\":\"投稿のタイトル\",\"naming.token.date\":\"公開日\",\"naming.token.task_date\":\"ダウンロード日\",\"naming.token.index\":\"投稿内のファイル連番\",\"naming.token.name\":\"元のファイル名\",\"naming.token.ext\":\"拡張子\",\"naming.token.tags\":\"投稿のタグ\",\"naming.token.fee\":\"プラン価格\",\"naming.token.PVA\":\"画像・動画・音声の数\",\"history.data\":\"保存データ\",\"history.stats\":\"{files} 件のファイルと {posts} 件の投稿を記録済み、{cache} 件の投稿をキャッシュ済み。\",\"history.export\":\"エクスポート\",\"history.import\":\"インポート\",\"history.imported\":\"{count, plural, other{# 件を追加しました}}\",\"history.importFailed\":\"このファイルはダウンロード履歴ではありません。\",\"history.clear\":\"クリア\",\"history.clearConfirm\":\"ダウンロード済みのファイルと投稿の記録をすべて消去しますか？\",\"history.cleared\":\"履歴をクリアしました。\",\"history.clearCache\":\"投稿キャッシュをクリア\",\"about.extension\":\"拡張機能\",\"about.userscript\":\"ユーザースクリプト\",\"about.text\":\"pixiv FANBOX の投稿、ファイル、ファンのカードを、間隔を空けながら1件ずつ API リクエストして穏やかにダウンロードします。\",\"about.credits\":\"xuejianxianzun 氏によるオリジナル版をベースにしています：\",\"about.exportSettings\":\"設定をエクスポート\",\"about.importSettings\":\"設定をインポート\",\"about.imported\":\"設定をインポートしました。\",\"about.importFailed\":\"このファイルは設定のエクスポートファイルではありません。\",\"about.reset\":\"設定をリセット\",\"about.resetConfirm\":\"すべての設定を初期値に戻しますか？\",\"about.resetDone\":\"設定をリセットしました。\",\"unit.s\":\"秒\",\"unit.GiB\":\"GiB\",\"unit.JPY\":\"円\",\"mod.core.name\":\"一般\",\"mod.core.description\":\"言語、外観、ダウンロードボタンの配置。\",\"mod.core.setting.lang\":\"言語\",\"mod.core.setting.lang.option.auto\":\"自動（ブラウザの言語）\",\"mod.core.setting.theme\":\"カラーテーマ\",\"mod.core.setting.theme.option.auto\":\"システムに合わせる\",\"mod.core.setting.theme.option.light\":\"ライト\",\"mod.core.setting.theme.option.dark\":\"ダーク\",\"mod.core.setting.motion\":\"アニメーション\",\"mod.core.setting.motion.option.auto\":\"システムに合わせる\",\"mod.core.setting.motion.option.on\":\"オン\",\"mod.core.setting.motion.option.off\":\"オフ\",\"mod.core.setting.dockSide\":\"ダウンロードボタンの位置\",\"mod.core.setting.dockSide.option.right\":\"右下\",\"mod.core.setting.dockSide.option.left\":\"左下\",\"mod.core.setting.showAdvanced\":\"詳細設定を表示\",\"mod.download.name\":\"ダウンロード\",\"mod.download.description\":\"ファイルの保存方法と FANBOX へのリクエスト速度。\",\"mod.download.setting.autoStart\":\"投稿の読み込み中に自動でダウンロードを開始\",\"mod.download.setting.imageSize\":\"画像サイズ\",\"mod.download.setting.imageSize.option.original\":\"オリジナル\",\"mod.download.setting.imageSize.option.thumbnail\":\"サムネイル (1200 px)\",\"mod.download.setting.zipPerPost\":\"投稿ごとに ZIP にまとめる\",\"mod.download.setting.zipPerPost.hint\":\"「自動」では、フォルダーを作成できないダウンロード方式の場合のみ ZIP にまとめます。\",\"mod.download.setting.zipPerPost.option.auto\":\"自動\",\"mod.download.setting.zipPerPost.option.always\":\"常に\",\"mod.download.setting.zipPerPost.option.never\":\"しない\",\"mod.download.setting.conflict\":\"ファイルがすでに存在する場合\",\"mod.download.setting.conflict.option.uniquify\":\"両方保持（連番を付ける）\",\"mod.download.setting.conflict.option.overwrite\":\"上書き\",\"mod.download.setting.threads\":\"同時ダウンロード数\",\"mod.download.setting.threads.hint\":\"CDN からのファイル取得数。最大 3。\",\"mod.download.setting.downloadInterval\":\"ファイルダウンロード間隔\",\"mod.download.setting.crawlInterval\":\"FANBOX API リクエスト間隔\",\"mod.download.setting.crawlInterval.hint\":\"リクエストは1件ずつ送信されます。頻繁すぎるとエラーやアカウント制限の原因になります。\",\"mod.download.setting.fastMode\":\"高速 API リクエスト (0.3 秒)\",\"mod.download.setting.fastMode.hint\":\"注意：頻繁なリクエストにより制限やフラグが立つ可能性があります。小規模なタスクにのみ使用してください。\",\"mod.naming.name\":\"ファイル名\",\"mod.naming.description\":\"保存パスのテンプレート。「/」でフォルダーを作成できます。\",\"mod.naming.setting.imageTemplate\":\"画像\",\"mod.naming.setting.fileTemplate\":\"その他のファイル\",\"mod.naming.setting.dateFormat\":\"日付の書式\",\"mod.naming.setting.dateFormat.hint\":\"YYYY MM DD hh mm ss\",\"mod.naming.setting.zeroPadding\":\"連番をゼロ埋めする\",\"mod.naming.setting.zeroPaddingLength\":\"桁数\",\"mod.download.post.name\":\"この投稿をダウンロード\",\"mod.download.post.description\":\"投稿ページのボタンと Alt+Q ショートカット。\",\"mod.download.creator.name\":\"クリエイターをダウンロード\",\"mod.download.creator.description\":\"クリエイターの全投稿または新しい投稿のみを取得。選択したカードだけのダウンロードも可能。\",\"mod.download.selection.name\":\"投稿を選択\",\"mod.download.selection.description\":\"投稿カードにチェックボックスを表示。Shift+クリックで範囲選択、Ctrl+クリックで単体選択。\",\"mod.download.tag.name\":\"タグをダウンロード\",\"mod.download.tag.description\":\"クリエイターの特定タグの投稿をダウンロード。\",\"mod.download.supporting.name\":\"支援中のクリエイターをダウンロード\",\"mod.download.supporting.description\":\"支援中のクリエイターのフィードから取得。\",\"mod.download.following.name\":\"フォロー中のクリエイターをダウンロード\",\"mod.download.following.description\":\"フォロー中のクリエイターを順番に取得します。件数が多いため長押しで開始します。\",\"mod.filters.name\":\"フィルター\",\"mod.filters.description\":\"取得する投稿やファイルを絞り込みます。オフの場合はすべて対象です。\",\"mod.filters.setting.type.image\":\"画像\",\"mod.filters.setting.type.music\":\"音楽\",\"mod.filters.setting.type.video\":\"動画\",\"mod.filters.setting.type.compressed\":\"圧縮ファイル\",\"mod.filters.setting.type.ps\":\"Photoshop ファイル\",\"mod.filters.setting.type.other\":\"その他のファイル\",\"mod.filters.setting.free\":\"無料投稿\",\"mod.filters.setting.paid\":\"有償投稿\",\"mod.filters.setting.feeMode\":\"プラン価格\",\"mod.filters.setting.feeMode.option.off\":\"指定なし\",\"mod.filters.setting.feeMode.option.>=\":\"以上\",\"mod.filters.setting.feeMode.option.=\":\"一致\",\"mod.filters.setting.feeMode.option.<=\":\"以下\",\"mod.filters.setting.fee\":\"価格\",\"mod.filters.setting.idMode\":\"投稿 ID\",\"mod.filters.setting.idMode.option.off\":\"指定なし\",\"mod.filters.setting.idMode.option.>\":\"より大きい\",\"mod.filters.setting.idMode.option.<\":\"より小さい\",\"mod.filters.setting.id\":\"ID\",\"mod.filters.setting.dateFrom\":\"公開日（開始）\",\"mod.filters.setting.dateTo\":\"公開日（終了）\",\"mod.filters.setting.titleMust\":\"タイトルに含める語句\",\"mod.filters.setting.titleMust.hint\":\"1行に1語入力。空欄の場合はすべて対象。\",\"mod.filters.setting.titleNot\":\"タイトルから除外する語句\",\"mod.filters.setting.nameMust\":\"ファイル名に含める語句\",\"mod.filters.setting.nameNot\":\"ファイル名から除外する語句\",\"mod.content.text.name\":\"投稿の本文を保存\",\"mod.content.text.description\":\"投稿の本文をファイルと一緒にプレーンテキストまたは単独の HTML ページとして保存します。\",\"mod.content.text.setting.format\":\"形式\",\"mod.content.text.setting.format.option.txt\":\"テキスト (.txt)\",\"mod.content.text.setting.format.option.html\":\"Web ページ (.html)\",\"mod.content.links.name\":\"外部リンクを保存\",\"mod.content.links.description\":\"投稿内のリンク（Google Drive、MEGA、埋め込みなど）をテキストファイルに保存します。\",\"mod.content.comments.name\":\"コメントを保存\",\"mod.content.comments.description\":\"投稿のテキストファイルにコメントを保存します。投稿ごとに追加の API リクエストが発生します。\",\"mod.content.cover.name\":\"表紙画像を保存\",\"mod.content.cover.description\":\"閲覧権限のない投稿も含め、投稿の表紙画像を保存します。\",\"mod.history.name\":\"ダウンロード履歴\",\"mod.history.description\":\"保存済みのファイルと投稿を記録し、重複スキップや新しい投稿のみの取得に使います。\",\"mod.history.setting.dedup\":\"重複するファイルをスキップ\",\"mod.history.setting.onlyNew\":\"新しい投稿のみ\",\"mod.history.setting.onlyNew.hint\":\"クリエイターの取得時、すでに保存済みの投稿が見つかった時点で停止します。\",\"mod.resume.name\":\"中断したタスクの再開\",\"mod.resume.description\":\"ページを閉じたり再読み込みしたりして中断したタスクの続行を提案します。\",\"mod.limits.name\":\"1日の上限\",\"mod.limits.description\":\"FANBOX への負荷を抑えるため、1日のダウンロード量が上限に達すると一時停止します。\",\"mod.limits.setting.dailyGiB\":\"1日の上限\",\"mod.fanCard.name\":\"ファンのカード\",\"mod.fanCard.description\":\"支援中のクリエイターの支援者カードを FANBOX の表示どおりに保存します。\",\"mod.fanCard.setting.showName\":\"カードに自分のユーザー名を表示\",\"mod.notify.name\":\"通知\",\"mod.notify.description\":\"タスク完了時のデスクトップ通知と、タブタイトルでの進捗表示。\",\"mod.notify.setting.desktop\":\"タスク完了時にデスクトップ通知を表示\",\"mod.notify.setting.onlyHidden\":\"タブがバックグラウンドにあるときのみ\",\"mod.notify.setting.title\":\"タブタイトルに進捗を表示\"}")
+		ui: JSON.parse("{\"common.close\":\"閉じる\",\"common.dismiss\":\"閉じる\",\"common.notifications\":\"通知\",\"dock.label\":\"Fanbox ダウンローダー\",\"dock.title\":\"Fanbox ダウンローダー (Alt+X)\",\"panel.context.post\":\"{creator} の投稿 {id}\",\"panel.context.creator\":\"クリエイター {creator}\",\"panel.context.tag\":\"{creator} のタグ「{tag}」\",\"panel.context.home\":\"ホーム\",\"panel.context.supporting\":\"支援中のクリエイター\",\"panel.context.following\":\"フォロー中のクリエイター\",\"panel.context.other\":\"このページにはダウンロードできるものがありません\",\"panel.actions\":\"ダウンロード\",\"panel.onlyNew\":\"新しい投稿のみ\",\"panel.onlyNewHint\":\"取得済みの投稿に達したら停止\",\"panel.busy\":\"タスクが実行中です。完了を待つか、先に停止してください。\",\"panel.nothingHere\":\"ダウンロードするには、クリエイターページ、投稿、または支援中フィードを開いてください。\",\"panel.settings\":\"設定\",\"action.start\":\"開始\",\"action.hold\":\"長押しして開始…\",\"action.post.title\":\"この投稿\",\"action.post.description\":\"開いている投稿のファイル (Alt+Q)\",\"action.creator.title\":\"クリエイターのすべての投稿\",\"action.creator.titleNew\":\"クリエイターの新しい投稿\",\"action.creator.description\":\"閲覧できる {creator} のすべての投稿\",\"action.tag.title\":\"このタグの投稿\",\"action.tag.description\":\"タグ「{tag}」が付いた投稿\",\"action.supporting.title\":\"支援中のフィード\",\"action.supporting.description\":\"支援中のクリエイターの新しい投稿\",\"action.following.title\":\"フォロー中のすべてのクリエイター\",\"action.following.description\":\"フォロー中のクリエイターを順番に取得します。時間がかかります。\",\"action.fanCard.title\":\"ファンのカード\",\"action.fanCard.description\":\"このクリエイターの支援者カードを保存\",\"action.fanCards.title\":\"すべてのファンのカード\",\"action.fanCards.description\":\"支援中の全クリエイターの支援者カードを保存\",\"label.post\":\"投稿 {id}\",\"label.creator\":\"クリエイター {creator}\",\"label.tag\":\"{creator}：タグ {tag}\",\"label.supporting\":\"支援中のフィード\",\"label.following\":\"フォロー中のクリエイター\",\"label.selection\":\"{count, plural, other{選択した投稿 # 件}}\",\"select.card\":\"投稿を選択\",\"select.count\":\"{count, plural, other{# 件の投稿}}\",\"select.all\":\"すべて選択\",\"select.clear\":\"クリア\",\"select.download\":\"ダウンロード\",\"job.step.crawl\":\"投稿を読み込み中\",\"job.step.download\":\"ダウンロード中\",\"job.step.done\":\"完了\",\"job.stat.posts\":\"投稿\",\"job.stat.files\":\"保存済み\",\"job.stat.skipped\":\"スキップ\",\"job.stat.failed\":\"失敗\",\"job.progress\":\"進捗\",\"job.filesOf\":\"{done} / {total} ファイル\",\"job.looking\":\"ファイルを検索中…\",\"job.waitBanner\":\"FANBOX から速度制限を求められました。次のリクエストまで {time}。\",\"job.cancel\":\"キャンセル\",\"job.resume\":\"再開\",\"job.stop\":\"停止\",\"job.pause\":\"一時停止\",\"job.close\":\"閉じる\",\"job.started\":\"開始：{label}\",\"job.rateLimited\":\"FANBOX がリクエストを制限しています。{seconds} 秒待機します。\",\"job.crawlFailed\":\"投稿を読み込めませんでした：{error}\",\"job.crawlDone\":\"{read, plural, other{# 件の投稿を読み込み}}、{files, plural, other{# 件のファイル}}を検出、{skipped} 件をスキップ。\",\"job.restricted\":\"{count, plural, other{# 件の投稿}}は上位プラン限定のため、表紙画像のみ取得しました。\",\"job.finished\":\"完了：保存 {done} 件、スキップ {skipped} 件、失敗 {failed} 件。\",\"job.stopped\":\"停止しました。\",\"job.nothing\":\"ダウンロードするものがありません。\",\"job.following\":\"{count, plural, other{フォロー中のクリエイター # 人}}。\",\"job.creatorFailed\":\"{creator} を読み込めませんでした：{error}\",\"job.commentsFailed\":\"「{title}」のコメントを読み込めませんでした。\",\"job.postGone\":\"投稿 {id} は存在しません。\",\"job.postForbidden\":\"投稿 {id} にはアクセスできません。\",\"job.postFailed\":\"投稿 {id} を読み込めませんでした：{error}\",\"job.postQueued\":\"「{title}」：{count, plural, other{# 件のファイル}}\",\"job.fileFailed\":\"失敗：{name} {error}\",\"text.links\":\"リンク\",\"text.comments\":\"コメント\",\"text.source\":\"ソース\",\"text.restricted\":\"この投稿は上位プラン限定のため、本文は取得できません。\",\"limits.reached\":\"1日のダウンロード上限に達しました。明日再開するか、設定で上限を引き上げてください。\",\"resume.title\":\"中断されたダウンロードがあります\",\"resume.continue\":\"続行\",\"notify.done\":\"FANBOX のダウンロードが完了しました\",\"fanCard.busy\":\"ファンのカードはすでに保存中です。\",\"fanCard.working\":\"ファンのカードを保存中…\",\"fanCard.none\":\"支援中のクリエイターがいないため、ファンのカードはありません。\",\"fanCard.notSupporter\":\"あなたは {creator} のサポーターではありません。\",\"fanCard.failed\":\"{creator} のファンのカードを作成できませんでした。\",\"fanCard.done\":\"{count, plural, other{# 枚のファンのカードを保存しました}}\",\"fanCard.failedCount\":\"{count} 件失敗\",\"fanCard.listFailed\":\"支援中のクリエイター一覧を取得できませんでした。\",\"settings.title\":\"設定\",\"settings.description\":\"変更はすぐに適用され、すべての fanbox.cc ページで共有されます。\",\"settings.search\":\"設定を検索\",\"settings.noResults\":\"「{query}」に一致する設定が見つかりません。\",\"settings.listPlaceholder\":\"1行に1件入力\",\"settings.advancedBadge\":\"詳細\",\"settings.tab.general\":\"一般\",\"settings.tab.download\":\"ダウンロード\",\"settings.tab.content\":\"コンテンツ\",\"settings.tab.naming\":\"命名\",\"settings.tab.filters\":\"フィルター\",\"settings.tab.history\":\"履歴\",\"settings.tab.interface\":\"画面\",\"settings.tab.modules\":\"モジュール\",\"settings.tab.about\":\"情報\",\"modules.group.core\":\"コア\",\"modules.group.download\":\"ダウンロード\",\"modules.group.content\":\"コンテンツ\",\"modules.group.tools\":\"ツール\",\"modules.group.interface\":\"画面\",\"modules.always\":\"常時オン\",\"modules.requires\":\"必須：{list}\",\"naming.tokens\":\"トークン\",\"naming.tokensHint\":\"トークンをクリックしてコピーします。\",\"naming.preview\":\"プレビュー\",\"naming.copied\":\"{token} をコピーしました\",\"naming.sampleTitle\":\"夏のイラスト\",\"naming.sampleUser\":\"クリエイター\",\"naming.token.user\":\"クリエイターの名前\",\"naming.token.creator_id\":\"クリエイター ID（サブドメイン）\",\"naming.token.user_id\":\"クリエイターのユーザー ID\",\"naming.token.postid\":\"投稿 ID\",\"naming.token.title\":\"投稿のタイトル\",\"naming.token.date\":\"公開日\",\"naming.token.task_date\":\"ダウンロード日\",\"naming.token.index\":\"投稿内のファイル連番\",\"naming.token.name\":\"元のファイル名\",\"naming.token.ext\":\"拡張子\",\"naming.token.tags\":\"投稿のタグ\",\"naming.token.fee\":\"プラン価格\",\"naming.token.PVA\":\"画像・動画・音声の数\",\"history.data\":\"保存データ\",\"history.stats\":\"{files} 件のファイルと {posts} 件の投稿を記録済み、{cache} 件の投稿をキャッシュ済み。\",\"history.export\":\"エクスポート\",\"history.import\":\"インポート\",\"history.imported\":\"{count, plural, other{# 件を追加しました}}\",\"history.importFailed\":\"このファイルはダウンロード履歴ではありません。\",\"history.clear\":\"クリア\",\"history.clearConfirm\":\"ダウンロード済みのファイルと投稿の記録をすべて消去しますか？\",\"history.cleared\":\"履歴をクリアしました。\",\"history.clearCache\":\"投稿キャッシュをクリア\",\"about.extension\":\"拡張機能\",\"about.userscript\":\"ユーザースクリプト\",\"about.text\":\"pixiv FANBOX の投稿、ファイル、ファンのカードを、間隔を空けながら1件ずつ API リクエストして穏やかにダウンロードします。\",\"about.credits\":\"xuejianxianzun 氏によるオリジナル版をベースにしています：\",\"about.exportSettings\":\"設定をエクスポート\",\"about.importSettings\":\"設定をインポート\",\"about.imported\":\"設定をインポートしました。\",\"about.importFailed\":\"このファイルは設定のエクスポートファイルではありません。\",\"about.reset\":\"設定をリセット\",\"about.resetConfirm\":\"すべての設定を初期値に戻しますか？\",\"about.resetDone\":\"設定をリセットしました。\",\"unit.s\":\"秒\",\"unit.GiB\":\"GiB\",\"unit.JPY\":\"円\",\"mod.core.name\":\"一般\",\"mod.core.description\":\"言語、外観、ダウンロードボタンの配置。\",\"mod.core.setting.lang\":\"言語\",\"mod.core.setting.lang.option.auto\":\"自動（ブラウザの言語）\",\"mod.core.setting.theme\":\"カラーテーマ\",\"mod.core.setting.theme.option.auto\":\"システムに合わせる\",\"mod.core.setting.theme.option.light\":\"ライト\",\"mod.core.setting.theme.option.dark\":\"ダーク\",\"mod.core.setting.motion\":\"アニメーション\",\"mod.core.setting.motion.option.auto\":\"システムに合わせる\",\"mod.core.setting.motion.option.on\":\"オン\",\"mod.core.setting.motion.option.off\":\"オフ\",\"mod.core.setting.dockSide\":\"ダウンロードボタンの位置\",\"mod.core.setting.dockSide.option.right\":\"右下\",\"mod.core.setting.dockSide.option.left\":\"左下\",\"mod.core.setting.showAdvanced\":\"詳細設定を表示\",\"mod.download.name\":\"ダウンロード\",\"mod.download.description\":\"ファイルの保存方法と FANBOX へのリクエスト速度。\",\"mod.download.setting.imageSize\":\"画像サイズ\",\"mod.download.setting.imageSize.option.original\":\"オリジナル\",\"mod.download.setting.imageSize.option.thumbnail\":\"サムネイル (1200 px)\",\"mod.download.setting.zipPerPost\":\"投稿ごとに ZIP にまとめる\",\"mod.download.setting.zipPerPost.hint\":\"「自動」では、フォルダーを作成できないダウンロード方式の場合のみ ZIP にまとめます。\",\"mod.download.setting.zipPerPost.option.auto\":\"自動\",\"mod.download.setting.zipPerPost.option.always\":\"常に\",\"mod.download.setting.zipPerPost.option.never\":\"しない\",\"mod.download.setting.conflict\":\"ファイルがすでに存在する場合\",\"mod.download.setting.conflict.option.uniquify\":\"両方保持（連番を付ける）\",\"mod.download.setting.conflict.option.overwrite\":\"上書き\",\"mod.download.setting.threads\":\"同時ダウンロード数\",\"mod.download.setting.threads.hint\":\"CDN からのファイル取得数。最大 3。\",\"mod.download.setting.downloadInterval\":\"ファイルダウンロード間隔\",\"mod.download.setting.crawlInterval\":\"FANBOX API リクエスト間隔\",\"mod.download.setting.crawlInterval.hint\":\"リクエストは1件ずつ送信されます。頻繁すぎるとエラーやアカウント制限の原因になります。\",\"mod.download.setting.fastMode\":\"高速 API リクエスト (0.3 秒)\",\"mod.download.setting.fastMode.hint\":\"注意：頻繁なリクエストにより制限やフラグが立つ可能性があります。小規模なタスクにのみ使用してください。\",\"mod.naming.name\":\"ファイル名\",\"mod.naming.description\":\"保存パスのテンプレート。「/」でフォルダーを作成できます。\",\"mod.naming.setting.imageTemplate\":\"画像\",\"mod.naming.setting.fileTemplate\":\"その他のファイル\",\"mod.naming.setting.dateFormat\":\"日付の書式\",\"mod.naming.setting.dateFormat.hint\":\"YYYY MM DD hh mm ss\",\"mod.naming.setting.zeroPadding\":\"連番をゼロ埋めする\",\"mod.naming.setting.zeroPaddingLength\":\"桁数\",\"mod.download.post.name\":\"この投稿をダウンロード\",\"mod.download.post.description\":\"投稿ページのボタンと Alt+Q ショートカット。\",\"mod.download.creator.name\":\"クリエイターをダウンロード\",\"mod.download.creator.description\":\"クリエイターの全投稿または新しい投稿のみを取得。選択したカードだけのダウンロードも可能。\",\"mod.download.selection.name\":\"投稿を選択\",\"mod.download.selection.description\":\"投稿カードにチェックボックスを表示。Shift+クリックで範囲選択、Ctrl+クリックで単体選択。\",\"mod.download.tag.name\":\"タグをダウンロード\",\"mod.download.tag.description\":\"クリエイターの特定タグの投稿をダウンロード。\",\"mod.download.supporting.name\":\"支援中のクリエイターをダウンロード\",\"mod.download.supporting.description\":\"支援中のクリエイターのフィードから取得。\",\"mod.download.following.name\":\"フォロー中のクリエイターをダウンロード\",\"mod.download.following.description\":\"フォロー中のクリエイターを順番に取得します。件数が多いため長押しで開始します。\",\"mod.filters.name\":\"フィルター\",\"mod.filters.description\":\"取得する投稿やファイルを絞り込みます。オフの場合はすべて対象です。\",\"mod.filters.setting.type.image\":\"画像\",\"mod.filters.setting.type.music\":\"音楽\",\"mod.filters.setting.type.video\":\"動画\",\"mod.filters.setting.type.compressed\":\"圧縮ファイル\",\"mod.filters.setting.type.ps\":\"Photoshop ファイル\",\"mod.filters.setting.type.other\":\"その他のファイル\",\"mod.filters.setting.free\":\"無料投稿\",\"mod.filters.setting.paid\":\"有償投稿\",\"mod.filters.setting.feeMode\":\"プラン価格\",\"mod.filters.setting.feeMode.option.off\":\"指定なし\",\"mod.filters.setting.feeMode.option.>=\":\"以上\",\"mod.filters.setting.feeMode.option.=\":\"一致\",\"mod.filters.setting.feeMode.option.<=\":\"以下\",\"mod.filters.setting.fee\":\"価格\",\"mod.filters.setting.idMode\":\"投稿 ID\",\"mod.filters.setting.idMode.option.off\":\"指定なし\",\"mod.filters.setting.idMode.option.>\":\"より大きい\",\"mod.filters.setting.idMode.option.<\":\"より小さい\",\"mod.filters.setting.id\":\"ID\",\"mod.filters.setting.dateFrom\":\"公開日（開始）\",\"mod.filters.setting.dateTo\":\"公開日（終了）\",\"mod.filters.setting.titleMust\":\"タイトルに含める語句\",\"mod.filters.setting.titleMust.hint\":\"1行に1語入力。空欄の場合はすべて対象。\",\"mod.filters.setting.titleNot\":\"タイトルから除外する語句\",\"mod.filters.setting.nameMust\":\"ファイル名に含める語句\",\"mod.filters.setting.nameNot\":\"ファイル名から除外する語句\",\"mod.content.text.name\":\"投稿の本文を保存\",\"mod.content.text.description\":\"投稿の本文をファイルと一緒にプレーンテキストまたは単独の HTML ページとして保存します。\",\"mod.content.text.setting.format\":\"形式\",\"mod.content.text.setting.format.option.txt\":\"テキスト (.txt)\",\"mod.content.text.setting.format.option.html\":\"Web ページ (.html)\",\"mod.content.links.name\":\"外部リンクを保存\",\"mod.content.links.description\":\"投稿内のリンク（Google Drive、MEGA、埋め込みなど）をテキストファイルに保存します。\",\"mod.content.comments.name\":\"コメントを保存\",\"mod.content.comments.description\":\"投稿のテキストファイルにコメントを保存します。投稿ごとに追加の API リクエストが発生します。\",\"mod.content.cover.name\":\"表紙画像を保存\",\"mod.content.cover.description\":\"閲覧権限のない投稿も含め、投稿の表紙画像を保存します。\",\"mod.history.name\":\"ダウンロード履歴\",\"mod.history.description\":\"保存済みのファイルと投稿を記録し、重複スキップや新しい投稿のみの取得に使います。\",\"mod.history.setting.dedup\":\"重複するファイルをスキップ\",\"mod.history.setting.onlyNew\":\"新しい投稿のみ\",\"mod.history.setting.onlyNew.hint\":\"クリエイターの取得時、すでに保存済みの投稿が見つかった時点で停止します。\",\"mod.resume.name\":\"中断したタスクの再開\",\"mod.resume.description\":\"ページを閉じたり再読み込みしたりして中断したタスクの続行を提案します。\",\"mod.limits.name\":\"1日の上限\",\"mod.limits.description\":\"FANBOX への負荷を抑えるため、1日のダウンロード量が上限に達すると一時停止します。\",\"mod.limits.setting.dailyGiB\":\"1日の上限\",\"mod.fanCard.name\":\"ファンのカード\",\"mod.fanCard.description\":\"支援中のクリエイターの支援者カードを FANBOX の表示どおりに保存します。\",\"mod.fanCard.setting.showName\":\"カードに自分のユーザー名を表示\",\"mod.notify.name\":\"通知\",\"mod.notify.description\":\"タスク完了時のデスクトップ通知と、タブタイトルでの進捗表示。\",\"mod.notify.setting.desktop\":\"タスク完了時にデスクトップ通知を表示\",\"mod.notify.setting.onlyHidden\":\"タブがバックグラウンドにあるときのみ\",\"mod.notify.setting.title\":\"タブタイトルに進捗を表示\"}")
 	};
 	var ko_default = {
 		code: "ko",
 		name: "한국어",
-		ui: JSON.parse("{\"common.close\":\"닫기\",\"common.dismiss\":\"닫기\",\"common.notifications\":\"알림\",\"dock.label\":\"Fanbox 다운로더\",\"dock.title\":\"Fanbox 다운로더 (Alt+X)\",\"panel.context.post\":\"{creator}의 게시물 {id}\",\"panel.context.creator\":\"크리에이터 {creator}\",\"panel.context.tag\":\"{creator}의 태그 “{tag}”\",\"panel.context.home\":\"홈\",\"panel.context.supporting\":\"후원 중인 크리에이터\",\"panel.context.following\":\"팔로우 중인 크리에이터\",\"panel.context.other\":\"이 페이지에는 다운로드할 항목이 없습니다\",\"panel.actions\":\"다운로드\",\"panel.onlyNew\":\"새 게시물만\",\"panel.onlyNewHint\":\"이미 받은 게시물을 만나면 중지\",\"panel.busy\":\"이미 작업이 실행 중입니다. 완료될 때까지 기다리거나 먼저 중지하세요.\",\"panel.nothingHere\":\"다운로드하려면 크리에이터 페이지, 게시물 또는 후원 피드를 여세요.\",\"panel.settings\":\"설정\",\"action.start\":\"시작\",\"action.hold\":\"길게 눌러 시작…\",\"action.post.title\":\"이 게시물\",\"action.post.description\":\"열려 있는 게시물의 파일 (Alt+Q)\",\"action.creator.title\":\"크리에이터의 모든 게시물\",\"action.creator.titleNew\":\"크리에이터의 새 게시물\",\"action.creator.description\":\"열람할 수 있는 {creator}의 모든 게시물\",\"action.tag.title\":\"이 태그의 게시물\",\"action.tag.description\":\"“{tag}” 태그가 달린 게시물\",\"action.supporting.title\":\"후원 피드\",\"action.supporting.description\":\"후원 중인 크리에이터의 새 게시물\",\"action.following.title\":\"팔로우 중인 모든 크리에이터\",\"action.following.description\":\"팔로우 중인 크리에이터를 차례대로 가져옵니다. 시간이 오래 걸립니다.\",\"action.fanCard.title\":\"팬 카드\",\"action.fanCard.description\":\"이 크리에이터의 후원자 카드 저장\",\"action.fanCards.title\":\"모든 팬 카드\",\"action.fanCards.description\":\"후원 중인 모든 크리에이터의 후원자 카드 저장\",\"label.post\":\"게시물 {id}\",\"label.creator\":\"크리에이터 {creator}\",\"label.tag\":\"{creator}: 태그 {tag}\",\"label.supporting\":\"후원 피드\",\"label.following\":\"팔로우 중인 크리에이터\",\"label.selection\":\"{count, plural, other{선택한 게시물 #개}}\",\"select.card\":\"게시물 선택\",\"select.count\":\"{count, plural, other{게시물 #개}}\",\"select.all\":\"전체 선택\",\"select.clear\":\"선택 해제\",\"select.download\":\"다운로드\",\"job.step.crawl\":\"게시물 읽는 중\",\"job.step.download\":\"다운로드 중\",\"job.step.done\":\"완료\",\"job.stat.posts\":\"게시물\",\"job.stat.files\":\"저장됨\",\"job.stat.skipped\":\"건너뜀\",\"job.stat.failed\":\"실패\",\"job.progress\":\"진행률\",\"job.filesOf\":\"{done} / {total}개 파일\",\"job.looking\":\"파일 찾는 중…\",\"job.waitBanner\":\"FANBOX에서 요청 속도 조절을 요구했습니다. {time} 후 다음 요청을 보냅니다.\",\"job.startDownload\":\"다운로드\",\"job.cancel\":\"취소\",\"job.resume\":\"재개\",\"job.stop\":\"중지\",\"job.pause\":\"일시중지\",\"job.close\":\"닫기\",\"job.started\":\"시작됨: {label}\",\"job.rateLimited\":\"FANBOX 요청이 제한되었습니다. {seconds}초 대기합니다.\",\"job.crawlFailed\":\"게시물을 읽을 수 없습니다: {error}\",\"job.crawlDone\":\"{read, plural, other{게시물 #개 읽음}}, {files, plural, other{파일 #개}} 발견, {skipped}개 건너뜀.\",\"job.restricted\":\"{count, plural, other{게시물 #개}}는 상위 플랜 전용이므로 표지만 가져왔습니다.\",\"job.finished\":\"완료: {done}개 저장, {skipped}개 건너뜀, {failed}개 실패.\",\"job.stopped\":\"중지되었습니다.\",\"job.nothing\":\"다운로드할 항목이 없습니다.\",\"job.following\":\"{count, plural, other{팔로우 중인 크리에이터 #명}}.\",\"job.creatorFailed\":\"{creator}을(를) 읽을 수 없습니다: {error}\",\"job.commentsFailed\":\"“{title}”의 댓글을 읽을 수 없습니다.\",\"job.postGone\":\"게시물 {id}이(가) 더 이상 존재하지 않습니다.\",\"job.postForbidden\":\"게시물 {id}에 접근할 수 없습니다.\",\"job.postFailed\":\"게시물 {id}을(를) 읽을 수 없습니다: {error}\",\"job.postQueued\":\"“{title}”: {count, plural, other{파일 #개}}\",\"job.fileFailed\":\"실패: {name} {error}\",\"text.links\":\"링크\",\"text.comments\":\"댓글\",\"text.source\":\"출처\",\"text.restricted\":\"이 게시물은 상위 플랜 전용이므로 본문을 가져올 수 없습니다.\",\"limits.reached\":\"일일 다운로드 한도에 도달했습니다. 내일 이어서 다운로드하거나 설정에서 한도를 높이세요.\",\"resume.title\":\"중단된 다운로드가 있습니다\",\"resume.continue\":\"계속하기\",\"notify.done\":\"FANBOX 다운로드 완료\",\"fanCard.busy\":\"이미 팬 카드를 저장하고 있습니다.\",\"fanCard.working\":\"팬 카드 저장 중…\",\"fanCard.none\":\"후원 중인 크리에이터가 없어 팬 카드가 없습니다.\",\"fanCard.notSupporter\":\"{creator}의 후원자가 아닙니다.\",\"fanCard.failed\":\"{creator}의 팬 카드를 생성할 수 없습니다.\",\"fanCard.done\":\"{count, plural, other{팬 카드 #개 저장됨}}\",\"fanCard.failedCount\":\"{count}개 실패\",\"fanCard.listFailed\":\"후원 중인 크리에이터 목록을 가져올 수 없습니다.\",\"settings.title\":\"설정\",\"settings.description\":\"변경 사항은 즉시 적용되며 모든 fanbox.cc 페이지에 공유됩니다.\",\"settings.search\":\"설정 검색\",\"settings.noResults\":\"“{query}”에 대한 검색 결과가 없습니다.\",\"settings.listPlaceholder\":\"한 줄에 하나씩 입력\",\"settings.advancedBadge\":\"고급\",\"settings.tab.general\":\"일반\",\"settings.tab.download\":\"다운로드\",\"settings.tab.content\":\"콘텐츠\",\"settings.tab.naming\":\"파일명\",\"settings.tab.filters\":\"필터\",\"settings.tab.history\":\"기록\",\"settings.tab.interface\":\"인터페이스\",\"settings.tab.modules\":\"모듈\",\"settings.tab.about\":\"정보\",\"modules.group.core\":\"핵심\",\"modules.group.download\":\"다운로드\",\"modules.group.content\":\"콘텐츠\",\"modules.group.tools\":\"도구\",\"modules.group.interface\":\"인터페이스\",\"modules.always\":\"항상 켜짐\",\"modules.requires\":\"필요: {list}\",\"naming.tokens\":\"토큰\",\"naming.tokensHint\":\"토큰을 클릭해 복사하세요.\",\"naming.preview\":\"미리보기\",\"naming.copied\":\"{token} 복사됨\",\"naming.sampleTitle\":\"여름 일러스트\",\"naming.sampleUser\":\"작가\",\"naming.token.user\":\"크리에이터 이름\",\"naming.token.creator_id\":\"크리에이터 ID (하위 도메인)\",\"naming.token.user_id\":\"크리에이터 사용자 ID\",\"naming.token.postid\":\"게시물 ID\",\"naming.token.title\":\"게시물 제목\",\"naming.token.date\":\"게시일\",\"naming.token.task_date\":\"다운로드 날짜\",\"naming.token.index\":\"게시물 내 파일 순번\",\"naming.token.name\":\"원본 파일 이름\",\"naming.token.ext\":\"확장자\",\"naming.token.tags\":\"게시물 태그\",\"naming.token.fee\":\"플랜 가격\",\"naming.token.PVA\":\"이미지, 동영상, 오디오 개수\",\"history.data\":\"저장된 데이터\",\"history.stats\":\"파일 {files}개와 게시물 {posts}개 기록됨, 게시물 {cache}개 캐시됨.\",\"history.export\":\"내보내기\",\"history.import\":\"가져오기\",\"history.imported\":\"{count, plural, other{항목 #개 추가됨}}\",\"history.importFailed\":\"올바른 다운로드 기록 파일이 아닙니다.\",\"history.clear\":\"비우기\",\"history.clearConfirm\":\"다운로드한 파일과 게시물 기록을 모두 지우시겠습니까?\",\"history.cleared\":\"기록을 비웠습니다.\",\"history.clearCache\":\"게시물 캐시 비우기\",\"about.extension\":\"확장 프로그램\",\"about.userscript\":\"유저스크립트\",\"about.text\":\"pixiv FANBOX의 게시물, 파일, 팬 카드를 간격을 두고 한 번에 하나씩 API 요청하여 부담 없이 다운로드합니다.\",\"about.credits\":\"xuejianxianzun의 원본 프로젝트 기반:\",\"about.exportSettings\":\"설정 내보내기\",\"about.importSettings\":\"설정 가져오기\",\"about.imported\":\"설정을 가져왔습니다.\",\"about.importFailed\":\"올바른 설정 내보내기 파일이 아닙니다.\",\"about.reset\":\"설정 초기화\",\"about.resetConfirm\":\"모든 설정을 기본값으로 초기화하시겠습니까?\",\"about.resetDone\":\"설정이 초기화되었습니다.\",\"unit.s\":\"초\",\"unit.GiB\":\"GiB\",\"unit.JPY\":\"JPY\",\"mod.core.name\":\"일반\",\"mod.core.description\":\"언어, 테마 및 다운로드 버튼 위치.\",\"mod.core.setting.lang\":\"언어\",\"mod.core.setting.lang.option.auto\":\"자동 (브라우저 언어)\",\"mod.core.setting.theme\":\"테마\",\"mod.core.setting.theme.option.auto\":\"시스템 설정 따름\",\"mod.core.setting.theme.option.light\":\"라이트\",\"mod.core.setting.theme.option.dark\":\"다크\",\"mod.core.setting.motion\":\"애니메이션\",\"mod.core.setting.motion.option.auto\":\"시스템 설정 따름\",\"mod.core.setting.motion.option.on\":\"켜기\",\"mod.core.setting.motion.option.off\":\"끄기\",\"mod.core.setting.dockSide\":\"다운로드 버튼 위치\",\"mod.core.setting.dockSide.option.right\":\"오른쪽 아래\",\"mod.core.setting.dockSide.option.left\":\"왼쪽 아래\",\"mod.core.setting.showAdvanced\":\"고급 설정 표시\",\"mod.download.name\":\"다운로드\",\"mod.download.description\":\"파일 저장 방식과 FANBOX 데이터 요청 속도.\",\"mod.download.setting.autoStart\":\"게시물을 읽는 동안 자동으로 다운로드 시작\",\"mod.download.setting.imageSize\":\"이미지 크기\",\"mod.download.setting.imageSize.option.original\":\"원본\",\"mod.download.setting.imageSize.option.thumbnail\":\"썸네일 (1200 px)\",\"mod.download.setting.zipPerPost\":\"게시물당 하나의 ZIP으로 묶기\",\"mod.download.setting.zipPerPost.hint\":\"자동 모드는 폴더를 만들 수 없는 다운로드 방식에서만 게시물을 ZIP으로 묶습니다.\",\"mod.download.setting.zipPerPost.option.auto\":\"자동\",\"mod.download.setting.zipPerPost.option.always\":\"항상\",\"mod.download.setting.zipPerPost.option.never\":\"사용 안 함\",\"mod.download.setting.conflict\":\"파일이 이미 있을 때\",\"mod.download.setting.conflict.option.uniquify\":\"모두 유지 (번호 추가)\",\"mod.download.setting.conflict.option.overwrite\":\"덮어쓰기\",\"mod.download.setting.threads\":\"동시 파일 다운로드 수\",\"mod.download.setting.threads.hint\":\"CDN에서 파일을 받으며 최대 3개까지 가능합니다.\",\"mod.download.setting.downloadInterval\":\"파일 다운로드 간격\",\"mod.download.setting.crawlInterval\":\"FANBOX API 요청 간격\",\"mod.download.setting.crawlInterval.hint\":\"요청은 한 번에 하나씩 전송됩니다. 요청이 너무 많으면 오류가 발생하거나 계정이 제한될 수 있습니다.\",\"mod.download.setting.fastMode\":\"빠른 API 요청 (0.3초)\",\"mod.download.setting.fastMode.hint\":\"주의: 잦은 요청으로 계정이 속도 제한되거나 제재 대상이 될 수 있습니다. 소규모 작업에만 사용하세요.\",\"mod.naming.name\":\"파일 이름\",\"mod.naming.description\":\"저장 경로 템플릿. “/”로 폴더를 만듭니다.\",\"mod.naming.setting.imageTemplate\":\"이미지\",\"mod.naming.setting.fileTemplate\":\"기타 파일\",\"mod.naming.setting.dateFormat\":\"날짜 형식\",\"mod.naming.setting.dateFormat.hint\":\"YYYY MM DD hh mm ss\",\"mod.naming.setting.zeroPadding\":\"번호 앞 0 채우기\",\"mod.naming.setting.zeroPaddingLength\":\"자릿수\",\"mod.download.post.name\":\"이 게시물 다운로드\",\"mod.download.post.description\":\"게시물 페이지의 버튼 및 Alt+Q 단축키.\",\"mod.download.creator.name\":\"크리에이터 다운로드\",\"mod.download.creator.description\":\"크리에이터의 모든 게시물 또는 새 게시물만 다운로드합니다. 선택한 카드만 따로 받을 수도 있습니다.\",\"mod.download.selection.name\":\"게시물 선택\",\"mod.download.selection.description\":\"게시물 카드에 체크박스를 표시합니다. Shift+클릭으로 범위 선택, Ctrl+클릭으로 개별 선택.\",\"mod.download.tag.name\":\"태그 다운로드\",\"mod.download.tag.description\":\"크리에이터의 특정 태그가 달린 게시물.\",\"mod.download.supporting.name\":\"후원 중인 크리에이터 다운로드\",\"mod.download.supporting.description\":\"후원 중인 크리에이터의 피드.\",\"mod.download.following.name\":\"팔로우 중인 크리에이터 다운로드\",\"mod.download.following.description\":\"팔로우 중인 크리에이터를 차례대로 다운로드합니다. 작업량이 많아 버튼을 길게 눌러 시작합니다.\",\"mod.filters.name\":\"필터\",\"mod.filters.description\":\"가져올 게시물과 파일을 선택합니다. 끄면 모두 다운로드합니다.\",\"mod.filters.setting.type.image\":\"이미지\",\"mod.filters.setting.type.music\":\"음악\",\"mod.filters.setting.type.video\":\"동영상\",\"mod.filters.setting.type.compressed\":\"압축 파일\",\"mod.filters.setting.type.ps\":\"Photoshop 파일\",\"mod.filters.setting.type.other\":\"기타 파일\",\"mod.filters.setting.free\":\"무료 게시물\",\"mod.filters.setting.paid\":\"유료 게시물\",\"mod.filters.setting.feeMode\":\"플랜 가격\",\"mod.filters.setting.feeMode.option.off\":\"제한 없음\",\"mod.filters.setting.feeMode.option.>=\":\"이상\",\"mod.filters.setting.feeMode.option.=\":\"일치\",\"mod.filters.setting.feeMode.option.<=\":\"이하\",\"mod.filters.setting.fee\":\"가격\",\"mod.filters.setting.idMode\":\"게시물 ID\",\"mod.filters.setting.idMode.option.off\":\"제한 없음\",\"mod.filters.setting.idMode.option.>\":\"보다 큼\",\"mod.filters.setting.idMode.option.<\":\"보다 작음\",\"mod.filters.setting.id\":\"ID\",\"mod.filters.setting.dateFrom\":\"게시 시작일\",\"mod.filters.setting.dateTo\":\"게시 종료일\",\"mod.filters.setting.titleMust\":\"제목에 다음 중 하나 포함\",\"mod.filters.setting.titleMust.hint\":\"한 줄에 한 단어. 비워 두면 모든 제목 허용.\",\"mod.filters.setting.titleNot\":\"제목에 다음 항목 제외\",\"mod.filters.setting.nameMust\":\"파일 이름에 다음 중 하나 포함\",\"mod.filters.setting.nameNot\":\"파일 이름에 다음 항목 제외\",\"mod.content.text.name\":\"게시물 텍스트 저장\",\"mod.content.text.description\":\"게시물 본문을 파일 옆에 일반 텍스트 또는 단독 HTML 페이지로 저장합니다.\",\"mod.content.text.setting.format\":\"형식\",\"mod.content.text.setting.format.option.txt\":\"텍스트 (.txt)\",\"mod.content.text.setting.format.option.html\":\"웹 페이지 (.html)\",\"mod.content.links.name\":\"외부 링크 저장\",\"mod.content.links.description\":\"게시물의 링크(Google Drive, MEGA, 임베드)를 텍스트 파일에 저장합니다.\",\"mod.content.comments.name\":\"댓글 저장\",\"mod.content.comments.description\":\"댓글을 게시물 텍스트 파일에 함께 저장합니다. 게시물마다 추가 API 요청이 발생합니다.\",\"mod.content.cover.name\":\"표지 이미지 저장\",\"mod.content.cover.description\":\"열람할 수 없는 게시물을 포함해 게시물의 표지 이미지를 저장합니다.\",\"mod.history.name\":\"다운로드 기록\",\"mod.history.description\":\"저장된 파일과 게시물을 기억해 중복을 건너뛰거나 새 게시물만 가져옵니다.\",\"mod.history.setting.dedup\":\"이미 다운로드한 파일 건너뛰기\",\"mod.history.setting.onlyNew\":\"새 게시물만\",\"mod.history.setting.onlyNew.hint\":\"크리에이터를 읽을 때 이미 받은 첫 게시물을 만나면 중지합니다.\",\"mod.resume.name\":\"중단된 작업 이어하기\",\"mod.resume.description\":\"페이지가 닫히거나 새로고침되어 중단된 작업을 이어서 진행할 수 있도록 안내합니다.\",\"mod.limits.name\":\"일일 한도\",\"mod.limits.description\":\"FANBOX에 부담을 주지 않도록 하루 다운로드량이 한도에 도달하면 일시중지합니다.\",\"mod.limits.setting.dailyGiB\":\"하루 한도\",\"mod.fanCard.name\":\"팬 카드\",\"mod.fanCard.description\":\"후원 중인 크리에이터의 후원자 카드를 FANBOX에 표시되는 모습 그대로 저장합니다.\",\"mod.fanCard.setting.showName\":\"카드에 내 이름 표시\",\"mod.notify.name\":\"알림\",\"mod.notify.description\":\"작업 완료 시 데스크톱 알림을 표시하고 탭 제목에 진행률을 표시합니다.\",\"mod.notify.setting.desktop\":\"작업 완료 시 데스크톱 알림\",\"mod.notify.setting.onlyHidden\":\"탭이 백그라운드에 있을 때만\",\"mod.notify.setting.title\":\"탭 제목에 진행률 표시\"}")
+		ui: JSON.parse("{\"common.close\":\"닫기\",\"common.dismiss\":\"닫기\",\"common.notifications\":\"알림\",\"dock.label\":\"Fanbox 다운로더\",\"dock.title\":\"Fanbox 다운로더 (Alt+X)\",\"panel.context.post\":\"{creator}의 게시물 {id}\",\"panel.context.creator\":\"크리에이터 {creator}\",\"panel.context.tag\":\"{creator}의 태그 “{tag}”\",\"panel.context.home\":\"홈\",\"panel.context.supporting\":\"후원 중인 크리에이터\",\"panel.context.following\":\"팔로우 중인 크리에이터\",\"panel.context.other\":\"이 페이지에는 다운로드할 항목이 없습니다\",\"panel.actions\":\"다운로드\",\"panel.onlyNew\":\"새 게시물만\",\"panel.onlyNewHint\":\"이미 받은 게시물을 만나면 중지\",\"panel.busy\":\"이미 작업이 실행 중입니다. 완료될 때까지 기다리거나 먼저 중지하세요.\",\"panel.nothingHere\":\"다운로드하려면 크리에이터 페이지, 게시물 또는 후원 피드를 여세요.\",\"panel.settings\":\"설정\",\"action.start\":\"시작\",\"action.hold\":\"길게 눌러 시작…\",\"action.post.title\":\"이 게시물\",\"action.post.description\":\"열려 있는 게시물의 파일 (Alt+Q)\",\"action.creator.title\":\"크리에이터의 모든 게시물\",\"action.creator.titleNew\":\"크리에이터의 새 게시물\",\"action.creator.description\":\"열람할 수 있는 {creator}의 모든 게시물\",\"action.tag.title\":\"이 태그의 게시물\",\"action.tag.description\":\"“{tag}” 태그가 달린 게시물\",\"action.supporting.title\":\"후원 피드\",\"action.supporting.description\":\"후원 중인 크리에이터의 새 게시물\",\"action.following.title\":\"팔로우 중인 모든 크리에이터\",\"action.following.description\":\"팔로우 중인 크리에이터를 차례대로 가져옵니다. 시간이 오래 걸립니다.\",\"action.fanCard.title\":\"팬 카드\",\"action.fanCard.description\":\"이 크리에이터의 후원자 카드 저장\",\"action.fanCards.title\":\"모든 팬 카드\",\"action.fanCards.description\":\"후원 중인 모든 크리에이터의 후원자 카드 저장\",\"label.post\":\"게시물 {id}\",\"label.creator\":\"크리에이터 {creator}\",\"label.tag\":\"{creator}: 태그 {tag}\",\"label.supporting\":\"후원 피드\",\"label.following\":\"팔로우 중인 크리에이터\",\"label.selection\":\"{count, plural, other{선택한 게시물 #개}}\",\"select.card\":\"게시물 선택\",\"select.count\":\"{count, plural, other{게시물 #개}}\",\"select.all\":\"전체 선택\",\"select.clear\":\"선택 해제\",\"select.download\":\"다운로드\",\"job.step.crawl\":\"게시물 읽는 중\",\"job.step.download\":\"다운로드 중\",\"job.step.done\":\"완료\",\"job.stat.posts\":\"게시물\",\"job.stat.files\":\"저장됨\",\"job.stat.skipped\":\"건너뜀\",\"job.stat.failed\":\"실패\",\"job.progress\":\"진행률\",\"job.filesOf\":\"{done} / {total}개 파일\",\"job.looking\":\"파일 찾는 중…\",\"job.waitBanner\":\"FANBOX에서 요청 속도 조절을 요구했습니다. {time} 후 다음 요청을 보냅니다.\",\"job.cancel\":\"취소\",\"job.resume\":\"재개\",\"job.stop\":\"중지\",\"job.pause\":\"일시중지\",\"job.close\":\"닫기\",\"job.started\":\"시작됨: {label}\",\"job.rateLimited\":\"FANBOX 요청이 제한되었습니다. {seconds}초 대기합니다.\",\"job.crawlFailed\":\"게시물을 읽을 수 없습니다: {error}\",\"job.crawlDone\":\"{read, plural, other{게시물 #개 읽음}}, {files, plural, other{파일 #개}} 발견, {skipped}개 건너뜀.\",\"job.restricted\":\"{count, plural, other{게시물 #개}}는 상위 플랜 전용이므로 표지만 가져왔습니다.\",\"job.finished\":\"완료: {done}개 저장, {skipped}개 건너뜀, {failed}개 실패.\",\"job.stopped\":\"중지되었습니다.\",\"job.nothing\":\"다운로드할 항목이 없습니다.\",\"job.following\":\"{count, plural, other{팔로우 중인 크리에이터 #명}}.\",\"job.creatorFailed\":\"{creator}을(를) 읽을 수 없습니다: {error}\",\"job.commentsFailed\":\"“{title}”의 댓글을 읽을 수 없습니다.\",\"job.postGone\":\"게시물 {id}이(가) 더 이상 존재하지 않습니다.\",\"job.postForbidden\":\"게시물 {id}에 접근할 수 없습니다.\",\"job.postFailed\":\"게시물 {id}을(를) 읽을 수 없습니다: {error}\",\"job.postQueued\":\"“{title}”: {count, plural, other{파일 #개}}\",\"job.fileFailed\":\"실패: {name} {error}\",\"text.links\":\"링크\",\"text.comments\":\"댓글\",\"text.source\":\"출처\",\"text.restricted\":\"이 게시물은 상위 플랜 전용이므로 본문을 가져올 수 없습니다.\",\"limits.reached\":\"일일 다운로드 한도에 도달했습니다. 내일 이어서 다운로드하거나 설정에서 한도를 높이세요.\",\"resume.title\":\"중단된 다운로드가 있습니다\",\"resume.continue\":\"계속하기\",\"notify.done\":\"FANBOX 다운로드 완료\",\"fanCard.busy\":\"이미 팬 카드를 저장하고 있습니다.\",\"fanCard.working\":\"팬 카드 저장 중…\",\"fanCard.none\":\"후원 중인 크리에이터가 없어 팬 카드가 없습니다.\",\"fanCard.notSupporter\":\"{creator}의 후원자가 아닙니다.\",\"fanCard.failed\":\"{creator}의 팬 카드를 생성할 수 없습니다.\",\"fanCard.done\":\"{count, plural, other{팬 카드 #개 저장됨}}\",\"fanCard.failedCount\":\"{count}개 실패\",\"fanCard.listFailed\":\"후원 중인 크리에이터 목록을 가져올 수 없습니다.\",\"settings.title\":\"설정\",\"settings.description\":\"변경 사항은 즉시 적용되며 모든 fanbox.cc 페이지에 공유됩니다.\",\"settings.search\":\"설정 검색\",\"settings.noResults\":\"“{query}”에 대한 검색 결과가 없습니다.\",\"settings.listPlaceholder\":\"한 줄에 하나씩 입력\",\"settings.advancedBadge\":\"고급\",\"settings.tab.general\":\"일반\",\"settings.tab.download\":\"다운로드\",\"settings.tab.content\":\"콘텐츠\",\"settings.tab.naming\":\"파일명\",\"settings.tab.filters\":\"필터\",\"settings.tab.history\":\"기록\",\"settings.tab.interface\":\"인터페이스\",\"settings.tab.modules\":\"모듈\",\"settings.tab.about\":\"정보\",\"modules.group.core\":\"핵심\",\"modules.group.download\":\"다운로드\",\"modules.group.content\":\"콘텐츠\",\"modules.group.tools\":\"도구\",\"modules.group.interface\":\"인터페이스\",\"modules.always\":\"항상 켜짐\",\"modules.requires\":\"필요: {list}\",\"naming.tokens\":\"토큰\",\"naming.tokensHint\":\"토큰을 클릭해 복사하세요.\",\"naming.preview\":\"미리보기\",\"naming.copied\":\"{token} 복사됨\",\"naming.sampleTitle\":\"여름 일러스트\",\"naming.sampleUser\":\"작가\",\"naming.token.user\":\"크리에이터 이름\",\"naming.token.creator_id\":\"크리에이터 ID (하위 도메인)\",\"naming.token.user_id\":\"크리에이터 사용자 ID\",\"naming.token.postid\":\"게시물 ID\",\"naming.token.title\":\"게시물 제목\",\"naming.token.date\":\"게시일\",\"naming.token.task_date\":\"다운로드 날짜\",\"naming.token.index\":\"게시물 내 파일 순번\",\"naming.token.name\":\"원본 파일 이름\",\"naming.token.ext\":\"확장자\",\"naming.token.tags\":\"게시물 태그\",\"naming.token.fee\":\"플랜 가격\",\"naming.token.PVA\":\"이미지, 동영상, 오디오 개수\",\"history.data\":\"저장된 데이터\",\"history.stats\":\"파일 {files}개와 게시물 {posts}개 기록됨, 게시물 {cache}개 캐시됨.\",\"history.export\":\"내보내기\",\"history.import\":\"가져오기\",\"history.imported\":\"{count, plural, other{항목 #개 추가됨}}\",\"history.importFailed\":\"올바른 다운로드 기록 파일이 아닙니다.\",\"history.clear\":\"비우기\",\"history.clearConfirm\":\"다운로드한 파일과 게시물 기록을 모두 지우시겠습니까?\",\"history.cleared\":\"기록을 비웠습니다.\",\"history.clearCache\":\"게시물 캐시 비우기\",\"about.extension\":\"확장 프로그램\",\"about.userscript\":\"유저스크립트\",\"about.text\":\"pixiv FANBOX의 게시물, 파일, 팬 카드를 간격을 두고 한 번에 하나씩 API 요청하여 부담 없이 다운로드합니다.\",\"about.credits\":\"xuejianxianzun의 원본 프로젝트 기반:\",\"about.exportSettings\":\"설정 내보내기\",\"about.importSettings\":\"설정 가져오기\",\"about.imported\":\"설정을 가져왔습니다.\",\"about.importFailed\":\"올바른 설정 내보내기 파일이 아닙니다.\",\"about.reset\":\"설정 초기화\",\"about.resetConfirm\":\"모든 설정을 기본값으로 초기화하시겠습니까?\",\"about.resetDone\":\"설정이 초기화되었습니다.\",\"unit.s\":\"초\",\"unit.GiB\":\"GiB\",\"unit.JPY\":\"JPY\",\"mod.core.name\":\"일반\",\"mod.core.description\":\"언어, 테마 및 다운로드 버튼 위치.\",\"mod.core.setting.lang\":\"언어\",\"mod.core.setting.lang.option.auto\":\"자동 (브라우저 언어)\",\"mod.core.setting.theme\":\"테마\",\"mod.core.setting.theme.option.auto\":\"시스템 설정 따름\",\"mod.core.setting.theme.option.light\":\"라이트\",\"mod.core.setting.theme.option.dark\":\"다크\",\"mod.core.setting.motion\":\"애니메이션\",\"mod.core.setting.motion.option.auto\":\"시스템 설정 따름\",\"mod.core.setting.motion.option.on\":\"켜기\",\"mod.core.setting.motion.option.off\":\"끄기\",\"mod.core.setting.dockSide\":\"다운로드 버튼 위치\",\"mod.core.setting.dockSide.option.right\":\"오른쪽 아래\",\"mod.core.setting.dockSide.option.left\":\"왼쪽 아래\",\"mod.core.setting.showAdvanced\":\"고급 설정 표시\",\"mod.download.name\":\"다운로드\",\"mod.download.description\":\"파일 저장 방식과 FANBOX 데이터 요청 속도.\",\"mod.download.setting.imageSize\":\"이미지 크기\",\"mod.download.setting.imageSize.option.original\":\"원본\",\"mod.download.setting.imageSize.option.thumbnail\":\"썸네일 (1200 px)\",\"mod.download.setting.zipPerPost\":\"게시물당 하나의 ZIP으로 묶기\",\"mod.download.setting.zipPerPost.hint\":\"자동 모드는 폴더를 만들 수 없는 다운로드 방식에서만 게시물을 ZIP으로 묶습니다.\",\"mod.download.setting.zipPerPost.option.auto\":\"자동\",\"mod.download.setting.zipPerPost.option.always\":\"항상\",\"mod.download.setting.zipPerPost.option.never\":\"사용 안 함\",\"mod.download.setting.conflict\":\"파일이 이미 있을 때\",\"mod.download.setting.conflict.option.uniquify\":\"모두 유지 (번호 추가)\",\"mod.download.setting.conflict.option.overwrite\":\"덮어쓰기\",\"mod.download.setting.threads\":\"동시 파일 다운로드 수\",\"mod.download.setting.threads.hint\":\"CDN에서 파일을 받으며 최대 3개까지 가능합니다.\",\"mod.download.setting.downloadInterval\":\"파일 다운로드 간격\",\"mod.download.setting.crawlInterval\":\"FANBOX API 요청 간격\",\"mod.download.setting.crawlInterval.hint\":\"요청은 한 번에 하나씩 전송됩니다. 요청이 너무 많으면 오류가 발생하거나 계정이 제한될 수 있습니다.\",\"mod.download.setting.fastMode\":\"빠른 API 요청 (0.3초)\",\"mod.download.setting.fastMode.hint\":\"주의: 잦은 요청으로 계정이 속도 제한되거나 제재 대상이 될 수 있습니다. 소규모 작업에만 사용하세요.\",\"mod.naming.name\":\"파일 이름\",\"mod.naming.description\":\"저장 경로 템플릿. “/”로 폴더를 만듭니다.\",\"mod.naming.setting.imageTemplate\":\"이미지\",\"mod.naming.setting.fileTemplate\":\"기타 파일\",\"mod.naming.setting.dateFormat\":\"날짜 형식\",\"mod.naming.setting.dateFormat.hint\":\"YYYY MM DD hh mm ss\",\"mod.naming.setting.zeroPadding\":\"번호 앞 0 채우기\",\"mod.naming.setting.zeroPaddingLength\":\"자릿수\",\"mod.download.post.name\":\"이 게시물 다운로드\",\"mod.download.post.description\":\"게시물 페이지의 버튼 및 Alt+Q 단축키.\",\"mod.download.creator.name\":\"크리에이터 다운로드\",\"mod.download.creator.description\":\"크리에이터의 모든 게시물 또는 새 게시물만 다운로드합니다. 선택한 카드만 따로 받을 수도 있습니다.\",\"mod.download.selection.name\":\"게시물 선택\",\"mod.download.selection.description\":\"게시물 카드에 체크박스를 표시합니다. Shift+클릭으로 범위 선택, Ctrl+클릭으로 개별 선택.\",\"mod.download.tag.name\":\"태그 다운로드\",\"mod.download.tag.description\":\"크리에이터의 특정 태그가 달린 게시물.\",\"mod.download.supporting.name\":\"후원 중인 크리에이터 다운로드\",\"mod.download.supporting.description\":\"후원 중인 크리에이터의 피드.\",\"mod.download.following.name\":\"팔로우 중인 크리에이터 다운로드\",\"mod.download.following.description\":\"팔로우 중인 크리에이터를 차례대로 다운로드합니다. 작업량이 많아 버튼을 길게 눌러 시작합니다.\",\"mod.filters.name\":\"필터\",\"mod.filters.description\":\"가져올 게시물과 파일을 선택합니다. 끄면 모두 다운로드합니다.\",\"mod.filters.setting.type.image\":\"이미지\",\"mod.filters.setting.type.music\":\"음악\",\"mod.filters.setting.type.video\":\"동영상\",\"mod.filters.setting.type.compressed\":\"압축 파일\",\"mod.filters.setting.type.ps\":\"Photoshop 파일\",\"mod.filters.setting.type.other\":\"기타 파일\",\"mod.filters.setting.free\":\"무료 게시물\",\"mod.filters.setting.paid\":\"유료 게시물\",\"mod.filters.setting.feeMode\":\"플랜 가격\",\"mod.filters.setting.feeMode.option.off\":\"제한 없음\",\"mod.filters.setting.feeMode.option.>=\":\"이상\",\"mod.filters.setting.feeMode.option.=\":\"일치\",\"mod.filters.setting.feeMode.option.<=\":\"이하\",\"mod.filters.setting.fee\":\"가격\",\"mod.filters.setting.idMode\":\"게시물 ID\",\"mod.filters.setting.idMode.option.off\":\"제한 없음\",\"mod.filters.setting.idMode.option.>\":\"보다 큼\",\"mod.filters.setting.idMode.option.<\":\"보다 작음\",\"mod.filters.setting.id\":\"ID\",\"mod.filters.setting.dateFrom\":\"게시 시작일\",\"mod.filters.setting.dateTo\":\"게시 종료일\",\"mod.filters.setting.titleMust\":\"제목에 다음 중 하나 포함\",\"mod.filters.setting.titleMust.hint\":\"한 줄에 한 단어. 비워 두면 모든 제목 허용.\",\"mod.filters.setting.titleNot\":\"제목에 다음 항목 제외\",\"mod.filters.setting.nameMust\":\"파일 이름에 다음 중 하나 포함\",\"mod.filters.setting.nameNot\":\"파일 이름에 다음 항목 제외\",\"mod.content.text.name\":\"게시물 텍스트 저장\",\"mod.content.text.description\":\"게시물 본문을 파일 옆에 일반 텍스트 또는 단독 HTML 페이지로 저장합니다.\",\"mod.content.text.setting.format\":\"형식\",\"mod.content.text.setting.format.option.txt\":\"텍스트 (.txt)\",\"mod.content.text.setting.format.option.html\":\"웹 페이지 (.html)\",\"mod.content.links.name\":\"외부 링크 저장\",\"mod.content.links.description\":\"게시물의 링크(Google Drive, MEGA, 임베드)를 텍스트 파일에 저장합니다.\",\"mod.content.comments.name\":\"댓글 저장\",\"mod.content.comments.description\":\"댓글을 게시물 텍스트 파일에 함께 저장합니다. 게시물마다 추가 API 요청이 발생합니다.\",\"mod.content.cover.name\":\"표지 이미지 저장\",\"mod.content.cover.description\":\"열람할 수 없는 게시물을 포함해 게시물의 표지 이미지를 저장합니다.\",\"mod.history.name\":\"다운로드 기록\",\"mod.history.description\":\"저장된 파일과 게시물을 기억해 중복을 건너뛰거나 새 게시물만 가져옵니다.\",\"mod.history.setting.dedup\":\"이미 다운로드한 파일 건너뛰기\",\"mod.history.setting.onlyNew\":\"새 게시물만\",\"mod.history.setting.onlyNew.hint\":\"크리에이터를 읽을 때 이미 받은 첫 게시물을 만나면 중지합니다.\",\"mod.resume.name\":\"중단된 작업 이어하기\",\"mod.resume.description\":\"페이지가 닫히거나 새로고침되어 중단된 작업을 이어서 진행할 수 있도록 안내합니다.\",\"mod.limits.name\":\"일일 한도\",\"mod.limits.description\":\"FANBOX에 부담을 주지 않도록 하루 다운로드량이 한도에 도달하면 일시중지합니다.\",\"mod.limits.setting.dailyGiB\":\"하루 한도\",\"mod.fanCard.name\":\"팬 카드\",\"mod.fanCard.description\":\"후원 중인 크리에이터의 후원자 카드를 FANBOX에 표시되는 모습 그대로 저장합니다.\",\"mod.fanCard.setting.showName\":\"카드에 내 이름 표시\",\"mod.notify.name\":\"알림\",\"mod.notify.description\":\"작업 완료 시 데스크톱 알림을 표시하고 탭 제목에 진행률을 표시합니다.\",\"mod.notify.setting.desktop\":\"작업 완료 시 데스크톱 알림\",\"mod.notify.setting.onlyHidden\":\"탭이 백그라운드에 있을 때만\",\"mod.notify.setting.title\":\"탭 제목에 진행률 표시\"}")
 	};
 	var ru_default = {
 		code: "ru",
 		name: "Русский",
-		ui: JSON.parse("{\"common.close\":\"Закрыть\",\"common.dismiss\":\"Скрыть\",\"common.notifications\":\"Уведомления\",\"dock.label\":\"Fanbox Downloader\",\"dock.title\":\"Fanbox Downloader (Alt+X)\",\"panel.context.post\":\"Пост {id} автора {creator}\",\"panel.context.creator\":\"Автор {creator}\",\"panel.context.tag\":\"Тег «{tag}» автора {creator}\",\"panel.context.home\":\"Главная\",\"panel.context.supporting\":\"Поддерживаемые авторы\",\"panel.context.following\":\"Отслеживаемые авторы\",\"panel.context.other\":\"На этой странице нечего скачать\",\"panel.actions\":\"Скачать\",\"panel.onlyNew\":\"Только новые посты\",\"panel.onlyNewHint\":\"Остановиться на первом посте, который уже есть\",\"panel.busy\":\"Уже идёт задача. Дождитесь её или остановите.\",\"panel.nothingHere\":\"Откройте автора, пост или ленту поддержки, чтобы скачать.\",\"panel.settings\":\"Настройки\",\"action.start\":\"Начать\",\"action.hold\":\"Удерживайте…\",\"action.post.title\":\"Этот пост\",\"action.post.description\":\"Файлы открытого поста (Alt+Q)\",\"action.creator.title\":\"Все посты автора\",\"action.creator.titleNew\":\"Новые посты автора\",\"action.creator.description\":\"Все посты {creator}, которые вам доступны\",\"action.tag.title\":\"Посты с этим тегом\",\"action.tag.description\":\"Посты с тегом «{tag}»\",\"action.supporting.title\":\"Лента поддержки\",\"action.supporting.description\":\"Новые посты авторов, которых вы поддерживаете\",\"action.following.title\":\"Все отслеживаемые авторы\",\"action.following.description\":\"Все авторы, на которых вы подписаны, по очереди. Это долго.\",\"action.fanCard.title\":\"Карточка фаната\",\"action.fanCard.description\":\"Сохранить вашу карточку поддержки этого автора\",\"action.fanCards.title\":\"Все карточки фаната\",\"action.fanCards.description\":\"Карточки всех авторов, которых вы поддерживаете\",\"label.post\":\"Пост {id}\",\"label.creator\":\"Автор {creator}\",\"label.tag\":\"{creator}: тег {tag}\",\"label.supporting\":\"Лента поддержки\",\"label.following\":\"Отслеживаемые авторы\",\"label.selection\":\"{count, plural, one{# выбранный пост} few{# выбранных поста} many{# выбранных постов} other{# выбранного поста}}\",\"select.card\":\"Выбрать пост\",\"select.count\":\"{count, plural, one{# пост} few{# поста} many{# постов} other{# поста}}\",\"select.all\":\"Все\",\"select.clear\":\"Сбросить\",\"select.download\":\"Скачать\",\"job.step.crawl\":\"Чтение постов\",\"job.step.download\":\"Скачивание\",\"job.step.done\":\"Готово\",\"job.stat.posts\":\"Посты\",\"job.stat.files\":\"Сохранено\",\"job.stat.skipped\":\"Пропущено\",\"job.stat.failed\":\"Ошибки\",\"job.progress\":\"Прогресс\",\"job.filesOf\":\"{done} из {total} файлов\",\"job.looking\":\"Ищу файлы…\",\"job.waitBanner\":\"Fanbox просит притормозить. Следующий запрос через {time}.\",\"job.startDownload\":\"Скачать\",\"job.cancel\":\"Отмена\",\"job.resume\":\"Продолжить\",\"job.stop\":\"Стоп\",\"job.pause\":\"Пауза\",\"job.close\":\"Закрыть\",\"job.started\":\"Начато: {label}\",\"job.rateLimited\":\"Fanbox ограничивает запросы, жду {seconds} с.\",\"job.crawlFailed\":\"Не удалось прочитать посты: {error}\",\"job.crawlDone\":\"{read, plural, one{Прочитан # пост} few{Прочитано # поста} many{Прочитано # постов} other{Прочитано # поста}}, {files, plural, one{найден # файл} few{найдено # файла} many{найдено # файлов} other{найдено # файла}}, пропущено {skipped}.\",\"job.restricted\":\"{count, plural, one{# пост доступен} few{# поста доступны} many{# постов доступны} other{# поста доступны}} только на старшем плане; взяты только обложки.\",\"job.finished\":\"Готово: сохранено {done}, пропущено {skipped}, ошибок {failed}.\",\"job.stopped\":\"Остановлено.\",\"job.nothing\":\"Скачивать нечего.\",\"job.following\":\"{count, plural, one{# отслеживаемый автор} few{# отслеживаемых автора} many{# отслеживаемых авторов} other{# отслеживаемого автора}}.\",\"job.creatorFailed\":\"Не удалось прочитать {creator}: {error}\",\"job.commentsFailed\":\"Не удалось прочитать комментарии к «{title}».\",\"job.postGone\":\"Поста {id} больше нет.\",\"job.postForbidden\":\"Пост {id} вам недоступен.\",\"job.postFailed\":\"Не удалось прочитать пост {id}: {error}\",\"job.postQueued\":\"«{title}»: {count, plural, one{# файл} few{# файла} many{# файлов} other{# файла}}\",\"job.fileFailed\":\"Ошибка: {name} {error}\",\"text.links\":\"Ссылки\",\"text.comments\":\"Комментарии\",\"text.source\":\"Источник\",\"text.restricted\":\"Пост для старшего плана, его текст недоступен.\",\"limits.reached\":\"Дневной лимит скачивания исчерпан. Скачивание продолжится завтра, или поднимите лимит в настройках.\",\"resume.title\":\"Скачивание было прервано\",\"resume.continue\":\"Продолжить\",\"notify.done\":\"Скачивание с Fanbox завершено\",\"fanCard.busy\":\"Карточки уже сохраняются.\",\"fanCard.working\":\"Сохраняю карточки фаната…\",\"fanCard.none\":\"Вы никого не поддерживаете, карточек нет.\",\"fanCard.notSupporter\":\"Вы не поддерживаете {creator}.\",\"fanCard.failed\":\"Не удалось сделать карточку {creator}.\",\"fanCard.done\":\"{count, plural, one{Сохранена # карточка} few{Сохранено # карточки} many{Сохранено # карточек} other{Сохранено # карточки}}\",\"fanCard.failedCount\":\"ошибок: {count}\",\"fanCard.listFailed\":\"Не удалось получить список поддерживаемых авторов.\",\"settings.title\":\"Настройки\",\"settings.description\":\"Изменения применяются сразу и общие для всех страниц fanbox.cc.\",\"settings.search\":\"Поиск по настройкам\",\"settings.noResults\":\"По запросу «{query}» ничего не найдено.\",\"settings.listPlaceholder\":\"По одному на строку\",\"settings.advancedBadge\":\"Расширенная\",\"settings.tab.general\":\"Общие\",\"settings.tab.download\":\"Скачивание\",\"settings.tab.content\":\"Содержимое\",\"settings.tab.naming\":\"Имена\",\"settings.tab.filters\":\"Фильтры\",\"settings.tab.history\":\"История\",\"settings.tab.interface\":\"Интерфейс\",\"settings.tab.modules\":\"Модули\",\"settings.tab.about\":\"О программе\",\"modules.group.core\":\"Основа\",\"modules.group.download\":\"Скачивание\",\"modules.group.content\":\"Содержимое\",\"modules.group.tools\":\"Инструменты\",\"modules.group.interface\":\"Интерфейс\",\"modules.always\":\"Всегда включён\",\"modules.requires\":\"Нужен: {list}\",\"naming.tokens\":\"Метки\",\"naming.tokensHint\":\"Нажмите на метку, чтобы скопировать.\",\"naming.preview\":\"Пример\",\"naming.copied\":\"Скопировано: {token}\",\"naming.sampleTitle\":\"Летняя иллюстрация\",\"naming.sampleUser\":\"Художник\",\"naming.token.user\":\"Имя автора\",\"naming.token.creator_id\":\"ID автора (поддомен)\",\"naming.token.user_id\":\"Пользовательский ID автора\",\"naming.token.postid\":\"ID поста\",\"naming.token.title\":\"Название поста\",\"naming.token.date\":\"Дата публикации\",\"naming.token.task_date\":\"Дата скачивания\",\"naming.token.index\":\"Номер файла в посте\",\"naming.token.name\":\"Исходное имя файла\",\"naming.token.ext\":\"Расширение\",\"naming.token.tags\":\"Теги поста\",\"naming.token.fee\":\"Цена плана\",\"naming.token.PVA\":\"Число картинок, видео и аудио\",\"history.data\":\"Сохранённые данные\",\"history.stats\":\"Запомнено файлов: {files}, постов: {posts}; в кэше постов: {cache}.\",\"history.export\":\"Экспорт\",\"history.import\":\"Импорт\",\"history.imported\":\"{count, plural, one{Добавлена # запись} few{Добавлено # записи} many{Добавлено # записей} other{Добавлено # записи}}\",\"history.importFailed\":\"Это не файл истории скачиваний.\",\"history.clear\":\"Очистить\",\"history.clearConfirm\":\"Забыть все скачанные файлы и посты?\",\"history.cleared\":\"История очищена.\",\"history.clearCache\":\"Очистить кэш постов\",\"about.extension\":\"Расширение\",\"about.userscript\":\"Userscript\",\"about.text\":\"Скачивает посты, файлы и карточки фаната с pixiv FANBOX бережно: по одному запросу к API, с паузами.\",\"about.credits\":\"Основано на оригинале xuejianxianzun:\",\"about.exportSettings\":\"Экспорт настроек\",\"about.importSettings\":\"Импорт настроек\",\"about.imported\":\"Настройки импортированы.\",\"about.importFailed\":\"Это не файл с настройками.\",\"about.reset\":\"Сбросить настройки\",\"about.resetConfirm\":\"Вернуть все настройки по умолчанию?\",\"about.resetDone\":\"Настройки сброшены.\",\"unit.s\":\"с\",\"unit.GiB\":\"ГиБ\",\"unit.JPY\":\"иен\",\"mod.core.name\":\"Общие\",\"mod.core.description\":\"Язык, вид и положение кнопки скачивания.\",\"mod.core.setting.lang\":\"Язык\",\"mod.core.setting.lang.option.auto\":\"Авто (язык браузера)\",\"mod.core.setting.theme\":\"Тема\",\"mod.core.setting.theme.option.auto\":\"Как в системе\",\"mod.core.setting.theme.option.light\":\"Светлая\",\"mod.core.setting.theme.option.dark\":\"Тёмная\",\"mod.core.setting.motion\":\"Анимации\",\"mod.core.setting.motion.option.auto\":\"Как в системе\",\"mod.core.setting.motion.option.on\":\"Включены\",\"mod.core.setting.motion.option.off\":\"Выключены\",\"mod.core.setting.dockSide\":\"Положение кнопки\",\"mod.core.setting.dockSide.option.right\":\"Справа внизу\",\"mod.core.setting.dockSide.option.left\":\"Слева внизу\",\"mod.core.setting.showAdvanced\":\"Показывать расширенные настройки\",\"mod.download.name\":\"Скачивание\",\"mod.download.description\":\"Как сохраняются файлы и как часто идут запросы к Fanbox.\",\"mod.download.setting.autoStart\":\"Скачивать, пока посты ещё читаются\",\"mod.download.setting.imageSize\":\"Размер картинок\",\"mod.download.setting.imageSize.option.original\":\"Оригинал\",\"mod.download.setting.imageSize.option.thumbnail\":\"Уменьшенные (1200 px)\",\"mod.download.setting.zipPerPost\":\"Один ZIP на пост\",\"mod.download.setting.zipPerPost.hint\":\"«Авто» упаковывает посты в ZIP, только если способ скачивания не умеет создавать папки.\",\"mod.download.setting.zipPerPost.option.auto\":\"Авто\",\"mod.download.setting.zipPerPost.option.always\":\"Всегда\",\"mod.download.setting.zipPerPost.option.never\":\"Никогда\",\"mod.download.setting.conflict\":\"Если файл уже есть\",\"mod.download.setting.conflict.option.uniquify\":\"Оставить оба (добавить номер)\",\"mod.download.setting.conflict.option.overwrite\":\"Перезаписать\",\"mod.download.setting.threads\":\"Файлов одновременно\",\"mod.download.setting.threads.hint\":\"Файлы идут с CDN; не больше 3.\",\"mod.download.setting.downloadInterval\":\"Пауза между файлами\",\"mod.download.setting.crawlInterval\":\"Пауза между запросами к API Fanbox\",\"mod.download.setting.crawlInterval.hint\":\"Запросы идут по одному. На слишком частые Fanbox отвечает ошибками и может ограничить аккаунт.\",\"mod.download.setting.fastMode\":\"Ускоренные запросы к API (0,3 с)\",\"mod.download.setting.fastMode.hint\":\"Риск: частые запросы могут привести к ограничению или пометке аккаунта. Только для небольших задач.\",\"mod.naming.name\":\"Имена файлов\",\"mod.naming.description\":\"Шаблоны путей. «/» создаёт папки.\",\"mod.naming.setting.imageTemplate\":\"Картинки\",\"mod.naming.setting.fileTemplate\":\"Прочие файлы\",\"mod.naming.setting.dateFormat\":\"Формат даты\",\"mod.naming.setting.dateFormat.hint\":\"YYYY MM DD hh mm ss\",\"mod.naming.setting.zeroPadding\":\"Дополнять номера нулями\",\"mod.naming.setting.zeroPaddingLength\":\"Цифр\",\"mod.download.post.name\":\"Скачать этот пост\",\"mod.download.post.description\":\"Кнопка на странице поста и сочетание Alt+Q.\",\"mod.download.creator.name\":\"Скачать автора\",\"mod.download.creator.description\":\"Все посты автора или только новые. Выбранные карточки можно скачать отдельно.\",\"mod.download.selection.name\":\"Выбор постов\",\"mod.download.selection.description\":\"Галочки на карточках постов. Shift+клик выбирает диапазон, Ctrl+клик одну карточку.\",\"mod.download.tag.name\":\"Скачать тег\",\"mod.download.tag.description\":\"Посты автора с одним тегом.\",\"mod.download.supporting.name\":\"Скачать поддерживаемых авторов\",\"mod.download.supporting.description\":\"Лента авторов, которых вы поддерживаете.\",\"mod.download.following.name\":\"Скачать отслеживаемых авторов\",\"mod.download.following.description\":\"Все авторы, на которых вы подписаны, по очереди. Задача большая: чтобы начать, удерживайте кнопку.\",\"mod.filters.name\":\"Фильтры\",\"mod.filters.description\":\"Какие посты и файлы брать. Выключено: всё.\",\"mod.filters.setting.type.image\":\"Картинки\",\"mod.filters.setting.type.music\":\"Музыка\",\"mod.filters.setting.type.video\":\"Видео\",\"mod.filters.setting.type.compressed\":\"Архивы\",\"mod.filters.setting.type.ps\":\"Файлы Photoshop\",\"mod.filters.setting.type.other\":\"Прочие файлы\",\"mod.filters.setting.free\":\"Бесплатные посты\",\"mod.filters.setting.paid\":\"Платные посты\",\"mod.filters.setting.feeMode\":\"Цена плана\",\"mod.filters.setting.feeMode.option.off\":\"Любая\",\"mod.filters.setting.feeMode.option.>=\":\"Не меньше\",\"mod.filters.setting.feeMode.option.=\":\"Ровно\",\"mod.filters.setting.feeMode.option.<=\":\"Не больше\",\"mod.filters.setting.fee\":\"Цена\",\"mod.filters.setting.idMode\":\"ID поста\",\"mod.filters.setting.idMode.option.off\":\"Любой\",\"mod.filters.setting.idMode.option.>\":\"Больше\",\"mod.filters.setting.idMode.option.<\":\"Меньше\",\"mod.filters.setting.id\":\"ID\",\"mod.filters.setting.dateFrom\":\"Опубликован с\",\"mod.filters.setting.dateTo\":\"Опубликован до\",\"mod.filters.setting.titleMust\":\"Название содержит одно из\",\"mod.filters.setting.titleMust.hint\":\"По одному слову на строку. Пусто: любое название.\",\"mod.filters.setting.titleNot\":\"Название не содержит\",\"mod.filters.setting.nameMust\":\"Имя файла содержит одно из\",\"mod.filters.setting.nameNot\":\"Имя файла не содержит\",\"mod.content.text.name\":\"Сохранять текст поста\",\"mod.content.text.description\":\"Текст поста рядом с файлами: обычным текстом или отдельной HTML-страницей.\",\"mod.content.text.setting.format\":\"Формат\",\"mod.content.text.setting.format.option.txt\":\"Текст (.txt)\",\"mod.content.text.setting.format.option.html\":\"Веб-страница (.html)\",\"mod.content.links.name\":\"Сохранять внешние ссылки\",\"mod.content.links.description\":\"Ссылки из поста (Google Drive, MEGA, встраивания) в текстовый файл.\",\"mod.content.comments.name\":\"Сохранять комментарии\",\"mod.content.comments.description\":\"Комментарии попадают в текстовый файл поста. Это лишние запросы к API на каждый пост.\",\"mod.content.cover.name\":\"Сохранять обложку\",\"mod.content.cover.description\":\"Обложка поста, в том числе у постов, которые вам недоступны.\",\"mod.history.name\":\"История скачиваний\",\"mod.history.description\":\"Запоминает сохранённые файлы и посты, чтобы пропускать их и брать только новые посты.\",\"mod.history.setting.dedup\":\"Пропускать уже скачанные файлы\",\"mod.history.setting.onlyNew\":\"Только новые посты\",\"mod.history.setting.onlyNew.hint\":\"Чтение автора останавливается на первом посте, который у вас уже есть.\",\"mod.resume.name\":\"Продолжение прерванных задач\",\"mod.resume.description\":\"Предлагает продолжить задачу, если страницу закрыли или перезагрузили.\",\"mod.limits.name\":\"Дневной лимит\",\"mod.limits.description\":\"Ставит скачивание на паузу после этого объёма за день, чтобы не нагружать Fanbox.\",\"mod.limits.setting.dailyGiB\":\"Лимит в день\",\"mod.fanCard.name\":\"Карточки фаната\",\"mod.fanCard.description\":\"Сохраняет карточку поддержки авторов, которых вы поддерживаете, как её рисует Fanbox.\",\"mod.fanCard.setting.showName\":\"Показывать моё имя на карточке\",\"mod.notify.name\":\"Уведомления\",\"mod.notify.description\":\"Уведомление на рабочем столе по окончании задачи и прогресс в заголовке вкладки.\",\"mod.notify.setting.desktop\":\"Уведомление, когда задача закончилась\",\"mod.notify.setting.onlyHidden\":\"Только если вкладка в фоне\",\"mod.notify.setting.title\":\"Прогресс в заголовке вкладки\"}")
+		ui: JSON.parse("{\"common.close\":\"Закрыть\",\"common.dismiss\":\"Скрыть\",\"common.notifications\":\"Уведомления\",\"dock.label\":\"Fanbox Downloader\",\"dock.title\":\"Fanbox Downloader (Alt+X)\",\"panel.context.post\":\"Пост {id} автора {creator}\",\"panel.context.creator\":\"Автор {creator}\",\"panel.context.tag\":\"Тег «{tag}» автора {creator}\",\"panel.context.home\":\"Главная\",\"panel.context.supporting\":\"Поддерживаемые авторы\",\"panel.context.following\":\"Отслеживаемые авторы\",\"panel.context.other\":\"На этой странице нечего скачать\",\"panel.actions\":\"Скачать\",\"panel.onlyNew\":\"Только новые посты\",\"panel.onlyNewHint\":\"Остановиться на первом посте, который уже есть\",\"panel.busy\":\"Уже идёт задача. Дождитесь её или остановите.\",\"panel.nothingHere\":\"Откройте автора, пост или ленту поддержки, чтобы скачать.\",\"panel.settings\":\"Настройки\",\"action.start\":\"Начать\",\"action.download\":\"Скачать\",\"action.asZip\":\"Скачать одним архивом\",\"action.asFiles\":\"Скачать файлами в папки\",\"action.collect\":\"Только собрать список постов, а как сохранить — выбрать потом\",\"action.hold\":\"Удерживайте…\",\"action.post.title\":\"Этот пост\",\"action.post.description\":\"Файлы открытого поста (Alt+Q)\",\"action.creator.title\":\"Все посты автора\",\"action.creator.titleNew\":\"Новые посты автора\",\"action.creator.description\":\"Все посты {creator}, которые вам доступны\",\"action.tag.title\":\"Посты с этим тегом\",\"action.tag.description\":\"Посты с тегом «{tag}»\",\"action.supporting.title\":\"Лента поддержки\",\"action.supporting.description\":\"Новые посты авторов, которых вы поддерживаете\",\"action.following.title\":\"Все отслеживаемые авторы\",\"action.following.description\":\"Все авторы, на которых вы подписаны, по очереди. Это долго.\",\"action.fanCard.title\":\"Карточка фаната\",\"action.fanCard.description\":\"Сохранить вашу карточку поддержки этого автора\",\"action.fanCards.title\":\"Все карточки фаната\",\"action.fanCards.description\":\"Карточки всех авторов, которых вы поддерживаете\",\"label.post\":\"Пост {id}\",\"label.creator\":\"Автор {creator}\",\"label.tag\":\"{creator}: тег {tag}\",\"label.supporting\":\"Лента поддержки\",\"label.following\":\"Отслеживаемые авторы\",\"label.selection\":\"{count, plural, one{# выбранный пост} few{# выбранных поста} many{# выбранных постов} other{# выбранного поста}}\",\"select.card\":\"Выбрать пост\",\"select.count\":\"{count, plural, one{# пост} few{# поста} many{# постов} other{# поста}}\",\"select.all\":\"Все\",\"select.clear\":\"Сбросить\",\"select.download\":\"Скачать\",\"job.step.crawl\":\"Чтение постов\",\"job.step.download\":\"Скачивание\",\"job.step.done\":\"Готово\",\"job.stat.posts\":\"Посты\",\"job.stat.files\":\"Сохранено\",\"job.stat.skipped\":\"Пропущено\",\"job.stat.failed\":\"Ошибки\",\"job.progress\":\"Прогресс\",\"job.filesOf\":\"{done} из {total} файлов\",\"job.looking\":\"Ищу файлы…\",\"job.waitBanner\":\"Fanbox просит притормозить. Следующий запрос через {time}.\",\"job.cancel\":\"Отмена\",\"job.saveZip\":\"Одним архивом\",\"job.saveFiles\":\"Файлами в папки\",\"job.resume\":\"Продолжить\",\"job.stop\":\"Стоп\",\"job.pause\":\"Пауза\",\"job.close\":\"Закрыть\",\"job.started\":\"Начато: {label}\",\"job.rateLimited\":\"Fanbox ограничивает запросы, жду {seconds} с.\",\"job.crawlFailed\":\"Не удалось прочитать посты: {error}\",\"job.crawlDone\":\"{read, plural, one{Прочитан # пост} few{Прочитано # поста} many{Прочитано # постов} other{Прочитано # поста}}, {files, plural, one{найден # файл} few{найдено # файла} many{найдено # файлов} other{найдено # файла}}, пропущено {skipped}.\",\"job.restricted\":\"{count, plural, one{# пост доступен} few{# поста доступны} many{# постов доступны} other{# поста доступны}} только на старшем плане; взяты только обложки.\",\"job.finished\":\"Готово: сохранено {done}, пропущено {skipped}, ошибок {failed}.\",\"job.stopped\":\"Остановлено.\",\"job.nothing\":\"Скачивать нечего.\",\"job.following\":\"{count, plural, one{# отслеживаемый автор} few{# отслеживаемых автора} many{# отслеживаемых авторов} other{# отслеживаемого автора}}.\",\"job.creatorFailed\":\"Не удалось прочитать {creator}: {error}\",\"job.commentsFailed\":\"Не удалось прочитать комментарии к «{title}».\",\"job.postGone\":\"Поста {id} больше нет.\",\"job.postForbidden\":\"Пост {id} вам недоступен.\",\"job.postFailed\":\"Не удалось прочитать пост {id}: {error}\",\"job.postQueued\":\"«{title}»: {count, plural, one{# файл} few{# файла} many{# файлов} other{# файла}}\",\"job.fileFailed\":\"Ошибка: {name} {error}\",\"job.postListed\":\"«{title}»: {count, plural, one{# файл} few{# файла} many{# файлов} other{# файла}} в списке\",\"job.packing\":\"Дописываю архив…\",\"job.archiveStream\":\"Архив пишется в выбранный файл.\",\"job.archiveParts\":\"Архив «{name}» собирается в памяти и сохраняется частями.\",\"job.archiveSaved\":\"Сохранено: {name}\",\"job.archiveFailed\":\"Не удалось сохранить архив: {error}\",\"job.archiveCancelled\":\"Файл для архива не выбран.\",\"text.links\":\"Ссылки\",\"text.comments\":\"Комментарии\",\"text.source\":\"Источник\",\"text.restricted\":\"Пост для старшего плана, его текст недоступен.\",\"limits.reached\":\"Дневной лимит скачивания исчерпан. Скачивание продолжится завтра, или поднимите лимит в настройках.\",\"resume.title\":\"Скачивание было прервано\",\"resume.continue\":\"Продолжить\",\"notify.done\":\"Скачивание с Fanbox завершено\",\"fanCard.busy\":\"Карточки уже сохраняются.\",\"fanCard.working\":\"Сохраняю карточки фаната…\",\"fanCard.none\":\"Вы никого не поддерживаете, карточек нет.\",\"fanCard.notSupporter\":\"Вы не поддерживаете {creator}.\",\"fanCard.failed\":\"Не удалось сделать карточку {creator}.\",\"fanCard.done\":\"{count, plural, one{Сохранена # карточка} few{Сохранено # карточки} many{Сохранено # карточек} other{Сохранено # карточки}}\",\"fanCard.failedCount\":\"ошибок: {count}\",\"fanCard.listFailed\":\"Не удалось получить список поддерживаемых авторов.\",\"settings.title\":\"Настройки\",\"settings.description\":\"Изменения применяются сразу и общие для всех страниц fanbox.cc.\",\"settings.search\":\"Поиск по настройкам\",\"settings.noResults\":\"По запросу «{query}» ничего не найдено.\",\"settings.listPlaceholder\":\"По одному на строку\",\"settings.advancedBadge\":\"Расширенная\",\"settings.tab.general\":\"Общие\",\"settings.tab.download\":\"Скачивание\",\"settings.tab.content\":\"Содержимое\",\"settings.tab.naming\":\"Имена\",\"settings.tab.filters\":\"Фильтры\",\"settings.tab.history\":\"История\",\"settings.tab.interface\":\"Интерфейс\",\"settings.tab.modules\":\"Модули\",\"settings.tab.about\":\"О программе\",\"modules.group.core\":\"Основа\",\"modules.group.download\":\"Скачивание\",\"modules.group.content\":\"Содержимое\",\"modules.group.tools\":\"Инструменты\",\"modules.group.interface\":\"Интерфейс\",\"modules.always\":\"Всегда включён\",\"modules.requires\":\"Нужен: {list}\",\"naming.tokens\":\"Метки\",\"naming.tokensHint\":\"Нажмите на метку, чтобы скопировать.\",\"naming.preview\":\"Пример\",\"naming.copied\":\"Скопировано: {token}\",\"naming.sampleTitle\":\"Летняя иллюстрация\",\"naming.sampleUser\":\"Художник\",\"naming.token.user\":\"Имя автора\",\"naming.token.creator_id\":\"ID автора (поддомен)\",\"naming.token.user_id\":\"Пользовательский ID автора\",\"naming.token.postid\":\"ID поста\",\"naming.token.title\":\"Название поста\",\"naming.token.date\":\"Дата публикации\",\"naming.token.task_date\":\"Дата скачивания\",\"naming.token.index\":\"Номер файла в посте\",\"naming.token.name\":\"Исходное имя файла\",\"naming.token.ext\":\"Расширение\",\"naming.token.tags\":\"Теги поста\",\"naming.token.fee\":\"Цена плана\",\"naming.token.PVA\":\"Число картинок, видео и аудио\",\"history.data\":\"Сохранённые данные\",\"history.stats\":\"Запомнено файлов: {files}, постов: {posts}; в кэше постов: {cache}.\",\"history.export\":\"Экспорт\",\"history.import\":\"Импорт\",\"history.imported\":\"{count, plural, one{Добавлена # запись} few{Добавлено # записи} many{Добавлено # записей} other{Добавлено # записи}}\",\"history.importFailed\":\"Это не файл истории скачиваний.\",\"history.clear\":\"Очистить\",\"history.clearConfirm\":\"Забыть все скачанные файлы и посты?\",\"history.cleared\":\"История очищена.\",\"history.clearCache\":\"Очистить кэш постов\",\"about.extension\":\"Расширение\",\"about.userscript\":\"Userscript\",\"about.text\":\"Скачивает посты, файлы и карточки фаната с pixiv FANBOX бережно: по одному запросу к API, с паузами.\",\"about.credits\":\"Основано на оригинале xuejianxianzun:\",\"about.exportSettings\":\"Экспорт настроек\",\"about.importSettings\":\"Импорт настроек\",\"about.imported\":\"Настройки импортированы.\",\"about.importFailed\":\"Это не файл с настройками.\",\"about.reset\":\"Сбросить настройки\",\"about.resetConfirm\":\"Вернуть все настройки по умолчанию?\",\"about.resetDone\":\"Настройки сброшены.\",\"unit.s\":\"с\",\"unit.GiB\":\"ГиБ\",\"unit.MB\":\"МБ\",\"unit.JPY\":\"иен\",\"mod.core.name\":\"Общие\",\"mod.core.description\":\"Язык, вид и положение кнопки скачивания.\",\"mod.core.setting.lang\":\"Язык\",\"mod.core.setting.lang.option.auto\":\"Авто (язык браузера)\",\"mod.core.setting.theme\":\"Тема\",\"mod.core.setting.theme.option.auto\":\"Как в системе\",\"mod.core.setting.theme.option.light\":\"Светлая\",\"mod.core.setting.theme.option.dark\":\"Тёмная\",\"mod.core.setting.motion\":\"Анимации\",\"mod.core.setting.motion.option.auto\":\"Как в системе\",\"mod.core.setting.motion.option.on\":\"Включены\",\"mod.core.setting.motion.option.off\":\"Выключены\",\"mod.core.setting.dockSide\":\"Положение кнопки\",\"mod.core.setting.dockSide.option.right\":\"Справа внизу\",\"mod.core.setting.dockSide.option.left\":\"Слева внизу\",\"mod.core.setting.showAdvanced\":\"Показывать расширенные настройки\",\"mod.download.name\":\"Скачивание\",\"mod.download.description\":\"Как сохраняются файлы и как часто идут запросы к Fanbox.\",\"mod.download.setting.mode\":\"Сохранять\",\"mod.download.setting.mode.hint\":\"В панели есть кнопки для другого способа и для того, чтобы сначала только собрать список постов.\",\"mod.download.setting.mode.option.zip\":\"Одним архивом на задачу\",\"mod.download.setting.mode.option.files\":\"Файлами в папки\",\"mod.download.setting.archiveStream\":\"Спрашивать, куда сохранить архив\",\"mod.download.setting.archiveStream.hint\":\"Chrome и Edge пишут архив прямо на диск по ходу скачивания: любой размер, мало памяти. В других браузерах архив сохраняется частями.\",\"mod.download.setting.archivePartMB\":\"Размер части архива\",\"mod.download.setting.archivePartMB.hint\":\"Когда архив собирается в памяти, он сохраняется частями такого размера.\",\"mod.download.setting.imageSize\":\"Размер картинок\",\"mod.download.setting.imageSize.option.original\":\"Оригинал\",\"mod.download.setting.imageSize.option.thumbnail\":\"Уменьшенные (1200 px)\",\"mod.download.setting.zipPerPost\":\"Один ZIP на пост\",\"mod.download.setting.zipPerPost.hint\":\"Для режима «файлами в папки». «Авто» упаковывает посты в ZIP, только если способ скачивания не умеет создавать папки.\",\"mod.download.setting.zipPerPost.option.auto\":\"Авто\",\"mod.download.setting.zipPerPost.option.always\":\"Всегда\",\"mod.download.setting.zipPerPost.option.never\":\"Никогда\",\"mod.download.setting.conflict\":\"Если файл уже есть\",\"mod.download.setting.conflict.option.uniquify\":\"Оставить оба (добавить номер)\",\"mod.download.setting.conflict.option.overwrite\":\"Перезаписать\",\"mod.download.setting.threads\":\"Файлов одновременно\",\"mod.download.setting.threads.hint\":\"Файлы идут с CDN; не больше 3.\",\"mod.download.setting.downloadInterval\":\"Пауза между файлами\",\"mod.download.setting.crawlInterval\":\"Пауза между запросами к API Fanbox\",\"mod.download.setting.crawlInterval.hint\":\"Запросы идут по одному. На слишком частые Fanbox отвечает ошибками и может ограничить аккаунт.\",\"mod.download.setting.fastMode\":\"Ускоренные запросы к API (0,3 с)\",\"mod.download.setting.fastMode.hint\":\"Риск: частые запросы могут привести к ограничению или пометке аккаунта. Только для небольших задач.\",\"mod.naming.name\":\"Имена файлов\",\"mod.naming.description\":\"Шаблоны путей. «/» создаёт папки.\",\"mod.naming.setting.imageTemplate\":\"Картинки\",\"mod.naming.setting.fileTemplate\":\"Прочие файлы\",\"mod.naming.setting.dateFormat\":\"Формат даты\",\"mod.naming.setting.dateFormat.hint\":\"YYYY MM DD hh mm ss\",\"mod.naming.setting.zeroPadding\":\"Дополнять номера нулями\",\"mod.naming.setting.zeroPaddingLength\":\"Цифр\",\"mod.download.post.name\":\"Скачать этот пост\",\"mod.download.post.description\":\"Кнопка на странице поста и сочетание Alt+Q.\",\"mod.download.creator.name\":\"Скачать автора\",\"mod.download.creator.description\":\"Все посты автора или только новые. Выбранные карточки можно скачать отдельно.\",\"mod.download.selection.name\":\"Выбор постов\",\"mod.download.selection.description\":\"Галочки на карточках постов. Shift+клик выбирает диапазон, Ctrl+клик одну карточку.\",\"mod.download.tag.name\":\"Скачать тег\",\"mod.download.tag.description\":\"Посты автора с одним тегом.\",\"mod.download.supporting.name\":\"Скачать поддерживаемых авторов\",\"mod.download.supporting.description\":\"Лента авторов, которых вы поддерживаете.\",\"mod.download.following.name\":\"Скачать отслеживаемых авторов\",\"mod.download.following.description\":\"Все авторы, на которых вы подписаны, по очереди. Задача большая: чтобы начать, удерживайте кнопку.\",\"mod.filters.name\":\"Фильтры\",\"mod.filters.description\":\"Какие посты и файлы брать. Выключено: всё.\",\"mod.filters.setting.type.image\":\"Картинки\",\"mod.filters.setting.type.music\":\"Музыка\",\"mod.filters.setting.type.video\":\"Видео\",\"mod.filters.setting.type.compressed\":\"Архивы\",\"mod.filters.setting.type.ps\":\"Файлы Photoshop\",\"mod.filters.setting.type.other\":\"Прочие файлы\",\"mod.filters.setting.free\":\"Бесплатные посты\",\"mod.filters.setting.paid\":\"Платные посты\",\"mod.filters.setting.feeMode\":\"Цена плана\",\"mod.filters.setting.feeMode.option.off\":\"Любая\",\"mod.filters.setting.feeMode.option.>=\":\"Не меньше\",\"mod.filters.setting.feeMode.option.=\":\"Ровно\",\"mod.filters.setting.feeMode.option.<=\":\"Не больше\",\"mod.filters.setting.fee\":\"Цена\",\"mod.filters.setting.idMode\":\"ID поста\",\"mod.filters.setting.idMode.option.off\":\"Любой\",\"mod.filters.setting.idMode.option.>\":\"Больше\",\"mod.filters.setting.idMode.option.<\":\"Меньше\",\"mod.filters.setting.id\":\"ID\",\"mod.filters.setting.dateFrom\":\"Опубликован с\",\"mod.filters.setting.dateTo\":\"Опубликован до\",\"mod.filters.setting.titleMust\":\"Название содержит одно из\",\"mod.filters.setting.titleMust.hint\":\"По одному слову на строку. Пусто: любое название.\",\"mod.filters.setting.titleNot\":\"Название не содержит\",\"mod.filters.setting.nameMust\":\"Имя файла содержит одно из\",\"mod.filters.setting.nameNot\":\"Имя файла не содержит\",\"mod.content.text.name\":\"Сохранять текст поста\",\"mod.content.text.description\":\"Текст поста рядом с файлами: обычным текстом или отдельной HTML-страницей.\",\"mod.content.text.setting.format\":\"Формат\",\"mod.content.text.setting.format.option.txt\":\"Текст (.txt)\",\"mod.content.text.setting.format.option.html\":\"Веб-страница (.html)\",\"mod.content.links.name\":\"Сохранять внешние ссылки\",\"mod.content.links.description\":\"Ссылки из поста (Google Drive, MEGA, встраивания) в текстовый файл.\",\"mod.content.comments.name\":\"Сохранять комментарии\",\"mod.content.comments.description\":\"Комментарии попадают в текстовый файл поста. Это лишние запросы к API на каждый пост.\",\"mod.content.cover.name\":\"Сохранять обложку\",\"mod.content.cover.description\":\"Обложка поста, в том числе у постов, которые вам недоступны.\",\"mod.history.name\":\"История скачиваний\",\"mod.history.description\":\"Запоминает сохранённые файлы и посты, чтобы пропускать их и брать только новые посты.\",\"mod.history.setting.dedup\":\"Пропускать уже скачанные файлы\",\"mod.history.setting.onlyNew\":\"Только новые посты\",\"mod.history.setting.onlyNew.hint\":\"Чтение автора останавливается на первом посте, который у вас уже есть.\",\"mod.resume.name\":\"Продолжение прерванных задач\",\"mod.resume.description\":\"Предлагает продолжить задачу, если страницу закрыли или перезагрузили.\",\"mod.limits.name\":\"Дневной лимит\",\"mod.limits.description\":\"Ставит скачивание на паузу после этого объёма за день, чтобы не нагружать Fanbox.\",\"mod.limits.setting.dailyGiB\":\"Лимит в день\",\"mod.fanCard.name\":\"Карточки фаната\",\"mod.fanCard.description\":\"Сохраняет карточку поддержки авторов, которых вы поддерживаете, как её рисует Fanbox.\",\"mod.fanCard.setting.showName\":\"Показывать моё имя на карточке\",\"mod.notify.name\":\"Уведомления\",\"mod.notify.description\":\"Уведомление на рабочем столе по окончании задачи и прогресс в заголовке вкладки.\",\"mod.notify.setting.desktop\":\"Уведомление, когда задача закончилась\",\"mod.notify.setting.onlyHidden\":\"Только если вкладка в фоне\",\"mod.notify.setting.title\":\"Прогресс в заголовке вкладки\",\"unit.px\":\"px\",\"unit.%\":\"%\",\"theme.pickPicture\":\"Картинка из файла…\",\"theme.pictureFailed\":\"Не удалось прочитать картинку\",\"theme.exportStylus\":\"Экспорт для Stylus\",\"theme.copyCss\":\"Скопировать CSS\",\"theme.copied\":\"CSS темы скопирован\",\"theme.copyFailed\":\"Не удалось скопировать в буфер обмена\",\"theme.exported\":\"Файл .user.css сохранён\",\"theme.exportFailed\":\"Не удалось сохранить файл\",\"theme.stylusHint\":\"Stylus установит экспортированный .user.css, если открыть файл в браузере (разрешите Stylus доступ к файлам), или вставьте скопированный CSS в новый стиль. Это снимок: Fanbox меняет имена классов при обновлениях, тогда экспортируйте заново.\",\"mod.site.theme.name\":\"Тема сайта\",\"mod.site.theme.description\":\"Перекрашивает Fanbox: тёмные и светлые палитры, цвет акцента, подложки, свой CSS. Экспорт в Stylus.\",\"mod.site.theme.setting.preset\":\"Палитра\",\"mod.site.theme.setting.preset.option.dark\":\"Тёмная\",\"mod.site.theme.setting.preset.option.midnight\":\"Полночь (чёрная для OLED)\",\"mod.site.theme.setting.preset.option.dim\":\"Приглушённая синяя\",\"mod.site.theme.setting.preset.option.nord\":\"Nord\",\"mod.site.theme.setting.preset.option.dusk\":\"Сумерки (фиолетовая)\",\"mod.site.theme.setting.preset.option.forest\":\"Лес\",\"mod.site.theme.setting.preset.option.rose\":\"Розовая\",\"mod.site.theme.setting.preset.option.coffee\":\"Кофе\",\"mod.site.theme.setting.preset.option.sepia\":\"Сепия (светлая)\",\"mod.site.theme.setting.preset.option.paper\":\"Мягкая светлая\",\"mod.site.theme.setting.preset.option.custom\":\"Свои цвета\",\"mod.site.theme.setting.when\":\"Когда\",\"mod.site.theme.setting.when.option.always\":\"Всегда\",\"mod.site.theme.setting.when.option.system\":\"Когда в системе тёмная тема\",\"mod.site.theme.setting.customBg\":\"Фон страницы\",\"mod.site.theme.setting.customSurface\":\"Карточки\",\"mod.site.theme.setting.customText\":\"Текст\",\"mod.site.theme.setting.accent\":\"Цвет акцента\",\"mod.site.theme.setting.accent.hint\":\"Заменяет синий цвет Fanbox на кнопках и ссылках.\",\"mod.site.theme.setting.accent.option.palette\":\"Из палитры\",\"mod.site.theme.setting.accent.option.keep\":\"Оставить синий Fanbox\",\"mod.site.theme.setting.accent.option.blue\":\"Синий\",\"mod.site.theme.setting.accent.option.cyan\":\"Бирюзовый\",\"mod.site.theme.setting.accent.option.green\":\"Зелёный\",\"mod.site.theme.setting.accent.option.yellow\":\"Жёлтый\",\"mod.site.theme.setting.accent.option.orange\":\"Оранжевый\",\"mod.site.theme.setting.accent.option.red\":\"Красный\",\"mod.site.theme.setting.accent.option.pink\":\"Розовый\",\"mod.site.theme.setting.accent.option.violet\":\"Фиолетовый\",\"mod.site.theme.setting.accent.option.custom\":\"Свой\",\"mod.site.theme.setting.accentColor\":\"Свой цвет акцента\",\"mod.site.theme.setting.backdrop\":\"Подложка\",\"mod.site.theme.setting.backdrop.option.none\":\"Нет\",\"mod.site.theme.setting.backdrop.option.aurora\":\"Сияние\",\"mod.site.theme.setting.backdrop.option.nebula\":\"Туманность\",\"mod.site.theme.setting.backdrop.option.sunset\":\"Закат\",\"mod.site.theme.setting.backdrop.option.ocean\":\"Океан\",\"mod.site.theme.setting.backdrop.option.dots\":\"Точки\",\"mod.site.theme.setting.backdrop.option.grid\":\"Сетка\",\"mod.site.theme.setting.backdrop.option.image\":\"Картинка\",\"mod.site.theme.setting.backdropImage\":\"Ссылка на картинку\",\"mod.site.theme.setting.backdropImage.hint\":\"Ссылка на картинку или файл (кнопка ниже).\",\"mod.site.theme.setting.backdropDim\":\"Затемнение картинки\",\"mod.site.theme.setting.backdropBlur\":\"Размытие картинки\",\"mod.site.theme.setting.surfaceOpacity\":\"Непрозрачность карточек поверх подложки\",\"mod.site.theme.setting.customCss\":\"Свой CSS\",\"mod.site.theme.setting.customCss.hint\":\"Добавляется после темы. Переменные палитры: --pfd-t-bg, --pfd-t-surface, --pfd-t-text, --pfd-t-muted, --pfd-t-border, --pfd-t-accent.\"}")
 	};
 	var zh_CN_default = {
 		code: "zh-CN",
 		name: "简体中文",
-		ui: JSON.parse("{\"common.close\":\"关闭\",\"common.dismiss\":\"忽略\",\"common.notifications\":\"通知\",\"dock.label\":\"Fanbox 下载器\",\"dock.title\":\"Fanbox 下载器 (Alt+X)\",\"panel.context.post\":\"{creator} 的投稿 {id}\",\"panel.context.creator\":\"创作者 {creator}\",\"panel.context.tag\":\"{creator} 的标签“{tag}”\",\"panel.context.home\":\"首页\",\"panel.context.supporting\":\"赞助的创作者\",\"panel.context.following\":\"关注的创作者\",\"panel.context.other\":\"此页面没有可下载的内容\",\"panel.actions\":\"下载\",\"panel.onlyNew\":\"仅下载新投稿\",\"panel.onlyNewHint\":\"遇到已下载过的投稿时自动停止\",\"panel.busy\":\"当前已有任务正在运行，请等待完成或先停止。\",\"panel.nothingHere\":\"请打开创作者主页、投稿页面或赞助动态页进行下载。\",\"panel.settings\":\"设置\",\"action.start\":\"开始\",\"action.hold\":\"长按以开始…\",\"action.post.title\":\"当前投稿\",\"action.post.description\":\"下载当前打开的投稿文件 (Alt+Q)\",\"action.creator.title\":\"该创作者的全部投稿\",\"action.creator.titleNew\":\"该创作者的新投稿\",\"action.creator.description\":\"下载 {creator} 所有可访问的投稿\",\"action.tag.title\":\"此标签的投稿\",\"action.tag.description\":\"带有标签“{tag}”的投稿\",\"action.supporting.title\":\"赞助动态\",\"action.supporting.description\":\"所赞助创作者的新投稿\",\"action.following.title\":\"所有关注的创作者\",\"action.following.description\":\"依次抓取所有关注的创作者，耗时较长。\",\"action.fanCard.title\":\"粉丝卡\",\"action.fanCard.description\":\"保存你对该创作者的粉丝卡\",\"action.fanCards.title\":\"所有粉丝卡\",\"action.fanCards.description\":\"保存所有已赞助创作者的粉丝卡\",\"label.post\":\"投稿 {id}\",\"label.creator\":\"创作者 {creator}\",\"label.tag\":\"{creator}：标签 {tag}\",\"label.supporting\":\"赞助动态\",\"label.following\":\"关注的创作者\",\"label.selection\":\"{count, plural, other{已选 # 篇投稿}}\",\"select.card\":\"选择投稿\",\"select.count\":\"{count, plural, other{# 篇投稿}}\",\"select.all\":\"全选\",\"select.clear\":\"清空\",\"select.download\":\"下载\",\"job.step.crawl\":\"正在读取投稿\",\"job.step.download\":\"正在下载\",\"job.step.done\":\"完成\",\"job.stat.posts\":\"投稿\",\"job.stat.files\":\"已保存\",\"job.stat.skipped\":\"已跳过\",\"job.stat.failed\":\"失败\",\"job.progress\":\"进度\",\"job.filesOf\":\"{done} / {total} 个文件\",\"job.looking\":\"正在查找文件…\",\"job.waitBanner\":\"FANBOX 要求降低请求频率，将在 {time} 后继续请求。\",\"job.startDownload\":\"开始下载\",\"job.cancel\":\"取消\",\"job.resume\":\"继续\",\"job.stop\":\"停止\",\"job.pause\":\"暂停\",\"job.close\":\"关闭\",\"job.started\":\"已开始：{label}\",\"job.rateLimited\":\"FANBOX 正在限制请求频率，等待 {seconds} 秒。\",\"job.crawlFailed\":\"无法读取投稿：{error}\",\"job.crawlDone\":\"{read, plural, other{已读取 # 篇投稿}}，找到 {files, plural, other{# 个文件}}，跳过 {skipped} 个。\",\"job.restricted\":\"{count, plural, other{# 篇投稿}}需要更高的赞助方案，仅保存了封面。\",\"job.finished\":\"已完成：保存 {done} 个，跳过 {skipped} 个，失败 {failed} 个。\",\"job.stopped\":\"已停止。\",\"job.nothing\":\"没有可下载的内容。\",\"job.following\":\"{count, plural, other{共 # 位关注的创作者}}。\",\"job.creatorFailed\":\"无法读取 {creator}：{error}\",\"job.commentsFailed\":\"无法读取“{title}”的评论。\",\"job.postGone\":\"投稿 {id} 已不存在。\",\"job.postForbidden\":\"你无权访问投稿 {id}。\",\"job.postFailed\":\"无法读取投稿 {id}：{error}\",\"job.postQueued\":\"“{title}”：{count, plural, other{# 个文件}}\",\"job.fileFailed\":\"失败：{name} {error}\",\"text.links\":\"外部链接\",\"text.comments\":\"评论\",\"text.source\":\"来源\",\"text.restricted\":\"此投稿需要更高的赞助方案，无法获取正文。\",\"limits.reached\":\"已达到每日下载上限。明天可继续下载，或在设置中调高上限。\",\"resume.title\":\"有下载任务已中断\",\"resume.continue\":\"继续\",\"notify.done\":\"FANBOX 下载完成\",\"fanCard.busy\":\"正在保存粉丝卡，请稍候。\",\"fanCard.working\":\"正在保存粉丝卡…\",\"fanCard.none\":\"你没有赞助任何创作者，因此没有粉丝卡。\",\"fanCard.notSupporter\":\"你不是 {creator} 的赞助者。\",\"fanCard.failed\":\"无法生成 {creator} 的粉丝卡。\",\"fanCard.done\":\"{count, plural, other{已保存 # 张粉丝卡}}\",\"fanCard.failedCount\":\"{count} 张失败\",\"fanCard.listFailed\":\"无法获取赞助的创作者列表。\",\"settings.title\":\"设置\",\"settings.description\":\"修改会立即生效，并在所有 fanbox.cc 页面之间共享。\",\"settings.search\":\"搜索设置\",\"settings.noResults\":\"未找到与“{query}”相关的设置。\",\"settings.listPlaceholder\":\"每行一项\",\"settings.advancedBadge\":\"高级\",\"settings.tab.general\":\"常规\",\"settings.tab.download\":\"下载\",\"settings.tab.content\":\"内容\",\"settings.tab.naming\":\"命名\",\"settings.tab.filters\":\"筛选\",\"settings.tab.history\":\"历史\",\"settings.tab.interface\":\"界面\",\"settings.tab.modules\":\"模块\",\"settings.tab.about\":\"关于\",\"modules.group.core\":\"核心\",\"modules.group.download\":\"下载\",\"modules.group.content\":\"内容\",\"modules.group.tools\":\"工具\",\"modules.group.interface\":\"界面\",\"modules.always\":\"始终启用\",\"modules.requires\":\"依赖：{list}\",\"naming.tokens\":\"命名标记\",\"naming.tokensHint\":\"点击标记即可复制。\",\"naming.preview\":\"预览\",\"naming.copied\":\"已复制 {token}\",\"naming.sampleTitle\":\"夏日插画\",\"naming.sampleUser\":\"画师\",\"naming.token.user\":\"创作者名字\",\"naming.token.creator_id\":\"创作者 ID（子域名）\",\"naming.token.user_id\":\"创作者的用户 ID\",\"naming.token.postid\":\"投稿 ID\",\"naming.token.title\":\"投稿标题\",\"naming.token.date\":\"发布日期\",\"naming.token.task_date\":\"下载日期\",\"naming.token.index\":\"文件在投稿里的序号\",\"naming.token.name\":\"原始文件名\",\"naming.token.ext\":\"扩展名\",\"naming.token.tags\":\"投稿标签\",\"naming.token.fee\":\"方案价格\",\"naming.token.PVA\":\"图片、视频和音频的数量\",\"history.data\":\"已保存数据\",\"history.stats\":\"已记录 {files} 个文件和 {posts} 篇投稿；已缓存 {cache} 篇投稿。\",\"history.export\":\"导出\",\"history.import\":\"导入\",\"history.imported\":\"{count, plural, other{已添加 # 条记录}}\",\"history.importFailed\":\"该文件不是有效的下载记录文件。\",\"history.clear\":\"清除\",\"history.clearConfirm\":\"确定要清除所有已下载文件和投稿的记录吗？\",\"history.cleared\":\"下载记录已清除。\",\"history.clearCache\":\"清除投稿缓存\",\"about.extension\":\"扩展程序\",\"about.userscript\":\"用户脚本\",\"about.text\":\"温和地从 pixiv FANBOX 下载投稿、文件和粉丝卡：每次仅发送一个 API 请求，并自动间隔停顿。\",\"about.credits\":\"基于 xuejianxianzun 的原版项目：\",\"about.exportSettings\":\"导出设置\",\"about.importSettings\":\"导入设置\",\"about.imported\":\"设置已导入。\",\"about.importFailed\":\"该文件不是有效的设置导出文件。\",\"about.reset\":\"重置设置\",\"about.resetConfirm\":\"确定要将所有设置恢复为默认值吗？\",\"about.resetDone\":\"设置已重置。\",\"unit.s\":\"秒\",\"unit.GiB\":\"GiB\",\"unit.JPY\":\"JPY\",\"mod.core.name\":\"常规\",\"mod.core.description\":\"语言、外观及下载按钮的位置。\",\"mod.core.setting.lang\":\"语言\",\"mod.core.setting.lang.option.auto\":\"自动（跟随浏览器语言）\",\"mod.core.setting.theme\":\"颜色主题\",\"mod.core.setting.theme.option.auto\":\"跟随系统\",\"mod.core.setting.theme.option.light\":\"浅色\",\"mod.core.setting.theme.option.dark\":\"深色\",\"mod.core.setting.motion\":\"动画效果\",\"mod.core.setting.motion.option.auto\":\"跟随系统\",\"mod.core.setting.motion.option.on\":\"开启\",\"mod.core.setting.motion.option.off\":\"关闭\",\"mod.core.setting.dockSide\":\"下载按钮位置\",\"mod.core.setting.dockSide.option.right\":\"右下角\",\"mod.core.setting.dockSide.option.left\":\"左下角\",\"mod.core.setting.showAdvanced\":\"显示高级设置\",\"mod.download.name\":\"下载\",\"mod.download.description\":\"文件保存方式及向 FANBOX 请求数据的频率。\",\"mod.download.setting.autoStart\":\"读取投稿的同时自动开始下载\",\"mod.download.setting.imageSize\":\"图片尺寸\",\"mod.download.setting.imageSize.option.original\":\"原图\",\"mod.download.setting.imageSize.option.thumbnail\":\"缩略图 (1200 px)\",\"mod.download.setting.zipPerPost\":\"每篇投稿打包为一个 ZIP\",\"mod.download.setting.zipPerPost.hint\":\"自动模式仅在下载方式无法创建文件夹时将投稿打包为 ZIP。\",\"mod.download.setting.zipPerPost.option.auto\":\"自动\",\"mod.download.setting.zipPerPost.option.always\":\"始终\",\"mod.download.setting.zipPerPost.option.never\":\"从不\",\"mod.download.setting.conflict\":\"文件名重复时的处理方式\",\"mod.download.setting.conflict.option.uniquify\":\"同时保留（添加序号）\",\"mod.download.setting.conflict.option.overwrite\":\"覆盖\",\"mod.download.setting.threads\":\"同时下载数量\",\"mod.download.setting.threads.hint\":\"文件来自 CDN，最多同时下载 3 个。\",\"mod.download.setting.downloadInterval\":\"文件下载间隔\",\"mod.download.setting.crawlInterval\":\"FANBOX API 请求间隔\",\"mod.download.setting.crawlInterval.hint\":\"请求逐一发送。过于频繁会导致 FANBOX 返回错误，甚至限制账号。\",\"mod.download.setting.fastMode\":\"更快的 API 请求 (0.3 秒)\",\"mod.download.setting.fastMode.hint\":\"有风险：频繁请求可能导致账号被限流或标记，请仅用于小规模任务。\",\"mod.naming.name\":\"文件名\",\"mod.naming.description\":\"路径命名模板，“/”用于建立文件夹。\",\"mod.naming.setting.imageTemplate\":\"图片\",\"mod.naming.setting.fileTemplate\":\"其他文件\",\"mod.naming.setting.dateFormat\":\"日期格式\",\"mod.naming.setting.dateFormat.hint\":\"YYYY MM DD hh mm ss\",\"mod.naming.setting.zeroPadding\":\"在序号前面填充 0\",\"mod.naming.setting.zeroPaddingLength\":\"总位数\",\"mod.download.post.name\":\"下载当前投稿\",\"mod.download.post.description\":\"投稿页面上的下载按钮及 Alt+Q 快捷键。\",\"mod.download.creator.name\":\"下载创作者\",\"mod.download.creator.description\":\"下载创作者的全部投稿或仅下载新投稿，也可单独下载选中的卡片。\",\"mod.download.selection.name\":\"选择投稿\",\"mod.download.selection.description\":\"在投稿卡片上显示复选框。Shift+点击可范围选择，Ctrl+点击可单选。\",\"mod.download.tag.name\":\"下载标签\",\"mod.download.tag.description\":\"下载创作者带有指定标签的投稿。\",\"mod.download.supporting.name\":\"下载赞助的创作者\",\"mod.download.supporting.description\":\"下载你所赞助创作者的动态投稿。\",\"mod.download.following.name\":\"下载关注的创作者\",\"mod.download.following.description\":\"依次下载所有关注的创作者。任务较大，需长按按钮开始。\",\"mod.filters.name\":\"筛选条件\",\"mod.filters.description\":\"选择要抓取的投稿和文件，关闭则全部下载。\",\"mod.filters.setting.type.image\":\"图片\",\"mod.filters.setting.type.music\":\"音乐\",\"mod.filters.setting.type.video\":\"视频\",\"mod.filters.setting.type.compressed\":\"压缩文件\",\"mod.filters.setting.type.ps\":\"Photoshop 文件\",\"mod.filters.setting.type.other\":\"其他文件\",\"mod.filters.setting.free\":\"免费投稿\",\"mod.filters.setting.paid\":\"付费投稿\",\"mod.filters.setting.feeMode\":\"方案价格\",\"mod.filters.setting.feeMode.option.off\":\"不限\",\"mod.filters.setting.feeMode.option.>=\":\"不低于\",\"mod.filters.setting.feeMode.option.=\":\"等于\",\"mod.filters.setting.feeMode.option.<=\":\"不高于\",\"mod.filters.setting.fee\":\"价格\",\"mod.filters.setting.idMode\":\"投稿 ID\",\"mod.filters.setting.idMode.option.off\":\"不限\",\"mod.filters.setting.idMode.option.>\":\"大于\",\"mod.filters.setting.idMode.option.<\":\"小于\",\"mod.filters.setting.id\":\"ID\",\"mod.filters.setting.dateFrom\":\"发布时间不早于\",\"mod.filters.setting.dateTo\":\"发布时间不晚于\",\"mod.filters.setting.titleMust\":\"标题必须包含任一词\",\"mod.filters.setting.titleMust.hint\":\"每行一个关键词，留空则不限制标题。\",\"mod.filters.setting.titleNot\":\"标题不能包含以下词\",\"mod.filters.setting.nameMust\":\"文件名必须包含任一词\",\"mod.filters.setting.nameNot\":\"文件名不能包含以下词\",\"mod.content.text.name\":\"保存投稿文字\",\"mod.content.text.description\":\"将投稿正文保存在文件旁，支持纯文本或独立 HTML 网页格式。\",\"mod.content.text.setting.format\":\"格式\",\"mod.content.text.setting.format.option.txt\":\"纯文本 (.txt)\",\"mod.content.text.setting.format.option.html\":\"网页 (.html)\",\"mod.content.links.name\":\"保存外部链接\",\"mod.content.links.description\":\"将投稿中的外部链接（Google Drive、MEGA、嵌入内容）保存到文本文件。\",\"mod.content.comments.name\":\"保存评论\",\"mod.content.comments.description\":\"将评论写入投稿文本文件，每篇投稿会增加额外的 API 请求。\",\"mod.content.cover.name\":\"保存封面图片\",\"mod.content.cover.description\":\"保存投稿的封面图，包括无权查看正文的投稿。\",\"mod.history.name\":\"下载记录\",\"mod.history.description\":\"记住已保存的文件和投稿，用于跳过重复文件或仅获取新投稿。\",\"mod.history.setting.dedup\":\"不下载重复文件\",\"mod.history.setting.onlyNew\":\"仅下载新投稿\",\"mod.history.setting.onlyNew.hint\":\"读取创作者时，遇到第一篇已下载过的投稿即停止。\",\"mod.resume.name\":\"恢复中断的任务\",\"mod.resume.description\":\"当任务因页面关闭或刷新而中断时，提示继续下载。\",\"mod.limits.name\":\"每日上限\",\"mod.limits.description\":\"当日下载量达到上限后暂停下载，避免对 FANBOX 造成过大压力。\",\"mod.limits.setting.dailyGiB\":\"每日上限\",\"mod.fanCard.name\":\"粉丝卡\",\"mod.fanCard.description\":\"按 FANBOX 的展示样式保存你所赞助创作者的粉丝卡。\",\"mod.fanCard.setting.showName\":\"在粉丝卡上显示我的用户名\",\"mod.notify.name\":\"通知\",\"mod.notify.description\":\"任务结束时显示桌面通知，并在标签页标题中显示进度。\",\"mod.notify.setting.desktop\":\"任务结束时显示桌面通知\",\"mod.notify.setting.onlyHidden\":\"仅在标签页处于后台时通知\",\"mod.notify.setting.title\":\"在标签页标题中显示进度\"}")
+		ui: JSON.parse("{\"common.close\":\"关闭\",\"common.dismiss\":\"忽略\",\"common.notifications\":\"通知\",\"dock.label\":\"Fanbox 下载器\",\"dock.title\":\"Fanbox 下载器 (Alt+X)\",\"panel.context.post\":\"{creator} 的投稿 {id}\",\"panel.context.creator\":\"创作者 {creator}\",\"panel.context.tag\":\"{creator} 的标签“{tag}”\",\"panel.context.home\":\"首页\",\"panel.context.supporting\":\"赞助的创作者\",\"panel.context.following\":\"关注的创作者\",\"panel.context.other\":\"此页面没有可下载的内容\",\"panel.actions\":\"下载\",\"panel.onlyNew\":\"仅下载新投稿\",\"panel.onlyNewHint\":\"遇到已下载过的投稿时自动停止\",\"panel.busy\":\"当前已有任务正在运行，请等待完成或先停止。\",\"panel.nothingHere\":\"请打开创作者主页、投稿页面或赞助动态页进行下载。\",\"panel.settings\":\"设置\",\"action.start\":\"开始\",\"action.hold\":\"长按以开始…\",\"action.post.title\":\"当前投稿\",\"action.post.description\":\"下载当前打开的投稿文件 (Alt+Q)\",\"action.creator.title\":\"该创作者的全部投稿\",\"action.creator.titleNew\":\"该创作者的新投稿\",\"action.creator.description\":\"下载 {creator} 所有可访问的投稿\",\"action.tag.title\":\"此标签的投稿\",\"action.tag.description\":\"带有标签“{tag}”的投稿\",\"action.supporting.title\":\"赞助动态\",\"action.supporting.description\":\"所赞助创作者的新投稿\",\"action.following.title\":\"所有关注的创作者\",\"action.following.description\":\"依次抓取所有关注的创作者，耗时较长。\",\"action.fanCard.title\":\"粉丝卡\",\"action.fanCard.description\":\"保存你对该创作者的粉丝卡\",\"action.fanCards.title\":\"所有粉丝卡\",\"action.fanCards.description\":\"保存所有已赞助创作者的粉丝卡\",\"label.post\":\"投稿 {id}\",\"label.creator\":\"创作者 {creator}\",\"label.tag\":\"{creator}：标签 {tag}\",\"label.supporting\":\"赞助动态\",\"label.following\":\"关注的创作者\",\"label.selection\":\"{count, plural, other{已选 # 篇投稿}}\",\"select.card\":\"选择投稿\",\"select.count\":\"{count, plural, other{# 篇投稿}}\",\"select.all\":\"全选\",\"select.clear\":\"清空\",\"select.download\":\"下载\",\"job.step.crawl\":\"正在读取投稿\",\"job.step.download\":\"正在下载\",\"job.step.done\":\"完成\",\"job.stat.posts\":\"投稿\",\"job.stat.files\":\"已保存\",\"job.stat.skipped\":\"已跳过\",\"job.stat.failed\":\"失败\",\"job.progress\":\"进度\",\"job.filesOf\":\"{done} / {total} 个文件\",\"job.looking\":\"正在查找文件…\",\"job.waitBanner\":\"FANBOX 要求降低请求频率，将在 {time} 后继续请求。\",\"job.cancel\":\"取消\",\"job.resume\":\"继续\",\"job.stop\":\"停止\",\"job.pause\":\"暂停\",\"job.close\":\"关闭\",\"job.started\":\"已开始：{label}\",\"job.rateLimited\":\"FANBOX 正在限制请求频率，等待 {seconds} 秒。\",\"job.crawlFailed\":\"无法读取投稿：{error}\",\"job.crawlDone\":\"{read, plural, other{已读取 # 篇投稿}}，找到 {files, plural, other{# 个文件}}，跳过 {skipped} 个。\",\"job.restricted\":\"{count, plural, other{# 篇投稿}}需要更高的赞助方案，仅保存了封面。\",\"job.finished\":\"已完成：保存 {done} 个，跳过 {skipped} 个，失败 {failed} 个。\",\"job.stopped\":\"已停止。\",\"job.nothing\":\"没有可下载的内容。\",\"job.following\":\"{count, plural, other{共 # 位关注的创作者}}。\",\"job.creatorFailed\":\"无法读取 {creator}：{error}\",\"job.commentsFailed\":\"无法读取“{title}”的评论。\",\"job.postGone\":\"投稿 {id} 已不存在。\",\"job.postForbidden\":\"你无权访问投稿 {id}。\",\"job.postFailed\":\"无法读取投稿 {id}：{error}\",\"job.postQueued\":\"“{title}”：{count, plural, other{# 个文件}}\",\"job.fileFailed\":\"失败：{name} {error}\",\"text.links\":\"外部链接\",\"text.comments\":\"评论\",\"text.source\":\"来源\",\"text.restricted\":\"此投稿需要更高的赞助方案，无法获取正文。\",\"limits.reached\":\"已达到每日下载上限。明天可继续下载，或在设置中调高上限。\",\"resume.title\":\"有下载任务已中断\",\"resume.continue\":\"继续\",\"notify.done\":\"FANBOX 下载完成\",\"fanCard.busy\":\"正在保存粉丝卡，请稍候。\",\"fanCard.working\":\"正在保存粉丝卡…\",\"fanCard.none\":\"你没有赞助任何创作者，因此没有粉丝卡。\",\"fanCard.notSupporter\":\"你不是 {creator} 的赞助者。\",\"fanCard.failed\":\"无法生成 {creator} 的粉丝卡。\",\"fanCard.done\":\"{count, plural, other{已保存 # 张粉丝卡}}\",\"fanCard.failedCount\":\"{count} 张失败\",\"fanCard.listFailed\":\"无法获取赞助的创作者列表。\",\"settings.title\":\"设置\",\"settings.description\":\"修改会立即生效，并在所有 fanbox.cc 页面之间共享。\",\"settings.search\":\"搜索设置\",\"settings.noResults\":\"未找到与“{query}”相关的设置。\",\"settings.listPlaceholder\":\"每行一项\",\"settings.advancedBadge\":\"高级\",\"settings.tab.general\":\"常规\",\"settings.tab.download\":\"下载\",\"settings.tab.content\":\"内容\",\"settings.tab.naming\":\"命名\",\"settings.tab.filters\":\"筛选\",\"settings.tab.history\":\"历史\",\"settings.tab.interface\":\"界面\",\"settings.tab.modules\":\"模块\",\"settings.tab.about\":\"关于\",\"modules.group.core\":\"核心\",\"modules.group.download\":\"下载\",\"modules.group.content\":\"内容\",\"modules.group.tools\":\"工具\",\"modules.group.interface\":\"界面\",\"modules.always\":\"始终启用\",\"modules.requires\":\"依赖：{list}\",\"naming.tokens\":\"命名标记\",\"naming.tokensHint\":\"点击标记即可复制。\",\"naming.preview\":\"预览\",\"naming.copied\":\"已复制 {token}\",\"naming.sampleTitle\":\"夏日插画\",\"naming.sampleUser\":\"画师\",\"naming.token.user\":\"创作者名字\",\"naming.token.creator_id\":\"创作者 ID（子域名）\",\"naming.token.user_id\":\"创作者的用户 ID\",\"naming.token.postid\":\"投稿 ID\",\"naming.token.title\":\"投稿标题\",\"naming.token.date\":\"发布日期\",\"naming.token.task_date\":\"下载日期\",\"naming.token.index\":\"文件在投稿里的序号\",\"naming.token.name\":\"原始文件名\",\"naming.token.ext\":\"扩展名\",\"naming.token.tags\":\"投稿标签\",\"naming.token.fee\":\"方案价格\",\"naming.token.PVA\":\"图片、视频和音频的数量\",\"history.data\":\"已保存数据\",\"history.stats\":\"已记录 {files} 个文件和 {posts} 篇投稿；已缓存 {cache} 篇投稿。\",\"history.export\":\"导出\",\"history.import\":\"导入\",\"history.imported\":\"{count, plural, other{已添加 # 条记录}}\",\"history.importFailed\":\"该文件不是有效的下载记录文件。\",\"history.clear\":\"清除\",\"history.clearConfirm\":\"确定要清除所有已下载文件和投稿的记录吗？\",\"history.cleared\":\"下载记录已清除。\",\"history.clearCache\":\"清除投稿缓存\",\"about.extension\":\"扩展程序\",\"about.userscript\":\"用户脚本\",\"about.text\":\"温和地从 pixiv FANBOX 下载投稿、文件和粉丝卡：每次仅发送一个 API 请求，并自动间隔停顿。\",\"about.credits\":\"基于 xuejianxianzun 的原版项目：\",\"about.exportSettings\":\"导出设置\",\"about.importSettings\":\"导入设置\",\"about.imported\":\"设置已导入。\",\"about.importFailed\":\"该文件不是有效的设置导出文件。\",\"about.reset\":\"重置设置\",\"about.resetConfirm\":\"确定要将所有设置恢复为默认值吗？\",\"about.resetDone\":\"设置已重置。\",\"unit.s\":\"秒\",\"unit.GiB\":\"GiB\",\"unit.JPY\":\"JPY\",\"mod.core.name\":\"常规\",\"mod.core.description\":\"语言、外观及下载按钮的位置。\",\"mod.core.setting.lang\":\"语言\",\"mod.core.setting.lang.option.auto\":\"自动（跟随浏览器语言）\",\"mod.core.setting.theme\":\"颜色主题\",\"mod.core.setting.theme.option.auto\":\"跟随系统\",\"mod.core.setting.theme.option.light\":\"浅色\",\"mod.core.setting.theme.option.dark\":\"深色\",\"mod.core.setting.motion\":\"动画效果\",\"mod.core.setting.motion.option.auto\":\"跟随系统\",\"mod.core.setting.motion.option.on\":\"开启\",\"mod.core.setting.motion.option.off\":\"关闭\",\"mod.core.setting.dockSide\":\"下载按钮位置\",\"mod.core.setting.dockSide.option.right\":\"右下角\",\"mod.core.setting.dockSide.option.left\":\"左下角\",\"mod.core.setting.showAdvanced\":\"显示高级设置\",\"mod.download.name\":\"下载\",\"mod.download.description\":\"文件保存方式及向 FANBOX 请求数据的频率。\",\"mod.download.setting.imageSize\":\"图片尺寸\",\"mod.download.setting.imageSize.option.original\":\"原图\",\"mod.download.setting.imageSize.option.thumbnail\":\"缩略图 (1200 px)\",\"mod.download.setting.zipPerPost\":\"每篇投稿打包为一个 ZIP\",\"mod.download.setting.zipPerPost.hint\":\"自动模式仅在下载方式无法创建文件夹时将投稿打包为 ZIP。\",\"mod.download.setting.zipPerPost.option.auto\":\"自动\",\"mod.download.setting.zipPerPost.option.always\":\"始终\",\"mod.download.setting.zipPerPost.option.never\":\"从不\",\"mod.download.setting.conflict\":\"文件名重复时的处理方式\",\"mod.download.setting.conflict.option.uniquify\":\"同时保留（添加序号）\",\"mod.download.setting.conflict.option.overwrite\":\"覆盖\",\"mod.download.setting.threads\":\"同时下载数量\",\"mod.download.setting.threads.hint\":\"文件来自 CDN，最多同时下载 3 个。\",\"mod.download.setting.downloadInterval\":\"文件下载间隔\",\"mod.download.setting.crawlInterval\":\"FANBOX API 请求间隔\",\"mod.download.setting.crawlInterval.hint\":\"请求逐一发送。过于频繁会导致 FANBOX 返回错误，甚至限制账号。\",\"mod.download.setting.fastMode\":\"更快的 API 请求 (0.3 秒)\",\"mod.download.setting.fastMode.hint\":\"有风险：频繁请求可能导致账号被限流或标记，请仅用于小规模任务。\",\"mod.naming.name\":\"文件名\",\"mod.naming.description\":\"路径命名模板，“/”用于建立文件夹。\",\"mod.naming.setting.imageTemplate\":\"图片\",\"mod.naming.setting.fileTemplate\":\"其他文件\",\"mod.naming.setting.dateFormat\":\"日期格式\",\"mod.naming.setting.dateFormat.hint\":\"YYYY MM DD hh mm ss\",\"mod.naming.setting.zeroPadding\":\"在序号前面填充 0\",\"mod.naming.setting.zeroPaddingLength\":\"总位数\",\"mod.download.post.name\":\"下载当前投稿\",\"mod.download.post.description\":\"投稿页面上的下载按钮及 Alt+Q 快捷键。\",\"mod.download.creator.name\":\"下载创作者\",\"mod.download.creator.description\":\"下载创作者的全部投稿或仅下载新投稿，也可单独下载选中的卡片。\",\"mod.download.selection.name\":\"选择投稿\",\"mod.download.selection.description\":\"在投稿卡片上显示复选框。Shift+点击可范围选择，Ctrl+点击可单选。\",\"mod.download.tag.name\":\"下载标签\",\"mod.download.tag.description\":\"下载创作者带有指定标签的投稿。\",\"mod.download.supporting.name\":\"下载赞助的创作者\",\"mod.download.supporting.description\":\"下载你所赞助创作者的动态投稿。\",\"mod.download.following.name\":\"下载关注的创作者\",\"mod.download.following.description\":\"依次下载所有关注的创作者。任务较大，需长按按钮开始。\",\"mod.filters.name\":\"筛选条件\",\"mod.filters.description\":\"选择要抓取的投稿和文件，关闭则全部下载。\",\"mod.filters.setting.type.image\":\"图片\",\"mod.filters.setting.type.music\":\"音乐\",\"mod.filters.setting.type.video\":\"视频\",\"mod.filters.setting.type.compressed\":\"压缩文件\",\"mod.filters.setting.type.ps\":\"Photoshop 文件\",\"mod.filters.setting.type.other\":\"其他文件\",\"mod.filters.setting.free\":\"免费投稿\",\"mod.filters.setting.paid\":\"付费投稿\",\"mod.filters.setting.feeMode\":\"方案价格\",\"mod.filters.setting.feeMode.option.off\":\"不限\",\"mod.filters.setting.feeMode.option.>=\":\"不低于\",\"mod.filters.setting.feeMode.option.=\":\"等于\",\"mod.filters.setting.feeMode.option.<=\":\"不高于\",\"mod.filters.setting.fee\":\"价格\",\"mod.filters.setting.idMode\":\"投稿 ID\",\"mod.filters.setting.idMode.option.off\":\"不限\",\"mod.filters.setting.idMode.option.>\":\"大于\",\"mod.filters.setting.idMode.option.<\":\"小于\",\"mod.filters.setting.id\":\"ID\",\"mod.filters.setting.dateFrom\":\"发布时间不早于\",\"mod.filters.setting.dateTo\":\"发布时间不晚于\",\"mod.filters.setting.titleMust\":\"标题必须包含任一词\",\"mod.filters.setting.titleMust.hint\":\"每行一个关键词，留空则不限制标题。\",\"mod.filters.setting.titleNot\":\"标题不能包含以下词\",\"mod.filters.setting.nameMust\":\"文件名必须包含任一词\",\"mod.filters.setting.nameNot\":\"文件名不能包含以下词\",\"mod.content.text.name\":\"保存投稿文字\",\"mod.content.text.description\":\"将投稿正文保存在文件旁，支持纯文本或独立 HTML 网页格式。\",\"mod.content.text.setting.format\":\"格式\",\"mod.content.text.setting.format.option.txt\":\"纯文本 (.txt)\",\"mod.content.text.setting.format.option.html\":\"网页 (.html)\",\"mod.content.links.name\":\"保存外部链接\",\"mod.content.links.description\":\"将投稿中的外部链接（Google Drive、MEGA、嵌入内容）保存到文本文件。\",\"mod.content.comments.name\":\"保存评论\",\"mod.content.comments.description\":\"将评论写入投稿文本文件，每篇投稿会增加额外的 API 请求。\",\"mod.content.cover.name\":\"保存封面图片\",\"mod.content.cover.description\":\"保存投稿的封面图，包括无权查看正文的投稿。\",\"mod.history.name\":\"下载记录\",\"mod.history.description\":\"记住已保存的文件和投稿，用于跳过重复文件或仅获取新投稿。\",\"mod.history.setting.dedup\":\"不下载重复文件\",\"mod.history.setting.onlyNew\":\"仅下载新投稿\",\"mod.history.setting.onlyNew.hint\":\"读取创作者时，遇到第一篇已下载过的投稿即停止。\",\"mod.resume.name\":\"恢复中断的任务\",\"mod.resume.description\":\"当任务因页面关闭或刷新而中断时，提示继续下载。\",\"mod.limits.name\":\"每日上限\",\"mod.limits.description\":\"当日下载量达到上限后暂停下载，避免对 FANBOX 造成过大压力。\",\"mod.limits.setting.dailyGiB\":\"每日上限\",\"mod.fanCard.name\":\"粉丝卡\",\"mod.fanCard.description\":\"按 FANBOX 的展示样式保存你所赞助创作者的粉丝卡。\",\"mod.fanCard.setting.showName\":\"在粉丝卡上显示我的用户名\",\"mod.notify.name\":\"通知\",\"mod.notify.description\":\"任务结束时显示桌面通知，并在标签页标题中显示进度。\",\"mod.notify.setting.desktop\":\"任务结束时显示桌面通知\",\"mod.notify.setting.onlyHidden\":\"仅在标签页处于后台时通知\",\"mod.notify.setting.title\":\"在标签页标题中显示进度\"}")
 	};
 	var zh_TW_default = {
 		code: "zh-TW",
 		name: "繁體中文",
-		ui: JSON.parse("{\"common.close\":\"關閉\",\"common.dismiss\":\"略過\",\"common.notifications\":\"通知\",\"dock.label\":\"Fanbox 下載器\",\"dock.title\":\"Fanbox 下載器 (Alt+X)\",\"panel.context.post\":\"{creator} 的投稿 {id}\",\"panel.context.creator\":\"創作者 {creator}\",\"panel.context.tag\":\"{creator} 的標籤「{tag}」\",\"panel.context.home\":\"首頁\",\"panel.context.supporting\":\"贊助的創作者\",\"panel.context.following\":\"關注的創作者\",\"panel.context.other\":\"此頁面沒有可下載的內容\",\"panel.actions\":\"下載\",\"panel.onlyNew\":\"僅下載新投稿\",\"panel.onlyNewHint\":\"遇到已下載過的投稿時自動停止\",\"panel.busy\":\"目前已有任務正在執行，請等待完成或先停止。\",\"panel.nothingHere\":\"請開啟創作者主頁、投稿頁面或贊助動態頁以進行下載。\",\"panel.settings\":\"設定\",\"action.start\":\"開始\",\"action.hold\":\"長按以開始…\",\"action.post.title\":\"目前投稿\",\"action.post.description\":\"下載目前開啟的投稿檔案 (Alt+Q)\",\"action.creator.title\":\"該創作者的全部投稿\",\"action.creator.titleNew\":\"該創作者的新投稿\",\"action.creator.description\":\"下載 {creator} 所有可開啟的投稿\",\"action.tag.title\":\"此標籤的投稿\",\"action.tag.description\":\"帶有標籤「{tag}」的投稿\",\"action.supporting.title\":\"贊助動態\",\"action.supporting.description\":\"所贊助創作者的新投稿\",\"action.following.title\":\"所有關注的創作者\",\"action.following.description\":\"依序擷取所有關注的創作者，耗時較長。\",\"action.fanCard.title\":\"粉絲卡\",\"action.fanCard.description\":\"儲存你對該創作者的粉絲卡\",\"action.fanCards.title\":\"所有粉絲卡\",\"action.fanCards.description\":\"儲存所有已贊助創作者的粉絲卡\",\"label.post\":\"投稿 {id}\",\"label.creator\":\"創作者 {creator}\",\"label.tag\":\"{creator}：標籤 {tag}\",\"label.supporting\":\"贊助動態\",\"label.following\":\"關注的創作者\",\"label.selection\":\"{count, plural, other{已選 # 篇投稿}}\",\"select.card\":\"選擇投稿\",\"select.count\":\"{count, plural, other{# 篇投稿}}\",\"select.all\":\"全選\",\"select.clear\":\"清除\",\"select.download\":\"下載\",\"job.step.crawl\":\"正在讀取投稿\",\"job.step.download\":\"正在下載\",\"job.step.done\":\"完成\",\"job.stat.posts\":\"投稿\",\"job.stat.files\":\"已儲存\",\"job.stat.skipped\":\"已跳過\",\"job.stat.failed\":\"失敗\",\"job.progress\":\"進度\",\"job.filesOf\":\"{done} / {total} 個檔案\",\"job.looking\":\"正在尋找檔案…\",\"job.waitBanner\":\"FANBOX 要求降低請求頻率，將於 {time} 後繼續請求。\",\"job.startDownload\":\"開始下載\",\"job.cancel\":\"取消\",\"job.resume\":\"繼續\",\"job.stop\":\"停止\",\"job.pause\":\"暫停\",\"job.close\":\"關閉\",\"job.started\":\"已開始：{label}\",\"job.rateLimited\":\"FANBOX 正在限制請求頻率，等待 {seconds} 秒。\",\"job.crawlFailed\":\"無法讀取投稿：{error}\",\"job.crawlDone\":\"{read, plural, other{已讀取 # 篇投稿}}，找到 {files, plural, other{# 個檔案}}，跳過 {skipped} 個。\",\"job.restricted\":\"{count, plural, other{# 篇投稿}}需要更高的贊助方案，僅儲存了封面。\",\"job.finished\":\"已完成：儲存 {done} 個，跳過 {skipped} 個，失敗 {failed} 個。\",\"job.stopped\":\"已停止。\",\"job.nothing\":\"沒有可下載的內容。\",\"job.following\":\"{count, plural, other{共 # 位關注的創作者}}。\",\"job.creatorFailed\":\"無法讀取 {creator}：{error}\",\"job.commentsFailed\":\"無法讀取「{title}」的評論。\",\"job.postGone\":\"投稿 {id} 已不存在。\",\"job.postForbidden\":\"你無權存取投稿 {id}。\",\"job.postFailed\":\"無法讀取投稿 {id}：{error}\",\"job.postQueued\":\"「{title}」：{count, plural, other{# 個檔案}}\",\"job.fileFailed\":\"失敗：{name} {error}\",\"text.links\":\"外部連結\",\"text.comments\":\"評論\",\"text.source\":\"來源\",\"text.restricted\":\"此投稿需要更高的贊助方案，無法取得正文。\",\"limits.reached\":\"已達到每日下載上限。明天可繼續下載，或在設定中調高上限。\",\"resume.title\":\"有下載任務已中斷\",\"resume.continue\":\"繼續\",\"notify.done\":\"FANBOX 下載完成\",\"fanCard.busy\":\"正在儲存粉絲卡，請稍候。\",\"fanCard.working\":\"正在儲存粉絲卡…\",\"fanCard.none\":\"你沒有贊助任何創作者，因此沒有粉絲卡。\",\"fanCard.notSupporter\":\"你不是 {creator} 的贊助者。\",\"fanCard.failed\":\"無法產生 {creator} 的粉絲卡。\",\"fanCard.done\":\"{count, plural, other{已儲存 # 張粉絲卡}}\",\"fanCard.failedCount\":\"{count} 張失敗\",\"fanCard.listFailed\":\"無法取得贊助的創作者清單。\",\"settings.title\":\"設定\",\"settings.description\":\"變更會立即套用，並在所有 fanbox.cc 頁面之間共用。\",\"settings.search\":\"搜尋設定\",\"settings.noResults\":\"找不到與「{query}」相關的設定。\",\"settings.listPlaceholder\":\"每行一項\",\"settings.advancedBadge\":\"進階\",\"settings.tab.general\":\"一般\",\"settings.tab.download\":\"下載\",\"settings.tab.content\":\"內容\",\"settings.tab.naming\":\"命名\",\"settings.tab.filters\":\"篩選\",\"settings.tab.history\":\"紀錄\",\"settings.tab.interface\":\"介面\",\"settings.tab.modules\":\"模組\",\"settings.tab.about\":\"關於\",\"modules.group.core\":\"核心\",\"modules.group.download\":\"下載\",\"modules.group.content\":\"內容\",\"modules.group.tools\":\"工具\",\"modules.group.interface\":\"介面\",\"modules.always\":\"一律啟用\",\"modules.requires\":\"相依：{list}\",\"naming.tokens\":\"命名標記\",\"naming.tokensHint\":\"點擊標記即可複製。\",\"naming.preview\":\"預覽\",\"naming.copied\":\"已複製 {token}\",\"naming.sampleTitle\":\"夏日插畫\",\"naming.sampleUser\":\"繪師\",\"naming.token.user\":\"創作者的名字\",\"naming.token.creator_id\":\"創作者 ID（子網域）\",\"naming.token.user_id\":\"創作者的使用者 ID\",\"naming.token.postid\":\"投稿 ID\",\"naming.token.title\":\"投稿標題\",\"naming.token.date\":\"發布日期\",\"naming.token.task_date\":\"下載日期\",\"naming.token.index\":\"檔案在投稿裡的序號\",\"naming.token.name\":\"原始檔名\",\"naming.token.ext\":\"副檔名\",\"naming.token.tags\":\"投稿標籤\",\"naming.token.fee\":\"方案價格\",\"naming.token.PVA\":\"圖片、影片和音訊的數量\",\"history.data\":\"已儲存資料\",\"history.stats\":\"已記錄 {files} 個檔案和 {posts} 篇投稿；已快取 {cache} 篇投稿。\",\"history.export\":\"匯出\",\"history.import\":\"匯入\",\"history.imported\":\"{count, plural, other{已新增 # 筆紀錄}}\",\"history.importFailed\":\"這個檔案不是有效的下載紀錄檔案。\",\"history.clear\":\"清除\",\"history.clearConfirm\":\"確定要清除所有已下載檔案和投稿的紀錄嗎？\",\"history.cleared\":\"下載紀錄已清除。\",\"history.clearCache\":\"清除投稿快取\",\"about.extension\":\"擴充功能\",\"about.userscript\":\"使用者腳本\",\"about.text\":\"溫和地從 pixiv FANBOX 下載投稿、檔案和粉絲卡：每次僅傳送一個 API 請求，並自動間隔停頓。\",\"about.credits\":\"改編自 xuejianxianzun 的原版專案：\",\"about.exportSettings\":\"匯出設定\",\"about.importSettings\":\"匯入設定\",\"about.imported\":\"設定已匯入。\",\"about.importFailed\":\"這個檔案不是有效的設定匯出檔案。\",\"about.reset\":\"重設設定\",\"about.resetConfirm\":\"確定要將所有設定重設為預設值嗎？\",\"about.resetDone\":\"設定已重設。\",\"unit.s\":\"秒\",\"unit.GiB\":\"GiB\",\"unit.JPY\":\"JPY\",\"mod.core.name\":\"一般\",\"mod.core.description\":\"語言、外觀以及下載按鈕的位置。\",\"mod.core.setting.lang\":\"語言\",\"mod.core.setting.lang.option.auto\":\"自動（瀏覽器語言）\",\"mod.core.setting.theme\":\"色彩主題\",\"mod.core.setting.theme.option.auto\":\"跟隨系統\",\"mod.core.setting.theme.option.light\":\"淺色\",\"mod.core.setting.theme.option.dark\":\"深色\",\"mod.core.setting.motion\":\"動畫效果\",\"mod.core.setting.motion.option.auto\":\"跟隨系統\",\"mod.core.setting.motion.option.on\":\"開啟\",\"mod.core.setting.motion.option.off\":\"關閉\",\"mod.core.setting.dockSide\":\"下載按鈕位置\",\"mod.core.setting.dockSide.option.right\":\"右下角\",\"mod.core.setting.dockSide.option.left\":\"左下角\",\"mod.core.setting.showAdvanced\":\"顯示進階設定\",\"mod.download.name\":\"下載\",\"mod.download.description\":\"檔案儲存方式以及向 FANBOX 請求資料的速度。\",\"mod.download.setting.autoStart\":\"讀取投稿的同時自動開始下載\",\"mod.download.setting.imageSize\":\"圖片尺寸\",\"mod.download.setting.imageSize.option.original\":\"原圖\",\"mod.download.setting.imageSize.option.thumbnail\":\"縮圖 (1200 px)\",\"mod.download.setting.zipPerPost\":\"每篇投稿打包為一個 ZIP\",\"mod.download.setting.zipPerPost.hint\":\"自動模式僅在下載方式無法建立資料夾時將投稿打包為 ZIP。\",\"mod.download.setting.zipPerPost.option.auto\":\"自動\",\"mod.download.setting.zipPerPost.option.always\":\"一律\",\"mod.download.setting.zipPerPost.option.never\":\"永不\",\"mod.download.setting.conflict\":\"檔名重複時的處理方式\",\"mod.download.setting.conflict.option.uniquify\":\"同時保留（新增序號）\",\"mod.download.setting.conflict.option.overwrite\":\"覆寫\",\"mod.download.setting.threads\":\"同時下載數量\",\"mod.download.setting.threads.hint\":\"檔案來自 CDN，最多同時下載 3 個。\",\"mod.download.setting.downloadInterval\":\"檔案下載間隔\",\"mod.download.setting.crawlInterval\":\"FANBOX API 請求間隔\",\"mod.download.setting.crawlInterval.hint\":\"請求逐一傳送。過於頻繁會導致 FANBOX 回傳錯誤，甚至限制帳號。\",\"mod.download.setting.fastMode\":\"更快的 API 請求 (0.3 秒)\",\"mod.download.setting.fastMode.hint\":\"有風險：頻繁請求可能導致帳號遭到限流或標記，請僅用於小型任務。\",\"mod.naming.name\":\"檔案名稱\",\"mod.naming.description\":\"路徑命名範本，「/」用來建立資料夾。\",\"mod.naming.setting.imageTemplate\":\"圖片\",\"mod.naming.setting.fileTemplate\":\"其他檔案\",\"mod.naming.setting.dateFormat\":\"日期格式\",\"mod.naming.setting.dateFormat.hint\":\"YYYY MM DD hh mm ss\",\"mod.naming.setting.zeroPadding\":\"在序號前面填充 0\",\"mod.naming.setting.zeroPaddingLength\":\"總位數\",\"mod.download.post.name\":\"下載目前投稿\",\"mod.download.post.description\":\"投稿頁面上的下載按鈕及 Alt+Q 快捷鍵。\",\"mod.download.creator.name\":\"下載創作者\",\"mod.download.creator.description\":\"下載創作者的全部投稿或僅下載新投稿，也可單獨下載選取的卡片。\",\"mod.download.selection.name\":\"選擇投稿\",\"mod.download.selection.description\":\"在投稿卡片上顯示核取方塊。Shift+點擊可範圍選取，Ctrl+點擊可單選。\",\"mod.download.tag.name\":\"下載標籤\",\"mod.download.tag.description\":\"下載創作者帶有指定標籤的投稿。\",\"mod.download.supporting.name\":\"下載贊助的創作者\",\"mod.download.supporting.description\":\"下載你所贊助創作者的動態投稿。\",\"mod.download.following.name\":\"下載關注的創作者\",\"mod.download.following.description\":\"依序下載所有關注的創作者。任務較大，需長按按鈕開始。\",\"mod.filters.name\":\"篩選條件\",\"mod.filters.description\":\"選擇要擷取的投稿與檔案，關閉則全部下載。\",\"mod.filters.setting.type.image\":\"圖片\",\"mod.filters.setting.type.music\":\"音樂\",\"mod.filters.setting.type.video\":\"影片\",\"mod.filters.setting.type.compressed\":\"壓縮檔\",\"mod.filters.setting.type.ps\":\"Photoshop 檔案\",\"mod.filters.setting.type.other\":\"其他檔案\",\"mod.filters.setting.free\":\"免費投稿\",\"mod.filters.setting.paid\":\"付費投稿\",\"mod.filters.setting.feeMode\":\"方案價格\",\"mod.filters.setting.feeMode.option.off\":\"不限\",\"mod.filters.setting.feeMode.option.>=\":\"不低於\",\"mod.filters.setting.feeMode.option.=\":\"等於\",\"mod.filters.setting.feeMode.option.<=\":\"不高於\",\"mod.filters.setting.fee\":\"價格\",\"mod.filters.setting.idMode\":\"投稿 ID\",\"mod.filters.setting.idMode.option.off\":\"不限\",\"mod.filters.setting.idMode.option.>\":\"大於\",\"mod.filters.setting.idMode.option.<\":\"小於\",\"mod.filters.setting.id\":\"ID\",\"mod.filters.setting.dateFrom\":\"發布時間不早於\",\"mod.filters.setting.dateTo\":\"發布時間不晚於\",\"mod.filters.setting.titleMust\":\"標題必須包含任一詞\",\"mod.filters.setting.titleMust.hint\":\"每行一個關鍵字，留空則不限制標題。\",\"mod.filters.setting.titleNot\":\"標題不能包含以下詞\",\"mod.filters.setting.nameMust\":\"檔名必須包含任一詞\",\"mod.filters.setting.nameNot\":\"檔名不能包含以下詞\",\"mod.content.text.name\":\"儲存投稿文字\",\"mod.content.text.description\":\"將投稿正文儲存在檔案旁，支援純文字或獨立 HTML 網頁格式。\",\"mod.content.text.setting.format\":\"格式\",\"mod.content.text.setting.format.option.txt\":\"純文字 (.txt)\",\"mod.content.text.setting.format.option.html\":\"網頁 (.html)\",\"mod.content.links.name\":\"儲存外部連結\",\"mod.content.links.description\":\"將投稿中的外部連結（Google Drive、MEGA、嵌入內容）儲存到文字檔案。\",\"mod.content.comments.name\":\"儲存評論\",\"mod.content.comments.description\":\"將評論寫入投稿文字檔案，每篇投稿會增加額外的 API 請求。\",\"mod.content.cover.name\":\"儲存封面圖片\",\"mod.content.cover.description\":\"儲存投稿的封面圖，包含無權開啟的投稿。\",\"mod.history.name\":\"下載紀錄\",\"mod.history.description\":\"記住已儲存的檔案和投稿，用於跳過重複檔案或僅擷取新投稿。\",\"mod.history.setting.dedup\":\"不下載重複檔案\",\"mod.history.setting.onlyNew\":\"僅下載新投稿\",\"mod.history.setting.onlyNew.hint\":\"讀取創作者時，遇到第一篇已下載過的投稿即停止。\",\"mod.resume.name\":\"繼續中斷的任務\",\"mod.resume.description\":\"當任務因頁面關閉或重新整理而中斷時，提示繼續下載。\",\"mod.limits.name\":\"每日上限\",\"mod.limits.description\":\"當日下載量達到上限後暫停下載，避免對 FANBOX 造成過大負擔。\",\"mod.limits.setting.dailyGiB\":\"每日上限\",\"mod.fanCard.name\":\"粉絲卡\",\"mod.fanCard.description\":\"依照 FANBOX 的顯示樣式儲存你所贊助創作者的粉絲卡。\",\"mod.fanCard.setting.showName\":\"在粉絲卡上顯示我的使用者名稱\",\"mod.notify.name\":\"通知\",\"mod.notify.description\":\"任務結束時顯示桌面通知，並在分頁標題中顯示進度。\",\"mod.notify.setting.desktop\":\"任務結束時顯示桌面通知\",\"mod.notify.setting.onlyHidden\":\"僅在分頁位於背景時通知\",\"mod.notify.setting.title\":\"在分頁標題中顯示進度\"}")
+		ui: JSON.parse("{\"common.close\":\"關閉\",\"common.dismiss\":\"略過\",\"common.notifications\":\"通知\",\"dock.label\":\"Fanbox 下載器\",\"dock.title\":\"Fanbox 下載器 (Alt+X)\",\"panel.context.post\":\"{creator} 的投稿 {id}\",\"panel.context.creator\":\"創作者 {creator}\",\"panel.context.tag\":\"{creator} 的標籤「{tag}」\",\"panel.context.home\":\"首頁\",\"panel.context.supporting\":\"贊助的創作者\",\"panel.context.following\":\"關注的創作者\",\"panel.context.other\":\"此頁面沒有可下載的內容\",\"panel.actions\":\"下載\",\"panel.onlyNew\":\"僅下載新投稿\",\"panel.onlyNewHint\":\"遇到已下載過的投稿時自動停止\",\"panel.busy\":\"目前已有任務正在執行，請等待完成或先停止。\",\"panel.nothingHere\":\"請開啟創作者主頁、投稿頁面或贊助動態頁以進行下載。\",\"panel.settings\":\"設定\",\"action.start\":\"開始\",\"action.hold\":\"長按以開始…\",\"action.post.title\":\"目前投稿\",\"action.post.description\":\"下載目前開啟的投稿檔案 (Alt+Q)\",\"action.creator.title\":\"該創作者的全部投稿\",\"action.creator.titleNew\":\"該創作者的新投稿\",\"action.creator.description\":\"下載 {creator} 所有可開啟的投稿\",\"action.tag.title\":\"此標籤的投稿\",\"action.tag.description\":\"帶有標籤「{tag}」的投稿\",\"action.supporting.title\":\"贊助動態\",\"action.supporting.description\":\"所贊助創作者的新投稿\",\"action.following.title\":\"所有關注的創作者\",\"action.following.description\":\"依序擷取所有關注的創作者，耗時較長。\",\"action.fanCard.title\":\"粉絲卡\",\"action.fanCard.description\":\"儲存你對該創作者的粉絲卡\",\"action.fanCards.title\":\"所有粉絲卡\",\"action.fanCards.description\":\"儲存所有已贊助創作者的粉絲卡\",\"label.post\":\"投稿 {id}\",\"label.creator\":\"創作者 {creator}\",\"label.tag\":\"{creator}：標籤 {tag}\",\"label.supporting\":\"贊助動態\",\"label.following\":\"關注的創作者\",\"label.selection\":\"{count, plural, other{已選 # 篇投稿}}\",\"select.card\":\"選擇投稿\",\"select.count\":\"{count, plural, other{# 篇投稿}}\",\"select.all\":\"全選\",\"select.clear\":\"清除\",\"select.download\":\"下載\",\"job.step.crawl\":\"正在讀取投稿\",\"job.step.download\":\"正在下載\",\"job.step.done\":\"完成\",\"job.stat.posts\":\"投稿\",\"job.stat.files\":\"已儲存\",\"job.stat.skipped\":\"已跳過\",\"job.stat.failed\":\"失敗\",\"job.progress\":\"進度\",\"job.filesOf\":\"{done} / {total} 個檔案\",\"job.looking\":\"正在尋找檔案…\",\"job.waitBanner\":\"FANBOX 要求降低請求頻率，將於 {time} 後繼續請求。\",\"job.cancel\":\"取消\",\"job.resume\":\"繼續\",\"job.stop\":\"停止\",\"job.pause\":\"暫停\",\"job.close\":\"關閉\",\"job.started\":\"已開始：{label}\",\"job.rateLimited\":\"FANBOX 正在限制請求頻率，等待 {seconds} 秒。\",\"job.crawlFailed\":\"無法讀取投稿：{error}\",\"job.crawlDone\":\"{read, plural, other{已讀取 # 篇投稿}}，找到 {files, plural, other{# 個檔案}}，跳過 {skipped} 個。\",\"job.restricted\":\"{count, plural, other{# 篇投稿}}需要更高的贊助方案，僅儲存了封面。\",\"job.finished\":\"已完成：儲存 {done} 個，跳過 {skipped} 個，失敗 {failed} 個。\",\"job.stopped\":\"已停止。\",\"job.nothing\":\"沒有可下載的內容。\",\"job.following\":\"{count, plural, other{共 # 位關注的創作者}}。\",\"job.creatorFailed\":\"無法讀取 {creator}：{error}\",\"job.commentsFailed\":\"無法讀取「{title}」的評論。\",\"job.postGone\":\"投稿 {id} 已不存在。\",\"job.postForbidden\":\"你無權存取投稿 {id}。\",\"job.postFailed\":\"無法讀取投稿 {id}：{error}\",\"job.postQueued\":\"「{title}」：{count, plural, other{# 個檔案}}\",\"job.fileFailed\":\"失敗：{name} {error}\",\"text.links\":\"外部連結\",\"text.comments\":\"評論\",\"text.source\":\"來源\",\"text.restricted\":\"此投稿需要更高的贊助方案，無法取得正文。\",\"limits.reached\":\"已達到每日下載上限。明天可繼續下載，或在設定中調高上限。\",\"resume.title\":\"有下載任務已中斷\",\"resume.continue\":\"繼續\",\"notify.done\":\"FANBOX 下載完成\",\"fanCard.busy\":\"正在儲存粉絲卡，請稍候。\",\"fanCard.working\":\"正在儲存粉絲卡…\",\"fanCard.none\":\"你沒有贊助任何創作者，因此沒有粉絲卡。\",\"fanCard.notSupporter\":\"你不是 {creator} 的贊助者。\",\"fanCard.failed\":\"無法產生 {creator} 的粉絲卡。\",\"fanCard.done\":\"{count, plural, other{已儲存 # 張粉絲卡}}\",\"fanCard.failedCount\":\"{count} 張失敗\",\"fanCard.listFailed\":\"無法取得贊助的創作者清單。\",\"settings.title\":\"設定\",\"settings.description\":\"變更會立即套用，並在所有 fanbox.cc 頁面之間共用。\",\"settings.search\":\"搜尋設定\",\"settings.noResults\":\"找不到與「{query}」相關的設定。\",\"settings.listPlaceholder\":\"每行一項\",\"settings.advancedBadge\":\"進階\",\"settings.tab.general\":\"一般\",\"settings.tab.download\":\"下載\",\"settings.tab.content\":\"內容\",\"settings.tab.naming\":\"命名\",\"settings.tab.filters\":\"篩選\",\"settings.tab.history\":\"紀錄\",\"settings.tab.interface\":\"介面\",\"settings.tab.modules\":\"模組\",\"settings.tab.about\":\"關於\",\"modules.group.core\":\"核心\",\"modules.group.download\":\"下載\",\"modules.group.content\":\"內容\",\"modules.group.tools\":\"工具\",\"modules.group.interface\":\"介面\",\"modules.always\":\"一律啟用\",\"modules.requires\":\"相依：{list}\",\"naming.tokens\":\"命名標記\",\"naming.tokensHint\":\"點擊標記即可複製。\",\"naming.preview\":\"預覽\",\"naming.copied\":\"已複製 {token}\",\"naming.sampleTitle\":\"夏日插畫\",\"naming.sampleUser\":\"繪師\",\"naming.token.user\":\"創作者的名字\",\"naming.token.creator_id\":\"創作者 ID（子網域）\",\"naming.token.user_id\":\"創作者的使用者 ID\",\"naming.token.postid\":\"投稿 ID\",\"naming.token.title\":\"投稿標題\",\"naming.token.date\":\"發布日期\",\"naming.token.task_date\":\"下載日期\",\"naming.token.index\":\"檔案在投稿裡的序號\",\"naming.token.name\":\"原始檔名\",\"naming.token.ext\":\"副檔名\",\"naming.token.tags\":\"投稿標籤\",\"naming.token.fee\":\"方案價格\",\"naming.token.PVA\":\"圖片、影片和音訊的數量\",\"history.data\":\"已儲存資料\",\"history.stats\":\"已記錄 {files} 個檔案和 {posts} 篇投稿；已快取 {cache} 篇投稿。\",\"history.export\":\"匯出\",\"history.import\":\"匯入\",\"history.imported\":\"{count, plural, other{已新增 # 筆紀錄}}\",\"history.importFailed\":\"這個檔案不是有效的下載紀錄檔案。\",\"history.clear\":\"清除\",\"history.clearConfirm\":\"確定要清除所有已下載檔案和投稿的紀錄嗎？\",\"history.cleared\":\"下載紀錄已清除。\",\"history.clearCache\":\"清除投稿快取\",\"about.extension\":\"擴充功能\",\"about.userscript\":\"使用者腳本\",\"about.text\":\"溫和地從 pixiv FANBOX 下載投稿、檔案和粉絲卡：每次僅傳送一個 API 請求，並自動間隔停頓。\",\"about.credits\":\"改編自 xuejianxianzun 的原版專案：\",\"about.exportSettings\":\"匯出設定\",\"about.importSettings\":\"匯入設定\",\"about.imported\":\"設定已匯入。\",\"about.importFailed\":\"這個檔案不是有效的設定匯出檔案。\",\"about.reset\":\"重設設定\",\"about.resetConfirm\":\"確定要將所有設定重設為預設值嗎？\",\"about.resetDone\":\"設定已重設。\",\"unit.s\":\"秒\",\"unit.GiB\":\"GiB\",\"unit.JPY\":\"JPY\",\"mod.core.name\":\"一般\",\"mod.core.description\":\"語言、外觀以及下載按鈕的位置。\",\"mod.core.setting.lang\":\"語言\",\"mod.core.setting.lang.option.auto\":\"自動（瀏覽器語言）\",\"mod.core.setting.theme\":\"色彩主題\",\"mod.core.setting.theme.option.auto\":\"跟隨系統\",\"mod.core.setting.theme.option.light\":\"淺色\",\"mod.core.setting.theme.option.dark\":\"深色\",\"mod.core.setting.motion\":\"動畫效果\",\"mod.core.setting.motion.option.auto\":\"跟隨系統\",\"mod.core.setting.motion.option.on\":\"開啟\",\"mod.core.setting.motion.option.off\":\"關閉\",\"mod.core.setting.dockSide\":\"下載按鈕位置\",\"mod.core.setting.dockSide.option.right\":\"右下角\",\"mod.core.setting.dockSide.option.left\":\"左下角\",\"mod.core.setting.showAdvanced\":\"顯示進階設定\",\"mod.download.name\":\"下載\",\"mod.download.description\":\"檔案儲存方式以及向 FANBOX 請求資料的速度。\",\"mod.download.setting.imageSize\":\"圖片尺寸\",\"mod.download.setting.imageSize.option.original\":\"原圖\",\"mod.download.setting.imageSize.option.thumbnail\":\"縮圖 (1200 px)\",\"mod.download.setting.zipPerPost\":\"每篇投稿打包為一個 ZIP\",\"mod.download.setting.zipPerPost.hint\":\"自動模式僅在下載方式無法建立資料夾時將投稿打包為 ZIP。\",\"mod.download.setting.zipPerPost.option.auto\":\"自動\",\"mod.download.setting.zipPerPost.option.always\":\"一律\",\"mod.download.setting.zipPerPost.option.never\":\"永不\",\"mod.download.setting.conflict\":\"檔名重複時的處理方式\",\"mod.download.setting.conflict.option.uniquify\":\"同時保留（新增序號）\",\"mod.download.setting.conflict.option.overwrite\":\"覆寫\",\"mod.download.setting.threads\":\"同時下載數量\",\"mod.download.setting.threads.hint\":\"檔案來自 CDN，最多同時下載 3 個。\",\"mod.download.setting.downloadInterval\":\"檔案下載間隔\",\"mod.download.setting.crawlInterval\":\"FANBOX API 請求間隔\",\"mod.download.setting.crawlInterval.hint\":\"請求逐一傳送。過於頻繁會導致 FANBOX 回傳錯誤，甚至限制帳號。\",\"mod.download.setting.fastMode\":\"更快的 API 請求 (0.3 秒)\",\"mod.download.setting.fastMode.hint\":\"有風險：頻繁請求可能導致帳號遭到限流或標記，請僅用於小型任務。\",\"mod.naming.name\":\"檔案名稱\",\"mod.naming.description\":\"路徑命名範本，「/」用來建立資料夾。\",\"mod.naming.setting.imageTemplate\":\"圖片\",\"mod.naming.setting.fileTemplate\":\"其他檔案\",\"mod.naming.setting.dateFormat\":\"日期格式\",\"mod.naming.setting.dateFormat.hint\":\"YYYY MM DD hh mm ss\",\"mod.naming.setting.zeroPadding\":\"在序號前面填充 0\",\"mod.naming.setting.zeroPaddingLength\":\"總位數\",\"mod.download.post.name\":\"下載目前投稿\",\"mod.download.post.description\":\"投稿頁面上的下載按鈕及 Alt+Q 快捷鍵。\",\"mod.download.creator.name\":\"下載創作者\",\"mod.download.creator.description\":\"下載創作者的全部投稿或僅下載新投稿，也可單獨下載選取的卡片。\",\"mod.download.selection.name\":\"選擇投稿\",\"mod.download.selection.description\":\"在投稿卡片上顯示核取方塊。Shift+點擊可範圍選取，Ctrl+點擊可單選。\",\"mod.download.tag.name\":\"下載標籤\",\"mod.download.tag.description\":\"下載創作者帶有指定標籤的投稿。\",\"mod.download.supporting.name\":\"下載贊助的創作者\",\"mod.download.supporting.description\":\"下載你所贊助創作者的動態投稿。\",\"mod.download.following.name\":\"下載關注的創作者\",\"mod.download.following.description\":\"依序下載所有關注的創作者。任務較大，需長按按鈕開始。\",\"mod.filters.name\":\"篩選條件\",\"mod.filters.description\":\"選擇要擷取的投稿與檔案，關閉則全部下載。\",\"mod.filters.setting.type.image\":\"圖片\",\"mod.filters.setting.type.music\":\"音樂\",\"mod.filters.setting.type.video\":\"影片\",\"mod.filters.setting.type.compressed\":\"壓縮檔\",\"mod.filters.setting.type.ps\":\"Photoshop 檔案\",\"mod.filters.setting.type.other\":\"其他檔案\",\"mod.filters.setting.free\":\"免費投稿\",\"mod.filters.setting.paid\":\"付費投稿\",\"mod.filters.setting.feeMode\":\"方案價格\",\"mod.filters.setting.feeMode.option.off\":\"不限\",\"mod.filters.setting.feeMode.option.>=\":\"不低於\",\"mod.filters.setting.feeMode.option.=\":\"等於\",\"mod.filters.setting.feeMode.option.<=\":\"不高於\",\"mod.filters.setting.fee\":\"價格\",\"mod.filters.setting.idMode\":\"投稿 ID\",\"mod.filters.setting.idMode.option.off\":\"不限\",\"mod.filters.setting.idMode.option.>\":\"大於\",\"mod.filters.setting.idMode.option.<\":\"小於\",\"mod.filters.setting.id\":\"ID\",\"mod.filters.setting.dateFrom\":\"發布時間不早於\",\"mod.filters.setting.dateTo\":\"發布時間不晚於\",\"mod.filters.setting.titleMust\":\"標題必須包含任一詞\",\"mod.filters.setting.titleMust.hint\":\"每行一個關鍵字，留空則不限制標題。\",\"mod.filters.setting.titleNot\":\"標題不能包含以下詞\",\"mod.filters.setting.nameMust\":\"檔名必須包含任一詞\",\"mod.filters.setting.nameNot\":\"檔名不能包含以下詞\",\"mod.content.text.name\":\"儲存投稿文字\",\"mod.content.text.description\":\"將投稿正文儲存在檔案旁，支援純文字或獨立 HTML 網頁格式。\",\"mod.content.text.setting.format\":\"格式\",\"mod.content.text.setting.format.option.txt\":\"純文字 (.txt)\",\"mod.content.text.setting.format.option.html\":\"網頁 (.html)\",\"mod.content.links.name\":\"儲存外部連結\",\"mod.content.links.description\":\"將投稿中的外部連結（Google Drive、MEGA、嵌入內容）儲存到文字檔案。\",\"mod.content.comments.name\":\"儲存評論\",\"mod.content.comments.description\":\"將評論寫入投稿文字檔案，每篇投稿會增加額外的 API 請求。\",\"mod.content.cover.name\":\"儲存封面圖片\",\"mod.content.cover.description\":\"儲存投稿的封面圖，包含無權開啟的投稿。\",\"mod.history.name\":\"下載紀錄\",\"mod.history.description\":\"記住已儲存的檔案和投稿，用於跳過重複檔案或僅擷取新投稿。\",\"mod.history.setting.dedup\":\"不下載重複檔案\",\"mod.history.setting.onlyNew\":\"僅下載新投稿\",\"mod.history.setting.onlyNew.hint\":\"讀取創作者時，遇到第一篇已下載過的投稿即停止。\",\"mod.resume.name\":\"繼續中斷的任務\",\"mod.resume.description\":\"當任務因頁面關閉或重新整理而中斷時，提示繼續下載。\",\"mod.limits.name\":\"每日上限\",\"mod.limits.description\":\"當日下載量達到上限後暫停下載，避免對 FANBOX 造成過大負擔。\",\"mod.limits.setting.dailyGiB\":\"每日上限\",\"mod.fanCard.name\":\"粉絲卡\",\"mod.fanCard.description\":\"依照 FANBOX 的顯示樣式儲存你所贊助創作者的粉絲卡。\",\"mod.fanCard.setting.showName\":\"在粉絲卡上顯示我的使用者名稱\",\"mod.notify.name\":\"通知\",\"mod.notify.description\":\"任務結束時顯示桌面通知，並在分頁標題中顯示進度。\",\"mod.notify.setting.desktop\":\"任務結束時顯示桌面通知\",\"mod.notify.setting.onlyHidden\":\"僅在分頁位於背景時通知\",\"mod.notify.setting.title\":\"在分頁標題中顯示進度\"}")
 	};
 	var en = {
 		"common.close": "Close",
@@ -1663,6 +1665,10 @@
 		"panel.nothingHere": "Open a creator, a post or the supporting feed to download.",
 		"panel.settings": "Settings",
 		"action.start": "Start",
+		"action.download": "Download",
+		"action.asZip": "Download as one archive",
+		"action.asFiles": "Download as files in folders",
+		"action.collect": "Only list the posts, choose how to save afterwards",
 		"action.hold": "Hold to start…",
 		"action.post.title": "This post",
 		"action.post.description": "Files of the open post (Alt+Q)",
@@ -1701,7 +1707,8 @@
 		"job.filesOf": "{done} of {total} files",
 		"job.looking": "Looking for files…",
 		"job.waitBanner": "Fanbox asked to slow down. Next request in {time}.",
-		"job.startDownload": "Download",
+		"job.saveZip": "As one archive",
+		"job.saveFiles": "Files in folders",
 		"job.cancel": "Cancel",
 		"job.resume": "Resume",
 		"job.stop": "Stop",
@@ -1723,6 +1730,13 @@
 		"job.postFailed": "Could not read post {id}: {error}",
 		"job.postQueued": "“{title}”: {count, plural, one{# file} other{# files}}",
 		"job.fileFailed": "Failed: {name} {error}",
+		"job.postListed": "“{title}”: {count, plural, one{# file} other{# files}} listed",
+		"job.packing": "Finishing the archive…",
+		"job.archiveStream": "Writing the archive to the file you picked.",
+		"job.archiveParts": "Building the archive “{name}” in memory; it is saved in parts.",
+		"job.archiveSaved": "Saved {name}",
+		"job.archiveFailed": "Could not save the archive: {error}",
+		"job.archiveCancelled": "No file picked for the archive.",
 		"text.links": "Links",
 		"text.comments": "Comments",
 		"text.source": "Source",
@@ -1803,7 +1817,19 @@
 		"about.resetDone": "Settings reset.",
 		"unit.s": "s",
 		"unit.GiB": "GiB",
-		"unit.JPY": "JPY"
+		"unit.MB": "MB",
+		"unit.JPY": "JPY",
+		"unit.px": "px",
+		"unit.%": "%",
+		"theme.pickPicture": "Picture from a file…",
+		"theme.pictureFailed": "Could not read the picture",
+		"theme.exportStylus": "Export for Stylus",
+		"theme.copyCss": "Copy CSS",
+		"theme.copied": "Theme CSS copied",
+		"theme.copyFailed": "Could not copy to the clipboard",
+		"theme.exported": "Saved the .user.css file",
+		"theme.exportFailed": "Could not save the file",
+		"theme.stylusHint": "Stylus installs the exported .user.css when you open the file in the browser (allow Stylus access to file URLs), or paste the copied CSS into a new style. It is a snapshot: Fanbox renames its classes on updates, export again then."
 	};
 	var pluralRules = new Map();
 	function pluralCategory(locale, n) {
@@ -1884,7 +1910,7 @@
 		code: p.code,
 		name: p.name
 	}))];
-	var active = "en";
+	var active$1 = "en";
 	var pack = null;
 	var listeners$1 = new Set();
 	function resolveLanguage(setting) {
@@ -1900,28 +1926,28 @@
 		return "en";
 	}
 	function getLanguage() {
-		return active;
+		return active$1;
 	}
 	function reloadLanguage() {
 		const setting = readRaw(LANG_SETTING);
 		const next = resolveLanguage(typeof setting === "string" ? setting : "auto");
-		if (next === active && (next === "en" || pack)) return;
-		active = next;
+		if (next === active$1 && (next === "en" || pack)) return;
+		active$1 = next;
 		pack = PACKS[next] ?? null;
-		listeners$1.forEach((fn) => fn(active));
+		listeners$1.forEach((fn) => fn(active$1));
 	}
 	function onLanguageChange(fn) {
 		listeners$1.add(fn);
 		return () => listeners$1.delete(fn);
 	}
 	function t(key, params) {
-		return formatMessage(pack?.ui[key] || en[key], params, active);
+		return formatMessage(pack?.ui[key] || en[key], params, active$1);
 	}
 	function tx(key, fallback, params) {
-		return formatMessage(pack?.ui[key] || en[key] || fallback, params, active);
+		return formatMessage(pack?.ui[key] || en[key] || fallback, params, active$1);
 	}
 	function formatNumber(n) {
-		return n.toLocaleString(active);
+		return n.toLocaleString(active$1);
 	}
 	var UNITS = [
 		"B",
@@ -2488,6 +2514,43 @@
 			}
 		};
 	}
+	var OPPOSITE = {
+		top: "bottom",
+		bottom: "top",
+		left: "right",
+		right: "left"
+	};
+	function computePosition(anchor, floating, { side = "bottom", align = "center", offset = 6, padding = 8 } = {}) {
+		const a = anchor instanceof Element ? anchor.getBoundingClientRect() : anchor;
+		const w = floating.offsetWidth;
+		const h = floating.offsetHeight;
+		const vw = window.innerWidth;
+		const vh = window.innerHeight;
+		const room = {
+			top: a.top - padding,
+			bottom: vh - a.bottom - padding,
+			left: a.left - padding,
+			right: vw - a.right - padding
+		};
+		const need = side === "top" || side === "bottom" ? h + offset : w + offset;
+		const finalSide = room[side] < need && room[OPPOSITE[side]] > room[side] ? OPPOSITE[side] : side;
+		const alignAxis = (start, size, length) => align === "start" ? start : align === "end" ? start + size - length : start + (size - length) / 2;
+		let x;
+		let y;
+		if (finalSide === "top" || finalSide === "bottom") {
+			y = finalSide === "top" ? a.top - offset - h : a.bottom + offset;
+			x = alignAxis(a.left, a.width, w);
+		} else {
+			x = finalSide === "left" ? a.left - offset - w : a.right + offset;
+			y = alignAxis(a.top, a.height, h);
+		}
+		const clamp = (value, size, max) => Math.max(padding, Math.min(value, max - size - padding));
+		return {
+			x: clamp(x, w, vw),
+			y: clamp(y, h, vh),
+			side: finalSide
+		};
+	}
 	var scrollLocks = 0;
 	var savedOverflow = "";
 	function lockScroll(lock) {
@@ -2773,6 +2836,75 @@
 			footer
 		};
 	}
+	var tips = new WeakMap();
+	function tooltip(target, options) {
+		const existing = tips.get(target);
+		if (existing) {
+			existing.textContent = options.text;
+			return target;
+		}
+		const tip = el("div", {
+			id: uid("pfd-ui-tooltip"),
+			className: cx("pfd-ui-tooltip", options.className),
+			textContent: options.text
+		});
+		tip.setAttribute("role", "tooltip");
+		tips.set(target, tip);
+		let timer = 0;
+		let anchorObserver;
+		const hide = () => {
+			clearTimeout(timer);
+			if (!anchorObserver) return;
+			anchorObserver.disconnect();
+			anchorObserver = void 0;
+			tip.remove();
+			const otherIds = target.getAttribute("aria-describedby")?.split(/\s+/).filter((id) => id && id !== tip.id);
+			if (otherIds?.length) target.setAttribute("aria-describedby", otherIds.join(" "));
+			else target.removeAttribute("aria-describedby");
+			document.removeEventListener("keydown", onKey, true);
+		};
+		const onKey = (event) => {
+			if (event.key === "Escape") hide();
+		};
+		const show = () => {
+			if (anchorObserver || !target.isConnected || !tip.textContent || !target.getClientRects().length) return;
+			portal(tip);
+			const { x, y, side } = computePosition(target, tip, {
+				side: "top",
+				offset: 6,
+				...options
+			});
+			Object.assign(tip.style, {
+				left: `${x}px`,
+				top: `${y}px`
+			});
+			tip.dataset.side = side;
+			target.setAttribute("aria-describedby", [target.getAttribute("aria-describedby"), tip.id].filter(Boolean).join(" "));
+			anchorObserver = new MutationObserver(() => {
+				if (!target.isConnected || !tip.isConnected) hide();
+			});
+			anchorObserver.observe(document, {
+				childList: true,
+				subtree: true
+			});
+			const root = target.getRootNode();
+			if (root !== document) anchorObserver.observe(root, {
+				childList: true,
+				subtree: true
+			});
+			document.addEventListener("keydown", onKey, true);
+		};
+		const showLater = () => {
+			clearTimeout(timer);
+			timer = window.setTimeout(show, options.delay ?? 400);
+		};
+		target.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && showLater());
+		target.addEventListener("pointerleave", hide);
+		target.addEventListener("focusin", () => target.matches(":focus-visible") && show());
+		target.addEventListener("focusout", hide);
+		target.addEventListener("pointerdown", hide);
+		return target;
+	}
 	var MAX_VISIBLE = 4;
 	var ICONS = {
 		success: "check",
@@ -3041,435 +3173,6 @@
 	}
 	function actionsFor(page) {
 		return [...actions.values()].filter((a) => isModuleEnabled(a.moduleId) && a.pages.includes(page.kind) && (a.available?.(page) ?? true)).sort((a, b) => (a.order ?? 50) - (b.order ?? 50));
-	}
-	var req = (request) => new Promise((resolve, reject) => {
-		request.onsuccess = () => resolve(request.result);
-		request.onerror = () => reject(request.error);
-	});
-	var Idb = class {
-		name;
-		version;
-		stores;
-		db = null;
-		constructor(name, version, stores) {
-			this.name = name;
-			this.version = version;
-			this.stores = stores;
-		}
-		open() {
-			if (!this.db) {
-				this.db = new Promise((resolve, reject) => {
-					const request = indexedDB.open(this.name, this.version);
-					request.onupgradeneeded = () => {
-						const db = request.result;
-						for (const spec of this.stores) {
-							if (db.objectStoreNames.contains(spec.name)) continue;
-							const store = db.createObjectStore(spec.name, { keyPath: spec.keyPath });
-							spec.indexes?.forEach((index) => store.createIndex(index, index));
-						}
-					};
-					request.onsuccess = () => resolve(request.result);
-					request.onerror = () => reject(request.error);
-				});
-				this.db.catch(() => this.db = null);
-			}
-			return this.db;
-		}
-		async get(store, key) {
-			return req((await this.open()).transaction(store).objectStore(store).get(key));
-		}
-		async put(store, value) {
-			await req((await this.open()).transaction(store, "readwrite").objectStore(store).put(value));
-		}
-		async delete(store, key) {
-			await req((await this.open()).transaction(store, "readwrite").objectStore(store).delete(key));
-		}
-		async all(store) {
-			return req((await this.open()).transaction(store).objectStore(store).getAll());
-		}
-		async count(store) {
-			return req((await this.open()).transaction(store).objectStore(store).count());
-		}
-		async clear(store) {
-			await req((await this.open()).transaction(store, "readwrite").objectStore(store).clear());
-		}
-		async deleteOldest(store, index, n) {
-			if (n <= 0) return;
-			const cursorRequest = (await this.open()).transaction(store, "readwrite").objectStore(store).index(index).openCursor();
-			let left = n;
-			await new Promise((resolve, reject) => {
-				cursorRequest.onsuccess = () => {
-					const cursor = cursorRequest.result;
-					if (!cursor || left-- <= 0) return resolve();
-					cursor.delete();
-					cursor.continue();
-				};
-				cursorRequest.onerror = () => reject(cursorRequest.error);
-			});
-		}
-	};
-	var MAX_ENTRIES = 5e3;
-	var db = new Idb("pfd-cache", 1, [{
-		name: "posts",
-		keyPath: "id",
-		indexes: ["storedAt"]
-	}]);
-	var writes = 0;
-	async function getCachedPost(id, updated) {
-		try {
-			const hit = await db.get("posts", id);
-			return hit && hit.updated === updated ? hit.post : null;
-		} catch {
-			return null;
-		}
-	}
-	async function cachePost(post) {
-		if (!post.body) return;
-		try {
-			const { comments: _comments, ...rest } = post;
-			await db.put("posts", {
-				id: post.id,
-				updated: post.updatedDatetime,
-				storedAt: Date.now(),
-				post: rest
-			});
-			if (++writes % 200 === 0) {
-				const count = await db.count("posts");
-				await db.deleteOldest("posts", "storedAt", count - MAX_ENTRIES);
-			}
-		} catch {}
-	}
-	async function clearPostCache() {
-		await db.clear("posts");
-	}
-	async function postCacheSize() {
-		try {
-			return await db.count("posts");
-		} catch {
-			return 0;
-		}
-	}
-	var ApiError = class extends Error {
-		kind;
-		status;
-		retryAfterMs;
-		constructor(message, kind, status, retryAfterMs) {
-			super(message);
-			this.kind = kind;
-			this.status = status;
-			this.retryAfterMs = retryAfterMs;
-			this.name = "ApiError";
-		}
-	};
-	function defaultSleep(ms, signal) {
-		return new Promise((resolve, reject) => {
-			if (signal?.aborted) return reject(new ApiError("aborted", "aborted"));
-			const timer = setTimeout(() => {
-				signal?.removeEventListener("abort", onAbort);
-				resolve();
-			}, ms);
-			const onAbort = () => {
-				clearTimeout(timer);
-				reject(new ApiError("aborted", "aborted"));
-			};
-			signal?.addEventListener("abort", onAbort, { once: true });
-		});
-	}
-	function parseRetryAfter(value, now) {
-		if (!value) return void 0;
-		const seconds = Number(value);
-		if (Number.isFinite(seconds)) return Math.max(0, seconds * 1e3);
-		const date = Date.parse(value);
-		return Number.isFinite(date) ? Math.max(0, date - now) : void 0;
-	}
-	function classifyStatus(status) {
-		if (status === 429 || status === 503) return "rate";
-		if (status === 401 || status === 403) return "forbidden";
-		if (status === 404 || status === 410) return "gone";
-		if (status >= 500) return "server";
-		return "other";
-	}
-	var RETRYABLE = new Set([
-		"rate",
-		"server",
-		"network"
-	]);
-	var RequestGate = class {
-		opts;
-		lock = Promise.resolve();
-		nextAt = 0;
-		slowdown = 1;
-		goodStreak = 0;
-		constructor(options) {
-			this.opts = {
-				maxRetries: 4,
-				rateBackoffMs: 6e4,
-				rateBackoffMaxMs: 6e5,
-				serverBackoffMs: 1e4,
-				now: () => Date.now(),
-				sleep: defaultSleep,
-				random: Math.random,
-				...options
-			};
-		}
-		get factor() {
-			return this.slowdown;
-		}
-		gap() {
-			const jitter = .8 + this.opts.random() * .4;
-			return Math.max(0, this.opts.interval()) * this.slowdown * jitter;
-		}
-		backoff(error, attempt) {
-			if (error.retryAfterMs !== void 0) return Math.min(error.retryAfterMs, this.opts.rateBackoffMaxMs);
-			if (error.kind === "server") return this.opts.serverBackoffMs * 2 ** attempt;
-			return Math.min(this.opts.rateBackoffMs * 2 ** attempt, this.opts.rateBackoffMaxMs);
-		}
-		run(task, signal) {
-			const result = this.lock.then(() => this.attempt(task, signal));
-			this.lock = result.then(() => void 0, () => void 0);
-			return result;
-		}
-		async attempt(task, signal) {
-			for (let attempt = 0;; attempt++) {
-				if (signal?.aborted) throw new ApiError("aborted", "aborted");
-				const wait = this.nextAt - this.opts.now();
-				if (wait > 0) await this.opts.sleep(wait, signal);
-				try {
-					const value = await task();
-					this.nextAt = this.opts.now() + this.gap();
-					if (++this.goodStreak >= 10 && this.slowdown > 1) {
-						this.slowdown = Math.max(1, this.slowdown / 2);
-						this.goodStreak = 0;
-					}
-					return value;
-				} catch (raw) {
-					const error = raw instanceof ApiError ? raw : new ApiError(String(raw?.message ?? raw), "network");
-					this.goodStreak = 0;
-					if (error.kind === "aborted" || signal?.aborted) throw new ApiError("aborted", "aborted");
-					if (!RETRYABLE.has(error.kind) || attempt >= this.opts.maxRetries) {
-						this.nextAt = this.opts.now() + this.gap();
-						throw error;
-					}
-					if (error.kind !== "server") this.slowdown = Math.min(8, this.slowdown * 2);
-					const ms = this.backoff(error, attempt);
-					this.opts.onWait?.({
-						ms,
-						reason: error.kind === "server" ? "server" : "rate",
-						attempt: attempt + 1
-					});
-					this.nextAt = this.opts.now() + ms;
-				}
-			}
-		}
-	};
-	var DEFAULT_PARSE = {
-		imageSize: "original",
-		cover: false,
-		links: false,
-		text: false,
-		fileFilter: OPEN_FILE_FILTER
-	};
-	var PROVIDERS = {
-		youtube: "https://www.youtube.com/watch?v=",
-		fanbox: "https://www.fanbox.cc/",
-		gist: "https://gist.github.com/",
-		soundcloud: "https://soundcloud.com/",
-		vimeo: "https://player.vimeo.com/video/",
-		twitter: "https://twitter.com/i/web/status/",
-		google_forms: "https://docs.google.com/forms/d/e/"
-	};
-	function embedUrl(provider, id) {
-		return (PROVIDERS[provider] ?? "") + id + (provider === "google_forms" ? "/viewform" : "");
-	}
-	var LINK_RE = /https?:\/\/[^\s<>"'）)\]】]+/g;
-	var TAG_RE = /<[^<>]+>/g;
-	function linksIn(text) {
-		return text.match(LINK_RE) ?? [];
-	}
-	function unembedDrive(url) {
-		return url.replace("preview?usp=embed_googleplus", "edit?usp=drive_link").replace("embeddedfolderview?id=", "drive/folders/").replace("#list", "?usp=drive_link");
-	}
-	function historyKey(url) {
-		try {
-			return new URL(url).pathname.replace(/^\//, "");
-		} catch {
-			return url;
-		}
-	}
-	function urlNameExt(url) {
-		const last = url.split("?")[0].split("/").pop() || "";
-		const dot = last.lastIndexOf(".");
-		return dot > 0 ? {
-			name: last.slice(0, dot),
-			ext: last.slice(dot + 1).toLowerCase()
-		} : {
-			name: last,
-			ext: ""
-		};
-	}
-	function metaOf(post) {
-		return {
-			postId: post.id,
-			title: post.title,
-			date: post.publishedDatetime,
-			updated: post.updatedDatetime,
-			fee: post.feeRequired,
-			user: post.user?.name ?? "",
-			uid: post.user?.userId ?? "",
-			creatorId: post.creatorId,
-			tags: post.tags ?? [],
-			type: post.type
-		};
-	}
-	function parsePost(post, options = DEFAULT_PARSE) {
-		const files = [];
-		const links = [];
-		const paragraphs = [];
-		let index = 0;
-		const addImage = (image) => {
-			index++;
-			const file = {
-				name: image.id,
-				ext: image.extension.toLowerCase()
-			};
-			if (!fileAllowed(options.fileFilter, file)) return;
-			const url = options.imageSize === "original" ? image.originalUrl : image.thumbnailUrl;
-			files.push({
-				key: historyKey(image.originalUrl),
-				...file,
-				index,
-				url,
-				...url !== image.thumbnailUrl ? { retryUrl: image.thumbnailUrl } : {}
-			});
-		};
-		const addFile = (data) => {
-			index++;
-			const file = {
-				name: data.name,
-				ext: data.extension.toLowerCase()
-			};
-			if (!fileAllowed(options.fileFilter, file)) return;
-			files.push({
-				key: historyKey(data.url),
-				...file,
-				index,
-				url: data.url,
-				size: data.size
-			});
-		};
-		const addText = (text) => {
-			if (options.links) links.push(...linksIn(text));
-			if (options.text && text.trim()) paragraphs.push(text.trim());
-		};
-		if (options.cover && post.coverImageUrl) {
-			const url = post.coverImageUrl.replace(/\/c\/\d+x\d+[^/]*/, "");
-			const { name, ext } = urlNameExt(url);
-			if (fileAllowed(options.fileFilter, {
-				name,
-				ext
-			})) files.push({
-				key: historyKey(url),
-				name,
-				ext,
-				index: 0,
-				url,
-				cover: true
-			});
-		}
-		const body = post.body;
-		if (body) switch (post.type) {
-			case "article": {
-				const b = body;
-				let current = [];
-				const flush = () => {
-					if (current.length) addText(current.join("\n"));
-					current = [];
-				};
-				for (const block of b.blocks) if (block.type === "p" || block.type === "header") {
-					if (block.text) current.push(block.type === "header" ? `\n${block.text}\n` : block.text);
-					else flush();
-					if (options.links) block.links?.forEach((l) => links.push(l.url));
-				} else if (block.type === "image") {
-					flush();
-					const image = b.imageMap[block.imageId];
-					if (image) addImage(image);
-				} else if (block.type === "file") {
-					flush();
-					const file = b.fileMap[block.fileId];
-					if (file) addFile(file);
-				}
-				flush();
-				if (options.links) {
-					for (const embed of Object.values(b.embedMap ?? {})) links.push(embedUrl(embed.serviceProvider, embed.contentId));
-					for (const embed of Object.values(b.urlEmbedMap ?? {})) if (embed.type === "default") links.push(String(embed.url));
-					else if (embed.type === "html" || embed.type === "html.card") {
-						const src = String(embed.html).match(/iframe src="(https?:[^"]+)"/);
-						if (src) links.push(unembedDrive(src[1]));
-					} else if (embed.type === "fanbox.post") {
-						const info = embed.postInfo;
-						links.push(`https://www.fanbox.cc/@${info.creatorId}/posts/${info.id}`);
-					}
-				}
-				break;
-			}
-			case "image": {
-				const b = body;
-				addText(b.text ?? "");
-				b.images?.forEach(addImage);
-				break;
-			}
-			case "file": {
-				const b = body;
-				addText(b.text ?? "");
-				b.files?.forEach(addFile);
-				break;
-			}
-			case "text":
-				addText(body.text ?? "");
-				break;
-			case "video": {
-				const b = body;
-				addText(b.text ?? "");
-				if (options.links && b.video) links.push(embedUrl(b.video.serviceProvider, b.video.videoId));
-				break;
-			}
-			case "entry": {
-				const html = body.html ?? "";
-				addText(html.replace(/<br\s*\/?>/gi, "\n").replace(TAG_RE, ""));
-				for (const match of html.matchAll(/<a[^>]+href="(https:[^"]+\.(?:jpe?g|png|gif|bmp))"/gi)) {
-					const url = match[1];
-					const { name, ext } = urlNameExt(url);
-					addImage({
-						id: name,
-						extension: ext,
-						originalUrl: url,
-						thumbnailUrl: url,
-						width: 0,
-						height: 0
-					});
-				}
-				break;
-			}
-		}
-		const pva = {
-			P: 0,
-			V: 0,
-			A: 0
-		};
-		for (const file of files) {
-			const type = fileTypeOf(file.ext);
-			if (type === "image") pva.P++;
-			else if (type === "video") pva.V++;
-			else if (type === "music") pva.A++;
-		}
-		return {
-			meta: metaOf(post),
-			files,
-			text: paragraphs.join("\n\n"),
-			links: [...new Set(links)],
-			restricted: !body,
-			pva
-		};
 	}
 	var u8 = Uint8Array;
 	var u16 = Uint16Array;
@@ -4091,6 +3794,134 @@
 		wbytes(o, b + 12, d);
 		wbytes(o, b + 16, e);
 	};
+	var ZipPassThrough = function() {
+		function ZipPassThrough(filename) {
+			this.filename = filename;
+			this.c = crc();
+			this.size = 0;
+			this.compression = 0;
+		}
+		ZipPassThrough.prototype.process = function(chunk, final) {
+			this.ondata(null, chunk, final);
+		};
+		ZipPassThrough.prototype.push = function(chunk, final) {
+			if (!this.ondata) err(5);
+			this.c.p(chunk);
+			this.size += chunk.length;
+			if (final) this.crc = this.c.d();
+			this.process(chunk, final || false);
+		};
+		return ZipPassThrough;
+	}();
+	var Zip = function() {
+		function Zip(cb) {
+			this.ondata = cb;
+			this.u = [];
+			this.d = 1;
+		}
+		Zip.prototype.add = function(file) {
+			var _this = this;
+			if (!this.ondata) err(5);
+			if (this.d & 2) this.ondata(err(4 + (this.d & 1) * 8, 0, 1), null, false);
+			else {
+				var f = strToU8(file.filename), fl_1 = f.length;
+				var com = file.comment, o = com && strToU8(com);
+				var u = fl_1 != file.filename.length || o && com.length != o.length;
+				var hl_1 = fl_1 + exfl(file.extra) + 30;
+				if (fl_1 > 65535) this.ondata(err(11, 0, 1), null, false);
+				var header = new u8(hl_1);
+				wzh(header, 0, file, f, u, -1);
+				var chks_1 = [header];
+				var pAll_1 = function() {
+					for (var _i = 0, chks_2 = chks_1; _i < chks_2.length; _i++) {
+						var chk = chks_2[_i];
+						_this.ondata(null, chk, false);
+					}
+					chks_1 = [];
+				};
+				var tr_1 = this.d;
+				this.d = 0;
+				var ind_1 = this.u.length;
+				var uf_1 = mrg(file, {
+					f,
+					u,
+					o,
+					t: function() {
+						if (file.terminate) file.terminate();
+					},
+					r: function() {
+						pAll_1();
+						if (tr_1) {
+							var nxt = _this.u[ind_1 + 1];
+							if (nxt) nxt.r();
+							else _this.d = 1;
+						}
+						tr_1 = 1;
+					}
+				});
+				var cl_1 = 0;
+				file.ondata = function(err, dat, final) {
+					if (err) {
+						_this.ondata(err, dat, final);
+						_this.terminate();
+					} else {
+						cl_1 += dat.length;
+						chks_1.push(dat);
+						if (final) {
+							var dd = new u8(16);
+							wbytes(dd, 0, 0x8074b50);
+							wbytes(dd, 4, file.crc);
+							wbytes(dd, 8, cl_1);
+							wbytes(dd, 12, file.size);
+							chks_1.push(dd);
+							uf_1.c = cl_1, uf_1.b = hl_1 + cl_1 + 16, uf_1.crc = file.crc, uf_1.size = file.size;
+							if (tr_1) uf_1.r();
+							tr_1 = 1;
+						} else if (tr_1) pAll_1();
+					}
+				};
+				this.u.push(uf_1);
+			}
+		};
+		Zip.prototype.end = function() {
+			var _this = this;
+			if (this.d & 2) {
+				this.ondata(err(4 + (this.d & 1) * 8, 0, 1), null, true);
+				return;
+			}
+			if (this.d) this.e();
+			else this.u.push({
+				r: function() {
+					if (!(_this.d & 1)) return;
+					_this.u.splice(-1, 1);
+					_this.e();
+				},
+				t: function() {}
+			});
+			this.d = 3;
+		};
+		Zip.prototype.e = function() {
+			var bt = 0, l = 0, tl = 0;
+			for (var _i = 0, _a = this.u; _i < _a.length; _i++) {
+				var f = _a[_i];
+				tl += 46 + f.f.length + exfl(f.extra) + (f.o ? f.o.length : 0);
+			}
+			var out = new u8(tl + 22);
+			for (var _b = 0, _c = this.u; _b < _c.length; _b++) {
+				var f = _c[_b];
+				wzh(out, bt, f, f.f, f.u, -f.c - 2, l, f.o);
+				bt += 46 + f.f.length + exfl(f.extra) + (f.o ? f.o.length : 0), l += f.b;
+			}
+			wzf(out, bt, this.u.length, tl, l);
+			this.ondata(null, out, true);
+			this.d = 2;
+		};
+		Zip.prototype.terminate = function() {
+			for (var _i = 0, _a = this.u; _i < _a.length; _i++) _a[_i].t();
+			this.d = 2;
+		};
+		return Zip;
+	}();
 	function zipSync(data, opts) {
 		if (!opts) opts = {};
 		var r = {};
@@ -4131,6 +3962,553 @@
 		}
 		wzf(out, o, files.length, cdl, oe);
 		return out;
+	}
+	function canStreamArchive() {
+		return typeof window.showSaveFilePicker === "function";
+	}
+	async function pickArchiveFile(name) {
+		if (!canStreamArchive()) return "unavailable";
+		try {
+			return await (0, window.showSaveFilePicker)({
+				suggestedName: `${name}.zip`,
+				types: [{
+					description: "ZIP",
+					accept: { "application/zip": [".zip"] }
+				}]
+			});
+		} catch (error) {
+			return error?.name === "AbortError" ? "cancel" : "unavailable";
+		}
+	}
+	var ArchiveWriter = class {
+		opts;
+		zip = null;
+		writable = null;
+		chunks = [];
+		bytes = 0;
+		part = 0;
+		entries = [];
+		names = new Set();
+		tail = Promise.resolve();
+		writing = Promise.resolve();
+		ended = null;
+		failed = null;
+		closed = false;
+		constructor(opts) {
+			this.opts = opts;
+		}
+		get streaming() {
+			return !!this.opts.handle;
+		}
+		async open() {
+			if (this.opts.handle) this.writable = await this.opts.handle.createWritable();
+			this.startZip();
+		}
+		startZip() {
+			this.chunks = [];
+			this.bytes = 0;
+			this.names.clear();
+			this.zip = new Zip((error, chunk, final) => {
+				if (error) {
+					this.failed = error;
+					return;
+				}
+				if (this.writable) {
+					const writable = this.writable;
+					this.writing = this.writing.then(() => writable.write(chunk));
+				} else {
+					this.chunks.push(chunk);
+					this.bytes += chunk.length;
+				}
+				if (final) this.ended?.();
+			});
+		}
+		add(path, data, meta) {
+			const run = this.tail.then(async () => {
+				if (this.failed) throw this.failed;
+				if (this.closed) throw new Error("archive closed");
+				let name = path;
+				for (let n = 2; this.names.has(name); n++) name = path.replace(/(\.[^./]+)?$/, ` (${n})$1`);
+				this.names.add(name);
+				const entry = new ZipPassThrough(name);
+				entry.mtime = new Date();
+				this.zip.add(entry);
+				entry.push(data, true);
+				this.entries.push(meta);
+				if (this.writable) await this.writing;
+				else if (this.bytes >= this.opts.partBytes) await this.flushPart(true);
+			});
+			this.tail = run.catch(() => void 0);
+			return run;
+		}
+		endZip() {
+			return new Promise((resolve) => {
+				this.ended = resolve;
+				this.zip.end();
+			});
+		}
+		async flushPart(more) {
+			await this.endZip();
+			this.part++;
+			const filename = !more && this.part === 1 ? `${this.opts.name}.zip` : `${this.opts.name} (part ${this.part}).zip`;
+			const blob = new Blob(this.chunks, { type: "application/zip" });
+			const entries = this.entries;
+			this.entries = [];
+			this.chunks = [];
+			if (await this.opts.save(blob, filename)) this.opts.onCommit(entries);
+			if (more) this.startZip();
+		}
+		async close() {
+			await this.tail;
+			if (this.closed) return;
+			this.closed = true;
+			if (this.writable) {
+				await this.endZip();
+				await this.writing;
+				await this.writable.close();
+				this.opts.onCommit(this.entries);
+				this.entries = [];
+			} else if (this.entries.length) await this.flushPart(false);
+			if (this.failed) throw this.failed;
+		}
+		async abort() {
+			this.closed = true;
+			this.chunks = [];
+			this.entries = [];
+			await this.writable?.abort().catch(() => void 0);
+		}
+	};
+	var req = (request) => new Promise((resolve, reject) => {
+		request.onsuccess = () => resolve(request.result);
+		request.onerror = () => reject(request.error);
+	});
+	var Idb = class {
+		name;
+		version;
+		stores;
+		db = null;
+		constructor(name, version, stores) {
+			this.name = name;
+			this.version = version;
+			this.stores = stores;
+		}
+		open() {
+			if (!this.db) {
+				this.db = new Promise((resolve, reject) => {
+					const request = indexedDB.open(this.name, this.version);
+					request.onupgradeneeded = () => {
+						const db = request.result;
+						for (const spec of this.stores) {
+							if (db.objectStoreNames.contains(spec.name)) continue;
+							const store = db.createObjectStore(spec.name, { keyPath: spec.keyPath });
+							spec.indexes?.forEach((index) => store.createIndex(index, index));
+						}
+					};
+					request.onsuccess = () => resolve(request.result);
+					request.onerror = () => reject(request.error);
+				});
+				this.db.catch(() => this.db = null);
+			}
+			return this.db;
+		}
+		async get(store, key) {
+			return req((await this.open()).transaction(store).objectStore(store).get(key));
+		}
+		async put(store, value) {
+			await req((await this.open()).transaction(store, "readwrite").objectStore(store).put(value));
+		}
+		async delete(store, key) {
+			await req((await this.open()).transaction(store, "readwrite").objectStore(store).delete(key));
+		}
+		async all(store) {
+			return req((await this.open()).transaction(store).objectStore(store).getAll());
+		}
+		async count(store) {
+			return req((await this.open()).transaction(store).objectStore(store).count());
+		}
+		async clear(store) {
+			await req((await this.open()).transaction(store, "readwrite").objectStore(store).clear());
+		}
+		async deleteOldest(store, index, n) {
+			if (n <= 0) return;
+			const cursorRequest = (await this.open()).transaction(store, "readwrite").objectStore(store).index(index).openCursor();
+			let left = n;
+			await new Promise((resolve, reject) => {
+				cursorRequest.onsuccess = () => {
+					const cursor = cursorRequest.result;
+					if (!cursor || left-- <= 0) return resolve();
+					cursor.delete();
+					cursor.continue();
+				};
+				cursorRequest.onerror = () => reject(cursorRequest.error);
+			});
+		}
+	};
+	var MAX_ENTRIES = 5e3;
+	var db = new Idb("pfd-cache", 1, [{
+		name: "posts",
+		keyPath: "id",
+		indexes: ["storedAt"]
+	}]);
+	var writes = 0;
+	async function getCachedPost(id, updated) {
+		try {
+			const hit = await db.get("posts", id);
+			return hit && hit.updated === updated ? hit.post : null;
+		} catch {
+			return null;
+		}
+	}
+	async function cachePost(post) {
+		if (!post.body) return;
+		try {
+			const { comments: _comments, ...rest } = post;
+			await db.put("posts", {
+				id: post.id,
+				updated: post.updatedDatetime,
+				storedAt: Date.now(),
+				post: rest
+			});
+			if (++writes % 200 === 0) {
+				const count = await db.count("posts");
+				await db.deleteOldest("posts", "storedAt", count - MAX_ENTRIES);
+			}
+		} catch {}
+	}
+	async function clearPostCache() {
+		await db.clear("posts");
+	}
+	async function postCacheSize() {
+		try {
+			return await db.count("posts");
+		} catch {
+			return 0;
+		}
+	}
+	var ApiError = class extends Error {
+		kind;
+		status;
+		retryAfterMs;
+		constructor(message, kind, status, retryAfterMs) {
+			super(message);
+			this.kind = kind;
+			this.status = status;
+			this.retryAfterMs = retryAfterMs;
+			this.name = "ApiError";
+		}
+	};
+	function defaultSleep(ms, signal) {
+		return new Promise((resolve, reject) => {
+			if (signal?.aborted) return reject(new ApiError("aborted", "aborted"));
+			const timer = setTimeout(() => {
+				signal?.removeEventListener("abort", onAbort);
+				resolve();
+			}, ms);
+			const onAbort = () => {
+				clearTimeout(timer);
+				reject(new ApiError("aborted", "aborted"));
+			};
+			signal?.addEventListener("abort", onAbort, { once: true });
+		});
+	}
+	function parseRetryAfter(value, now) {
+		if (!value) return void 0;
+		const seconds = Number(value);
+		if (Number.isFinite(seconds)) return Math.max(0, seconds * 1e3);
+		const date = Date.parse(value);
+		return Number.isFinite(date) ? Math.max(0, date - now) : void 0;
+	}
+	function classifyStatus(status) {
+		if (status === 429 || status === 503) return "rate";
+		if (status === 401 || status === 403) return "forbidden";
+		if (status === 404 || status === 410) return "gone";
+		if (status >= 500) return "server";
+		return "other";
+	}
+	var RETRYABLE = new Set([
+		"rate",
+		"server",
+		"network"
+	]);
+	var RequestGate = class {
+		opts;
+		lock = Promise.resolve();
+		nextAt = 0;
+		slowdown = 1;
+		goodStreak = 0;
+		constructor(options) {
+			this.opts = {
+				maxRetries: 4,
+				rateBackoffMs: 6e4,
+				rateBackoffMaxMs: 6e5,
+				serverBackoffMs: 1e4,
+				now: () => Date.now(),
+				sleep: defaultSleep,
+				random: Math.random,
+				...options
+			};
+		}
+		get factor() {
+			return this.slowdown;
+		}
+		gap() {
+			const jitter = .8 + this.opts.random() * .4;
+			return Math.max(0, this.opts.interval()) * this.slowdown * jitter;
+		}
+		backoff(error, attempt) {
+			if (error.retryAfterMs !== void 0) return Math.min(error.retryAfterMs, this.opts.rateBackoffMaxMs);
+			if (error.kind === "server") return this.opts.serverBackoffMs * 2 ** attempt;
+			return Math.min(this.opts.rateBackoffMs * 2 ** attempt, this.opts.rateBackoffMaxMs);
+		}
+		run(task, signal) {
+			const result = this.lock.then(() => this.attempt(task, signal));
+			this.lock = result.then(() => void 0, () => void 0);
+			return result;
+		}
+		async attempt(task, signal) {
+			for (let attempt = 0;; attempt++) {
+				if (signal?.aborted) throw new ApiError("aborted", "aborted");
+				const wait = this.nextAt - this.opts.now();
+				if (wait > 0) await this.opts.sleep(wait, signal);
+				try {
+					const value = await task();
+					this.nextAt = this.opts.now() + this.gap();
+					if (++this.goodStreak >= 10 && this.slowdown > 1) {
+						this.slowdown = Math.max(1, this.slowdown / 2);
+						this.goodStreak = 0;
+					}
+					return value;
+				} catch (raw) {
+					const error = raw instanceof ApiError ? raw : new ApiError(String(raw?.message ?? raw), "network");
+					this.goodStreak = 0;
+					if (error.kind === "aborted" || signal?.aborted) throw new ApiError("aborted", "aborted");
+					if (!RETRYABLE.has(error.kind) || attempt >= this.opts.maxRetries) {
+						this.nextAt = this.opts.now() + this.gap();
+						throw error;
+					}
+					if (error.kind !== "server") this.slowdown = Math.min(8, this.slowdown * 2);
+					const ms = this.backoff(error, attempt);
+					this.opts.onWait?.({
+						ms,
+						reason: error.kind === "server" ? "server" : "rate",
+						attempt: attempt + 1
+					});
+					this.nextAt = this.opts.now() + ms;
+				}
+			}
+		}
+	};
+	var DEFAULT_PARSE = {
+		imageSize: "original",
+		cover: false,
+		links: false,
+		text: false,
+		fileFilter: OPEN_FILE_FILTER
+	};
+	var PROVIDERS = {
+		youtube: "https://www.youtube.com/watch?v=",
+		fanbox: "https://www.fanbox.cc/",
+		gist: "https://gist.github.com/",
+		soundcloud: "https://soundcloud.com/",
+		vimeo: "https://player.vimeo.com/video/",
+		twitter: "https://twitter.com/i/web/status/",
+		google_forms: "https://docs.google.com/forms/d/e/"
+	};
+	function embedUrl(provider, id) {
+		return (PROVIDERS[provider] ?? "") + id + (provider === "google_forms" ? "/viewform" : "");
+	}
+	var LINK_RE = /https?:\/\/[^\s<>"'）)\]】]+/g;
+	var TAG_RE = /<[^<>]+>/g;
+	function linksIn(text) {
+		return text.match(LINK_RE) ?? [];
+	}
+	function unembedDrive(url) {
+		return url.replace("preview?usp=embed_googleplus", "edit?usp=drive_link").replace("embeddedfolderview?id=", "drive/folders/").replace("#list", "?usp=drive_link");
+	}
+	function historyKey(url) {
+		try {
+			return new URL(url).pathname.replace(/^\//, "");
+		} catch {
+			return url;
+		}
+	}
+	function urlNameExt(url) {
+		const last = url.split("?")[0].split("/").pop() || "";
+		const dot = last.lastIndexOf(".");
+		return dot > 0 ? {
+			name: last.slice(0, dot),
+			ext: last.slice(dot + 1).toLowerCase()
+		} : {
+			name: last,
+			ext: ""
+		};
+	}
+	function metaOf(post) {
+		return {
+			postId: post.id,
+			title: post.title,
+			date: post.publishedDatetime,
+			updated: post.updatedDatetime,
+			fee: post.feeRequired,
+			user: post.user?.name ?? "",
+			uid: post.user?.userId ?? "",
+			creatorId: post.creatorId,
+			tags: post.tags ?? [],
+			type: post.type
+		};
+	}
+	function parsePost(post, options = DEFAULT_PARSE) {
+		const files = [];
+		const links = [];
+		const paragraphs = [];
+		let index = 0;
+		const addImage = (image) => {
+			index++;
+			const file = {
+				name: image.id,
+				ext: image.extension.toLowerCase()
+			};
+			if (!fileAllowed(options.fileFilter, file)) return;
+			const url = options.imageSize === "original" ? image.originalUrl : image.thumbnailUrl;
+			files.push({
+				key: historyKey(image.originalUrl),
+				...file,
+				index,
+				url,
+				...url !== image.thumbnailUrl ? { retryUrl: image.thumbnailUrl } : {}
+			});
+		};
+		const addFile = (data) => {
+			index++;
+			const file = {
+				name: data.name,
+				ext: data.extension.toLowerCase()
+			};
+			if (!fileAllowed(options.fileFilter, file)) return;
+			files.push({
+				key: historyKey(data.url),
+				...file,
+				index,
+				url: data.url,
+				size: data.size
+			});
+		};
+		const addText = (text) => {
+			if (options.links) links.push(...linksIn(text));
+			if (options.text && text.trim()) paragraphs.push(text.trim());
+		};
+		if (options.cover && post.coverImageUrl) {
+			const url = post.coverImageUrl.replace(/\/c\/\d+x\d+[^/]*/, "");
+			const { name, ext } = urlNameExt(url);
+			if (fileAllowed(options.fileFilter, {
+				name,
+				ext
+			})) files.push({
+				key: historyKey(url),
+				name,
+				ext,
+				index: 0,
+				url,
+				cover: true
+			});
+		}
+		const body = post.body;
+		if (body) switch (post.type) {
+			case "article": {
+				const b = body;
+				let current = [];
+				const flush = () => {
+					if (current.length) addText(current.join("\n"));
+					current = [];
+				};
+				for (const block of b.blocks) if (block.type === "p" || block.type === "header") {
+					if (block.text) current.push(block.type === "header" ? `\n${block.text}\n` : block.text);
+					else flush();
+					if (options.links) block.links?.forEach((l) => links.push(l.url));
+				} else if (block.type === "image") {
+					flush();
+					const image = b.imageMap[block.imageId];
+					if (image) addImage(image);
+				} else if (block.type === "file") {
+					flush();
+					const file = b.fileMap[block.fileId];
+					if (file) addFile(file);
+				}
+				flush();
+				if (options.links) {
+					for (const embed of Object.values(b.embedMap ?? {})) links.push(embedUrl(embed.serviceProvider, embed.contentId));
+					for (const embed of Object.values(b.urlEmbedMap ?? {})) if (embed.type === "default") links.push(String(embed.url));
+					else if (embed.type === "html" || embed.type === "html.card") {
+						const src = String(embed.html).match(/iframe src="(https?:[^"]+)"/);
+						if (src) links.push(unembedDrive(src[1]));
+					} else if (embed.type === "fanbox.post") {
+						const info = embed.postInfo;
+						links.push(`https://www.fanbox.cc/@${info.creatorId}/posts/${info.id}`);
+					}
+				}
+				break;
+			}
+			case "image": {
+				const b = body;
+				addText(b.text ?? "");
+				b.images?.forEach(addImage);
+				break;
+			}
+			case "file": {
+				const b = body;
+				addText(b.text ?? "");
+				b.files?.forEach(addFile);
+				break;
+			}
+			case "text":
+				addText(body.text ?? "");
+				break;
+			case "video": {
+				const b = body;
+				addText(b.text ?? "");
+				if (options.links && b.video) links.push(embedUrl(b.video.serviceProvider, b.video.videoId));
+				break;
+			}
+			case "entry": {
+				const html = body.html ?? "";
+				addText(html.replace(/<br\s*\/?>/gi, "\n").replace(TAG_RE, ""));
+				for (const match of html.matchAll(/<a[^>]+href="(https:[^"]+\.(?:jpe?g|png|gif|bmp))"/gi)) {
+					const url = match[1];
+					const { name, ext } = urlNameExt(url);
+					addImage({
+						id: name,
+						extension: ext,
+						originalUrl: url,
+						thumbnailUrl: url,
+						width: 0,
+						height: 0
+					});
+				}
+				break;
+			}
+		}
+		const pva = {
+			P: 0,
+			V: 0,
+			A: 0
+		};
+		for (const file of files) {
+			const type = fileTypeOf(file.ext);
+			if (type === "image") pva.P++;
+			else if (type === "video") pva.V++;
+			else if (type === "music") pva.A++;
+		}
+		return {
+			meta: metaOf(post),
+			files,
+			text: paragraphs.join("\n\n"),
+			links: [...new Set(links)],
+			restricted: !body,
+			pva
+		};
+	}
+	function archivePath(filename) {
+		return filename.replace(/^fanbox\//, "") || filename;
 	}
 	async function makeZip(members, signal) {
 		const platform = getPlatform();
@@ -4246,7 +4624,8 @@
 					this.emit("finish", {
 						item,
 						outcome: "done",
-						bytes: last.bytes ?? item.size
+						bytes: last.bytes ?? item.size,
+						...last.archived ? { archived: true } : {}
 					});
 					return;
 				}
@@ -4270,6 +4649,11 @@
 		async once(item, url, signal) {
 			const platform = getPlatform();
 			const conflict = this.opts.conflict();
+			const archive = this.opts.archive?.() ?? null;
+			if (archive && !item.zip) {
+				const result = await this.toArchive(archive, item, url, signal);
+				if (result) return result;
+			}
 			if (item.zip) {
 				const blob = await makeZip(item.zip, signal);
 				return platform.download({
@@ -4298,6 +4682,39 @@
 				conflict,
 				signal
 			});
+		}
+		async toArchive(archive, item, url, signal) {
+			let data;
+			if (item.text) data = strToU8(item.text.content);
+			else try {
+				data = new Uint8Array(await (await getPlatform().fetchBlob(url, signal)).arrayBuffer());
+			} catch (error) {
+				if (signal.aborted) return {
+					ok: false,
+					canceled: true
+				};
+				const status = error.status;
+				const message = String(error?.message ?? error);
+				if (status !== void 0 || /HTTP \d{3}/.test(message)) return {
+					ok: false,
+					error: message,
+					serverFailed: true
+				};
+				return null;
+			}
+			if (signal.aborted) return {
+				ok: false,
+				canceled: true
+			};
+			await archive.add(archivePath(item.filename), data, {
+				...item.key ? { key: item.key } : {},
+				postId: item.postId
+			});
+			return {
+				ok: true,
+				bytes: data.length,
+				archived: true
+			};
 		}
 	};
 	var escape = (value) => value.replace(/[&<>"']/g, (c) => ({
@@ -4484,21 +4901,30 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		tracks = new Map();
 		taskDate = new Date();
 		finished = false;
+		closing = false;
+		mode;
+		writer = null;
+		collected = [];
 		constructor(source, label, env) {
 			super();
 			this.source = source;
 			this.label = label;
 			this.env = env;
+			this.mode = env.mode === "collect" ? null : env.mode;
 			this.queue = new DownloadQueue({
 				...env.queue,
-				skip: (item) => !!(env.dedup && item.key && hasFile(item.key))
+				skip: (item) => !!(env.dedup && item.key && hasFile(item.key)),
+				archive: () => this.writer
 			});
 			this.queue.on("start", (item) => {
 				this.state.current = item.filename;
 				this.changed();
 			});
-			this.queue.on("finish", ({ item, outcome, bytes, error }) => this.onFinish(item, outcome, bytes, error));
+			this.queue.on("finish", ({ item, outcome, bytes, error, archived }) => this.onFinish(item, outcome, bytes, error, archived));
 			this.queue.on("idle", () => this.checkDone());
+		}
+		get downloadMode() {
+			return this.mode;
 		}
 		get signal() {
 			return this.controller.signal;
@@ -4524,11 +4950,12 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		}
 		async run() {
 			await loadHistory();
-			if (this.env.autoStart) {
+			this.log("info", t("job.started", { label: this.label }));
+			if (this.mode === "zip" && !await this.openArchive()) return;
+			if (this.mode) {
 				this.state.phase = "crawling";
 				this.queue.start();
 			}
-			this.log("info", t("job.started", { label: this.label }));
 			this.changed();
 			try {
 				await this.crawl();
@@ -4545,16 +4972,66 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				skipped: posts.skippedFilter + posts.skippedKnown + posts.skippedRestricted
 			}));
 			if (posts.skippedRestricted) this.log("warn", t("job.restricted", { count: posts.skippedRestricted }));
-			if (!this.env.autoStart && this.state.files.total > 0) this.state.phase = "ready";
+			if (!this.mode && this.state.files.total > 0) this.state.phase = "ready";
 			this.changed();
 			this.checkDone();
 		}
-		startDownloads() {
-			if (this.finished) return;
+		async startDownloads(mode) {
+			if (this.finished || this.closing) return false;
+			if (!this.mode) {
+				const chosen = mode ?? "zip";
+				if (chosen === "zip" && !await this.openArchive()) return false;
+				this.mode = chosen;
+				const groups = this.collected;
+				this.collected = [];
+				for (const group of groups) this.queueGroup(group, true);
+			}
 			this.state.phase = this.state.crawlDone ? "downloading" : "crawling";
 			this.state.holdReason = null;
 			this.queue.start();
 			this.changed();
+			this.checkDone();
+			return true;
+		}
+		async openArchive() {
+			const env = this.env.archive;
+			let handle = env.handle ?? null;
+			if (env.handle === void 0 && env.stream) {
+				const picked = await pickArchiveFile(env.name);
+				if (picked === "cancel") {
+					this.log("warn", t("job.archiveCancelled"));
+					if (this.state.phase === "crawling" && !this.state.crawlDone) this.stop();
+					return false;
+				}
+				handle = picked === "unavailable" ? null : picked;
+			}
+			const platform = getPlatform();
+			const writer = new ArchiveWriter({
+				name: env.name,
+				handle,
+				partBytes: env.partBytes,
+				save: async (blob, filename) => {
+					const result = await platform.download({
+						blob,
+						filename,
+						conflict: "uniquify"
+					});
+					if (result.ok) this.log("success", t("job.archiveSaved", { name: filename }));
+					else this.log("error", t("job.archiveFailed", { error: result.error ?? "" }));
+					return result.ok;
+				},
+				onCommit: (entries) => this.onCommit(entries)
+			});
+			try {
+				await writer.open();
+			} catch (error) {
+				this.log("error", t("job.archiveFailed", { error: String(error?.message ?? error) }));
+				if (!this.state.crawlDone) this.stop();
+				return false;
+			}
+			this.writer = writer;
+			this.log("info", t(handle ? "job.archiveStream" : "job.archiveParts", { name: env.name }));
+			return true;
 		}
 		pause() {
 			if (this.finished) return;
@@ -4566,6 +5043,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			if (this.finished) return;
 			this.controller.abort();
 			this.queue.stop();
+			this.writer?.abort();
 			this.finish("stopped");
 		}
 		finish(phase) {
@@ -4593,13 +5071,43 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				this.changed();
 				return;
 			}
+			if (!this.mode) return;
 			if (this.queue.pending === 0 && this.queue.busy === 0) {
 				if (this.state.files.total === 0) this.log("warn", t("job.nothing"));
-				this.finish("done");
+				if (this.writer) this.closeArchive();
+				else this.finish("done");
 			} else if (this.queue.isRunning) {
 				this.state.phase = "downloading";
 				this.changed();
 			}
+		}
+		async closeArchive() {
+			if (this.closing) return;
+			this.closing = true;
+			this.state.phase = "packing";
+			this.state.current = "";
+			this.log("info", t("job.packing"));
+			this.changed();
+			try {
+				await this.writer.close();
+			} catch (error) {
+				this.log("error", t("job.archiveFailed", { error: String(error?.message ?? error) }));
+			}
+			this.finish("done");
+		}
+		onCommit(entries) {
+			for (const entry of entries) {
+				if (this.env.recordHistory && entry.key) recordFile(entry.key);
+				const track = this.tracks.get(entry.postId);
+				if (!track) continue;
+				track.uncommitted--;
+				this.settleTrack(entry.postId, track);
+			}
+		}
+		settleTrack(postId, track) {
+			if (track.left > 0 || track.uncommitted > 0) return;
+			this.tracks.delete(postId);
+			if (!track.failed && this.env.recordHistory) recordPost(postId, track.updated);
 		}
 		async crawl() {
 			const { api } = this.env;
@@ -4785,8 +5293,24 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				});
 			}
 			if (!items.length) return;
+			const group = {
+				post,
+				items
+			};
+			if (this.mode) this.queueGroup(group);
+			else {
+				this.collected.push(group);
+				this.state.files.total += items.length;
+				this.log("info", t("job.postListed", {
+					title: post.title,
+					count: items.length
+				}));
+				this.changed();
+			}
+		}
+		queueGroup({ post, items }, listed = false) {
 			let queued = items;
-			if (this.env.zipPerPost && items.length > 1) {
+			if (this.mode === "files" && this.env.zipPerPost && items.length > 1) {
 				const folder = commonFolder(items.map((i) => i.filename)) || post.id;
 				queued = [{
 					id: `${post.id}:zip`,
@@ -4803,17 +5327,18 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			this.tracks.set(post.id, {
 				updated: post.updatedDatetime,
 				left: queued.length,
-				failed: false
+				failed: false,
+				uncommitted: 0
 			});
-			this.state.files.total += queued.length;
-			this.log("info", t("job.postQueued", {
+			this.state.files.total += listed ? queued.length - items.length : queued.length;
+			if (!listed) this.log("info", t("job.postQueued", {
 				title: post.title,
 				count: queued.length
 			}));
 			this.changed();
 			this.queue.add(queued);
 		}
-		onFinish(item, outcome, bytes, error) {
+		onFinish(item, outcome, bytes, error, archived) {
 			const files = this.state.files;
 			if (outcome === "done") {
 				files.done++;
@@ -4821,7 +5346,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 					files.bytes += bytes;
 					this.env.onBytes?.(bytes);
 				}
-				if (this.env.recordHistory && item.key) recordFile(item.key);
+				if (this.env.recordHistory && item.key && !archived) recordFile(item.key);
 			} else if (outcome === "skipped") files.skipped++;
 			else if (outcome === "failed") {
 				files.failed++;
@@ -4834,10 +5359,8 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			if (track && outcome !== "canceled") {
 				track.left--;
 				if (outcome === "failed") track.failed = true;
-				if (track.left === 0) {
-					this.tracks.delete(item.postId);
-					if (!track.failed && this.env.recordHistory) recordPost(item.postId, track.updated);
-				}
+				if (archived) track.uncommitted++;
+				this.settleTrack(item.postId, track);
 			}
 			this.changed();
 			this.checkDone();
@@ -5021,7 +5544,18 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		if (!isModuleEnabled("limits")) return null;
 		return getModuleSetting("limits", "dailyGiB") * 1024 ** 3;
 	}
-	function buildEnv(options = {}) {
+	function archiveName(label, when = new Date()) {
+		const pad = (n) => String(n).padStart(2, "0");
+		const stamp = `${when.getFullYear()}-${pad(when.getMonth() + 1)}-${pad(when.getDate())} ${pad(when.getHours())}-${pad(when.getMinutes())}`;
+		return `fanbox ${label.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 100)} ${stamp}`.trim();
+	}
+	function defaultMode() {
+		return getModuleSetting("download", "mode") === "files" ? "files" : "zip";
+	}
+	function streamArchiveWanted() {
+		return getModuleSetting("download", "archiveStream") && canStreamArchive();
+	}
+	function buildEnv(options = {}, label = "") {
 		const textOn = isModuleEnabled("content.text");
 		const linksOn = isModuleEnabled("content.links");
 		const history = isModuleEnabled("history");
@@ -5051,7 +5585,13 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			dedup: history && (options.dedup ?? getModuleSetting("history", "dedup")),
 			recordHistory: history,
 			onlyNew: history && (options.onlyNew ?? false),
-			autoStart: getModuleSetting("download", "autoStart"),
+			mode: options.mode ?? defaultMode(),
+			archive: {
+				name: archiveName(label),
+				stream: streamArchiveWanted(),
+				partBytes: Math.max(100, getModuleSetting("download", "archivePartMB")) * 1024 * 1024,
+				...options.handle !== void 0 ? { handle: options.handle } : {}
+			},
 			zipPerPost: zipSetting === "always" || zipSetting === "auto" && !platform.supportsFolders,
 			queue: {
 				concurrency: () => getModuleSetting("download", "threads"),
@@ -5067,8 +5607,19 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 	}
 	async function startJob(source, label, options = {}) {
 		if (isBusy()) return null;
+		const mode = options.mode ?? defaultMode();
+		let handle = options.handle;
+		if (mode === "zip" && handle === void 0 && streamArchiveWanted()) {
+			const picked = await pickArchiveFile(archiveName(label));
+			if (picked === "cancel") return "cancelled";
+			handle = picked === "unavailable" ? null : picked;
+		}
 		await loadLimits();
-		const job = new Job(source, label, buildEnv(options));
+		const job = new Job(source, label, buildEnv({
+			...options,
+			mode,
+			...handle !== void 0 ? { handle } : {}
+		}, label));
 		current = job;
 		jobEvents.emit("job", job);
 		job.run();
@@ -5148,6 +5699,29 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				ariaLabel: setLabel(m, s),
 				onChange: (v) => set(v.split(/[\n,]/).map((x) => x.trim()).filter(Boolean))
 			});
+			case "color": {
+				const node = input({
+					value: String(value),
+					ariaLabel: setLabel(m, s),
+					onChange: (v) => set(v)
+				});
+				node.type = "color";
+				node.classList.add("pfd-set__color");
+				node.addEventListener("input", () => setModuleSetting(m.id, s.key, node.value));
+				return node;
+			}
+			case "code": {
+				const node = textarea({
+					value: String(value),
+					rows: 6,
+					placeholder: s.placeholder ?? "",
+					ariaLabel: setLabel(m, s),
+					onChange: (v) => set(v)
+				});
+				node.classList.add("pfd-set__code");
+				node.spellcheck = false;
+				return node;
+			}
 			case "date": {
 				const node = input({
 					value,
@@ -5166,7 +5740,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		}
 	}
 	function settingRow(m, s, rerender) {
-		const stacked = s.type === "list" || s.type === "text";
+		const stacked = s.type === "list" || s.type === "text" || s.type === "code";
 		const ctl = control(m, s, rerender);
 		const hint = setHint(m, s);
 		const row = el("div", { className: `pfd-set${stacked ? " pfd-set--stack" : ""}` }, [
@@ -5477,7 +6051,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 	function sectionContent(section, rerender) {
 		const root = el("div", {});
 		for (const m of getModules().filter((x) => x.section === section)) {
-			const extra = m.id === "naming" ? namingExtra : m.id === "history" ? historyExtra : void 0;
+			const extra = m.id === "naming" ? namingExtra : m.id === "history" ? historyExtra : m.settingsExtra ? () => m.settingsExtra(rerender) : void 0;
 			root.append(moduleGroup(m, rerender, extra));
 		}
 		return root;
@@ -5550,8 +6124,12 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			description: t("settings.description"),
 			className: "pfd-settings-dialog",
 			content: [el("div", { className: "pfd-settings" }, [el("div", { className: "pfd-settings__search" }, [kitIcon("search"), search]), holder])],
-			onClose: () => openDialog = null
+			onClose: () => {
+				offLanguage();
+				openDialog = null;
+			}
 		});
+		const offLanguage = onLanguageChange(() => openSettings(currentTab));
 		openDialog.open();
 	}
 	var appStyles = String.raw`
@@ -5600,6 +6178,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 .pfd-action__icon .pfd-ui-icon { width: 18px; height: 18px; }
 .pfd-action__text { flex: 1; min-width: 0; }
 .pfd-action__title { font-size: 13px; font-weight: 600; }
+.pfd-action__controls { display: flex; align-items: center; gap: 2px; flex: none; }
 .pfd-action__desc { font-size: 12px; color: var(--pfd-muted-foreground); margin-top: 2px; line-height: 1.4; }
 .pfd-option { display: flex; align-items: center; gap: 10px; font-size: 13px; padding: 2px 2px; cursor: pointer; user-select: none; }
 .pfd-option small { display: block; color: var(--pfd-muted-foreground); font-size: 12px; }
@@ -5689,6 +6268,9 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 .pfd-set__control { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
 .pfd-set--stack .pfd-set__control { justify-content: stretch; }
 .pfd-set__control input[type="number"] { width: 96px; }
+.pfd-set__color { width: 44px !important; height: 30px; padding: 2px !important; cursor: pointer; }
+.pfd-set__code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 12px; tab-size: 2; }
+.pfd-row--wrap { flex-wrap: wrap; }
 .pfd-set__control .pfd-ui-select { min-width: 150px; }
 .pfd-set__unit { font-size: 12px; color: var(--pfd-muted-foreground); }
 .pfd-set[data-advanced] .pfd-set__label::after { content: attr(data-advanced); margin-left: 8px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--pfd-warning); }
@@ -6040,18 +6622,28 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			const job = this.job;
 			const nodes = [];
 			if (phase === "ready") {
-				nodes.push(actionButton({
-					label: t("job.startDownload"),
-					icon: "download",
-					onClick: () => job.startDownloads()
-				}));
+				const zipFirst = defaultMode() === "zip";
+				const asZip = actionButton({
+					label: t("job.saveZip"),
+					icon: "archive",
+					variant: zipFirst ? "primary" : "secondary",
+					onClick: () => job.startDownloads("zip")
+				});
+				const asFiles = actionButton({
+					label: t("job.saveFiles"),
+					icon: "folders",
+					variant: zipFirst ? "secondary" : "primary",
+					onClick: () => job.startDownloads("files")
+				});
+				nodes.push(...zipFirst ? [asZip, asFiles] : [asFiles, asZip]);
 				nodes.push(actionButton({
 					label: t("job.cancel"),
 					icon: "x",
 					variant: "outline",
 					onClick: () => job.stop()
 				}));
-			} else if (phase === "paused" || phase === "held") {
+			} else if (phase === "packing") nodes.push(el("div", { className: "pfd-panel__note" }, [t("job.packing")]));
+			else if (phase === "paused" || phase === "held") {
 				nodes.push(actionButton({
 					label: t("job.resume"),
 					icon: "play",
@@ -6086,22 +6678,37 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		}
 	};
 	function actionCard(action, page, busy) {
-		const run = async () => {
+		const run = async (mode) => {
 			if (busy) return;
-			await action.run(page);
+			await action.run(page, mode);
 		};
-		const control = action.style === "hold" ? holdButton({
-			label: t("action.start"),
+		const modes = action.modes !== false;
+		const zip = modes && defaultMode() === "zip";
+		const label = modes ? t("action.download") : t("action.start");
+		const main = action.style === "hold" ? holdButton({
+			label,
 			holdLabel: t("action.hold"),
 			icon: action.icon,
 			onConfirm: () => void run()
 		}) : actionButton({
-			label: t("action.start"),
-			icon: "download",
+			label,
+			icon: zip ? "archive" : "download",
 			variant: action.style === "secondary" ? "secondary" : "primary",
-			onClick: run
+			onClick: () => run()
 		});
-		if (busy) control.disabled = true;
+		const variant = (mode, icon, text) => {
+			return tooltip(button({
+				icon,
+				variant: "ghost",
+				size: "icon",
+				ariaLabel: text,
+				disabled: busy,
+				onClick: () => void run(mode)
+			}), { text });
+		};
+		const extra = !modes ? [] : [zip ? variant("files", "folders", t("action.asFiles")) : variant("zip", "archive", t("action.asZip")), variant("collect", "list", t("action.collect"))];
+		if (busy) main.disabled = true;
+		const control = el("div", { className: "pfd-action__controls" }, [...extra, main]);
 		return el("div", { className: "pfd-action" }, [
 			el("div", { className: "pfd-action__icon" }, [kitIcon(action.icon)]),
 			el("div", { className: "pfd-action__text" }, [el("div", { className: "pfd-action__title" }, [action.title()]), action.description ? el("div", { className: "pfd-action__desc" }, [action.description(page)]) : null]),
@@ -6280,7 +6887,11 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 	}
 	function applyTheme(value) {
 		const theme = value === "light" || value === "dark" ? value : null;
-		setKitTheme((theme ? theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light");
+		const site = document.documentElement.dataset.pfdSiteTheme;
+		setKitTheme((theme ? theme === "dark" : site ? site === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light");
+	}
+	function applyKitTheme() {
+		applyTheme(getModuleSetting("core", "theme"));
 	}
 	var coreModule = {
 		id: "core",
@@ -6651,8 +7262,13 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 	function onlyNewWanted() {
 		return isModuleEnabled("history") && getModuleSetting("history", "onlyNew");
 	}
-	async function runSource(source, label, onlyNew = onlyNewWanted()) {
-		if (!await startJob(source, label, { onlyNew })) {
+	async function runSource(source, label, onlyNew = onlyNewWanted(), mode) {
+		const job = await startJob(source, label, {
+			onlyNew,
+			...mode ? { mode } : {}
+		});
+		if (job === "cancelled") return false;
+		if (!job) {
 			toast({
 				title: t("panel.busy"),
 				variant: "warning"
@@ -6677,10 +7293,38 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		locked: true,
 		settings: [
 			{
-				key: "autoStart",
+				key: "mode",
+				type: "select",
+				default: "zip",
+				label: "Save as",
+				hint: "The panel also has buttons for the other way and for only listing the posts first.",
+				options: [{
+					value: "zip",
+					label: "One archive per task"
+				}, {
+					value: "files",
+					label: "Files in folders"
+				}]
+			},
+			{
+				key: "archiveStream",
 				type: "boolean",
 				default: true,
-				label: "Start downloading while posts are still being read"
+				label: "Ask where to save the archive",
+				hint: "Chrome and Edge write it straight to disk while downloading: any size, little memory. Elsewhere the archive is saved in parts.",
+				visibleIf: (get) => get("mode") === "zip"
+			},
+			{
+				key: "archivePartMB",
+				type: "number",
+				default: 1024,
+				min: 100,
+				max: 4e3,
+				step: 100,
+				unit: "MB",
+				label: "Archive part size",
+				hint: "Used when the archive is kept in memory: it is saved in parts of this size.",
+				visibleIf: (get) => get("mode") === "zip"
 			},
 			{
 				key: "imageSize",
@@ -6700,7 +7344,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				type: "select",
 				default: "auto",
 				label: "One ZIP per post",
-				hint: "Auto packs posts into ZIP only where the download method cannot create folders.",
+				hint: "For files in folders. Auto packs posts into ZIP only where the download method cannot create folders.",
 				options: [
 					{
 						value: "auto",
@@ -6786,10 +7430,10 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				style: "primary",
 				title: () => t("action.post.title"),
 				description: () => t("action.post.description"),
-				run: (page) => runSource({
+				run: (page, mode) => runSource({
 					kind: "post",
 					postId: page.postId
-				}, t("label.post", { id: page.postId }), false)
+				}, t("label.post", { id: page.postId }), false, mode)
 			});
 		},
 		mount(ctx) {
@@ -6831,10 +7475,10 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				available: (page) => !!page.creatorId,
 				title: () => onlyNewWanted() ? t("action.creator.titleNew") : t("action.creator.title"),
 				description: (page) => t("action.creator.description", { creator: page.creatorId ?? "" }),
-				run: (page) => runSource({
+				run: (page, mode) => runSource({
 					kind: "creator",
 					creatorId: page.creatorId
-				}, t("label.creator", { creator: page.creatorId }))
+				}, t("label.creator", { creator: page.creatorId }), onlyNewWanted(), mode)
 			});
 		}
 	};
@@ -6855,14 +7499,14 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				available: (page) => !!page.creatorId && !!page.tag,
 				title: () => t("action.tag.title"),
 				description: (page) => t("action.tag.description", { tag: page.tag ?? "" }),
-				run: (page) => runSource({
+				run: (page, mode) => runSource({
 					kind: "tag",
 					creatorId: page.creatorId,
 					tag: page.tag
 				}, t("label.tag", {
 					creator: page.creatorId,
 					tag: page.tag
-				}))
+				}), onlyNewWanted(), mode)
 			});
 		}
 	};
@@ -6882,7 +7526,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				style: "primary",
 				title: () => t("action.supporting.title"),
 				description: () => t("action.supporting.description"),
-				run: () => runSource({ kind: "supporting" }, t("label.supporting"))
+				run: (_page, mode) => runSource({ kind: "supporting" }, t("label.supporting"), onlyNewWanted(), mode)
 			});
 		}
 	};
@@ -6911,7 +7555,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				style: "hold",
 				title: () => t("action.following.title"),
 				description: () => t("action.following.description"),
-				run: () => runSource({ kind: "following" }, t("label.following"))
+				run: (_page, mode) => runSource({ kind: "following" }, t("label.following"), onlyNewWanted(), mode)
 			});
 		}
 	};
@@ -7230,6 +7874,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		setup() {
 			registerAction({
 				id: "fanCard",
+				modes: false,
 				moduleId: "fanCard",
 				pages: [
 					"creator",
@@ -7248,6 +7893,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			});
 			registerAction({
 				id: "fanCards",
+				modes: false,
 				moduleId: "fanCard",
 				pages: ["home", "supporting"],
 				order: 70,
@@ -7351,17 +7997,41 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		}
 		if (!bar) {
 			const count = el("span", { className: "pfd-selbar__count" });
+			const start = async (mode) => {
+				const ids = [...selected];
+				if (await runSource({
+					kind: "posts",
+					postIds: ids
+				}, t("label.selection", { count: ids.length }), false, mode)) clear();
+			};
 			const go = actionButton({
 				label: t("select.download"),
-				icon: "download",
-				onClick: async () => {
-					const ids = [...selected];
-					if (await runSource({
-						kind: "posts",
-						postIds: ids
-					}, t("label.selection", { count: ids.length }), false)) clear();
-				}
+				icon: defaultMode() === "zip" ? "archive" : "download",
+				onClick: () => start()
 			});
+			const other = defaultMode() === "zip" ? [
+				"files",
+				"folders",
+				t("action.asFiles")
+			] : [
+				"zip",
+				"archive",
+				t("action.asZip")
+			];
+			const alt = tooltip(button({
+				icon: other[1],
+				variant: "ghost",
+				size: "icon",
+				ariaLabel: other[2],
+				onClick: () => void start(other[0])
+			}), { text: other[2] });
+			const list = tooltip(button({
+				icon: "list",
+				variant: "ghost",
+				size: "icon",
+				ariaLabel: t("action.collect"),
+				onClick: () => void start("collect")
+			}), { text: t("action.collect") });
 			bar = el("div", { className: "pfd-selbar" }, [
 				count,
 				actionButton({
@@ -7376,6 +8046,8 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 					variant: "outline",
 					onClick: () => clear()
 				}),
+				alt,
+				list,
 				go
 			]);
 			bar.count = count;
@@ -7394,48 +8066,758 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		anchor = null;
 		refresh();
 	}
+	var selectionModule = {
+		id: "download.selection",
+		name: "Select posts",
+		description: "Checkboxes on post cards. Shift+click selects a range, Ctrl+click a single card.",
+		group: "download",
+		pages: [
+			"creator",
+			"posts",
+			"tag"
+		],
+		requires: ["download.creator"],
+		mount(ctx) {
+			decorate();
+			document.addEventListener("click", onCardClick, true);
+			const onKey = (event) => {
+				if (event.key === "Escape" && selected.size) clear();
+			};
+			window.addEventListener("keydown", onKey);
+			const onVisible = () => !document.hidden && decorate();
+			document.addEventListener("visibilitychange", onVisible);
+			const offLanguage = onLanguageChange(() => {
+				for (const card of cards()) card.querySelector(":scope > .pfd-card-check")?.setAttribute("aria-label", t("select.card"));
+				bar?.remove();
+				bar = null;
+				renderBar();
+			});
+			ctx.onCleanup(() => {
+				offLanguage();
+				document.removeEventListener("click", onCardClick, true);
+				document.removeEventListener("visibilitychange", onVisible);
+				window.removeEventListener("keydown", onKey);
+				clear();
+				for (const card of cards()) {
+					card.querySelector(":scope > .pfd-card-check")?.remove();
+					delete card.dataset.pfdCard;
+					delete card.dataset.pfdSelected;
+				}
+			});
+		},
+		update() {
+			decorate();
+		}
+	};
+	var PRESETS = [
+		{
+			id: "dark",
+			label: "Dark",
+			bg: "#111113",
+			surface: "#1b1b1f",
+			text: "#e6e6ea",
+			accent: "#3ea6ff"
+		},
+		{
+			id: "midnight",
+			label: "Midnight (OLED black)",
+			bg: "#000000",
+			surface: "#0d0d0f",
+			text: "#e4e4e7",
+			accent: "#4cc2ff"
+		},
+		{
+			id: "dim",
+			label: "Dim blue",
+			bg: "#15202b",
+			surface: "#1c2a38",
+			text: "#e1e8ed",
+			accent: "#1d9bf0"
+		},
+		{
+			id: "nord",
+			label: "Nord",
+			bg: "#2e3440",
+			surface: "#3b4252",
+			text: "#eceff4",
+			accent: "#88c0d0"
+		},
+		{
+			id: "dusk",
+			label: "Dusk (violet)",
+			bg: "#17141f",
+			surface: "#221d2d",
+			text: "#ece6f5",
+			accent: "#c084fc"
+		},
+		{
+			id: "forest",
+			label: "Forest",
+			bg: "#0f1712",
+			surface: "#17221b",
+			text: "#e3efe6",
+			accent: "#4ade80"
+		},
+		{
+			id: "rose",
+			label: "Rose",
+			bg: "#1a1215",
+			surface: "#251a1e",
+			text: "#f3e6ea",
+			accent: "#fb7185"
+		},
+		{
+			id: "coffee",
+			label: "Coffee",
+			bg: "#1c1714",
+			surface: "#27201b",
+			text: "#efe5da",
+			accent: "#f0a35e"
+		},
+		{
+			id: "sepia",
+			label: "Sepia (light)",
+			bg: "#efe6d6",
+			surface: "#faf5eb",
+			text: "#3d3326",
+			accent: "#b5651d"
+		},
+		{
+			id: "paper",
+			label: "Soft light",
+			bg: "#e9ecf0",
+			surface: "#f6f7f9",
+			text: "#1f2328",
+			accent: "#0a7fd0"
+		}
+	];
+	var ACCENTS = {
+		fanbox: "#0096fa",
+		blue: "#3b82f6",
+		cyan: "#06b6d4",
+		green: "#22c55e",
+		yellow: "#eab308",
+		orange: "#f97316",
+		red: "#ef4444",
+		pink: "#ec4899",
+		violet: "#8b5cf6"
+	};
+	function parseHex(hex) {
+		const m = /^#?([0-9a-f]{3,8})$/i.exec(hex.trim());
+		if (!m) return null;
+		let h = m[1];
+		if (h.length === 3 || h.length === 4) h = [...h].map((c) => c + c).join("");
+		if (h.length !== 6 && h.length !== 8) return null;
+		const n = (i) => parseInt(h.slice(i, i + 2), 16);
+		return {
+			r: n(0),
+			g: n(2),
+			b: n(4),
+			a: h.length === 8 ? n(6) / 255 : 1
+		};
+	}
+	function luminance({ r, g, b }) {
+		const lin = (c) => {
+			const v = c / 255;
+			return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+		};
+		return .2126 * lin(r) + .7152 * lin(g) + .0722 * lin(b);
+	}
+	function isDarkPalette(base) {
+		const bg = parseHex(base.bg);
+		return bg ? luminance(bg) < .3 : true;
+	}
+	function paletteVars(base, opts = {}) {
+		const dark = isDarkPalette(base);
+		const mix = (a, pa, b) => `color-mix(in srgb, ${a} ${pa}%, ${b})`;
+		const t = "var(--pfd-t-text)";
+		const s = "var(--pfd-t-surface-solid)";
+		const op = Math.min(100, Math.max(30, opts.surfaceOpacity ?? 100));
+		const glass = (v) => opts.backdrop && op < 100 ? mix(v, op, "transparent") : v;
+		const vars = {
+			"--pfd-t-bg": base.bg,
+			"--pfd-t-surface-solid": base.surface,
+			"--pfd-t-text": base.text,
+			"--pfd-t-accent": base.accent,
+			"--pfd-t-accent-text": luminance(parseHex(base.accent) ?? {
+				r: 0,
+				g: 150,
+				b: 250,
+				a: 1
+			}) > .45 ? "#111" : "#fff",
+			"--pfd-t-page": opts.backdrop ? "transparent" : "var(--pfd-t-bg)",
+			"--pfd-t-surface": glass(s),
+			"--pfd-t-surface2": glass(mix(s, dark ? 90 : 94, t)),
+			"--pfd-t-surface3": glass(mix(s, dark ? 82 : 88, t)),
+			"--pfd-t-border": mix(s, dark ? 84 : 86, t),
+			"--pfd-t-border-strong": mix(s, dark ? 70 : 72, t),
+			"--pfd-t-muted": mix(t, dark ? 68 : 72, s),
+			"--pfd-t-subtle": mix(t, dark ? 48 : 52, s),
+			"--pfd-t-hover": mix(t, dark ? 7 : 5, "transparent")
+		};
+		return `:root{${Object.entries(vars).map(([k, v]) => `${k}:${v};`).join("")}color-scheme:${dark ? "dark" : "light"};}`;
+	}
+	var NAMED = {
+		white: {
+			r: 255,
+			g: 255,
+			b: 255,
+			a: 1
+		},
+		black: {
+			r: 0,
+			g: 0,
+			b: 0,
+			a: 1
+		}
+	};
+	var TOKEN = /#[0-9a-f]{3,8}\b|rgba?\(\s*[\d.]+%?\s*[,\s]\s*[\d.]+%?\s*[,\s]\s*[\d.]+%?\s*(?:[,/]\s*(?:[^()]|\([^()]*\))*)?\)|\b(?:white|black)\b/gi;
+	function parseColor(token) {
+		const lower = token.toLowerCase();
+		if (NAMED[lower]) return { ...NAMED[lower] };
+		if (lower.startsWith("#")) return parseHex(lower);
+		const m = /^rgba?\(\s*([\d.]+)(%?)\s*[,\s]\s*([\d.]+)(%?)\s*[,\s]\s*([\d.]+)(%?)\s*(?:[,/]\s*((?:[^()]|\([^()]*\))*))?\)$/.exec(lower);
+		if (!m) return null;
+		const ch = (v, pct) => Math.round(pct ? parseFloat(v) * 255 / 100 : parseFloat(v));
+		let a = 1;
+		const alpha = m[7]?.trim();
+		if (alpha && !alpha.startsWith("var(")) a = alpha.endsWith("%") ? parseFloat(alpha) / 100 : parseFloat(alpha);
+		if (!Number.isFinite(a)) a = 1;
+		return {
+			r: ch(m[1], m[2]),
+			g: ch(m[3], m[4]),
+			b: ch(m[5], m[6]),
+			a
+		};
+	}
+	function hsl({ r, g, b }) {
+		const R = r / 255;
+		const G = g / 255;
+		const B = b / 255;
+		const max = Math.max(R, G, B);
+		const min = Math.min(R, G, B);
+		const l = (max + min) / 2;
+		const d = max - min;
+		let h = 0;
+		if (d) {
+			if (max === R) h = (G - B) / d % 6;
+			else if (max === G) h = (B - R) / d + 2;
+			else h = (R - G) / d + 4;
+			h *= 60;
+			if (h < 0) h += 360;
+		}
+		const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+		return {
+			h,
+			s,
+			l,
+			chroma: d
+		};
+	}
+	var PROPS = {
+		color: "text",
+		fill: "text",
+		stroke: "text",
+		"caret-color": "text",
+		"text-decoration-color": "text",
+		"-webkit-text-fill-color": "text",
+		"background-color": "bg",
+		"background-image": "bg",
+		"border-top-color": "border",
+		"border-right-color": "border",
+		"border-bottom-color": "border",
+		"border-left-color": "border",
+		"outline-color": "border",
+		"column-rule-color": "border",
+		"box-shadow": "shadow"
+	};
+	var v = (name, alpha = 1) => alpha >= .995 ? `var(--pfd-t-${name})` : `color-mix(in srgb, var(--pfd-t-${name}) ${Math.round(alpha * 100)}%, transparent)`;
+	function isFanboxBlue(h, s, l) {
+		return h >= 192 && h <= 216 && s > .6 && l > .3 && l < .72;
+	}
+	function mapColor(c, role, opts) {
+		if (c.a === 0) return null;
+		const { h, s, l, chroma } = hsl(c);
+		if (!(chroma < .1 || s < .12)) {
+			if (opts.accent && isFanboxBlue(h, s, l)) return role === "text" && l > .9 ? null : v("accent", c.a);
+			if (!opts.dark) return null;
+			if (role === "bg" && l > .85) return `color-mix(in srgb, hsl(${Math.round(h)} 70% 50%) ${Math.round(14 * c.a)}%, var(--pfd-t-surface-solid))`;
+			if (role === "text" && l < .4) return `hsl(${Math.round(h)} ${Math.round(Math.min(s, .8) * 100)}% 70%${c.a < 1 ? ` / ${c.a}` : ""})`;
+			return null;
+		}
+		if (c.a < 1) {
+			if (l < .25) {
+				if (role === "bg") return c.a >= .35 ? null : opts.dark ? v("text", Math.min(1, c.a * 1.6)) : null;
+				if (role === "shadow") return opts.dark ? `rgba(0,0,0,${Math.min(1, c.a * 2).toFixed(2)})` : null;
+				if (role === "border") return opts.dark ? v("text", Math.min(1, c.a * 1.4)) : null;
+				return v(l < .15 ? "text" : "muted", Math.max(c.a, .5));
+			}
+			if (l > .85) {
+				if (role === "bg") return v("surface", c.a);
+				if (role === "text") return null;
+				return opts.dark ? v("border", c.a) : null;
+			}
+		}
+		switch (role) {
+			case "bg":
+				if (l >= .985) return v("surface");
+				if (l >= .94) return v("page");
+				if (l >= .86) return v("surface2");
+				if (l >= .6) return v("surface3");
+				return null;
+			case "text":
+				if (l <= .3) return v("text", c.a);
+				if (l <= .55) return v("muted", c.a);
+				if (l <= .8) return v("subtle", c.a);
+				return null;
+			case "border":
+				if (l >= .8) return v("border", c.a);
+				if (l >= .55) return v("border-strong", c.a);
+				return null;
+			case "shadow":
+				if (l >= .8) return v("border", c.a);
+				return opts.dark && l < .25 ? `rgba(0,0,0,${Math.min(1, c.a * 2).toFixed(2)})` : null;
+		}
+	}
+	function mapValue(value, role, opts) {
+		let changed = false;
+		const out = value.replace(TOKEN, (token) => {
+			const color = parseColor(token);
+			const next = color ? mapColor(color, role, opts) : null;
+			if (next === null) return token;
+			changed = true;
+			return next;
+		});
+		return changed ? out : null;
+	}
+	var CSS_STYLE_RULE = 1;
+	var CSS_MEDIA_RULE = 4;
+	var CSS_SUPPORTS_RULE = 12;
+	function themeRule(rule, opts, cache) {
+		const cached = cache?.get(rule);
+		if (cached !== void 0) return cached;
+		let out = "";
+		if (rule.type === CSS_STYLE_RULE && rule.style && rule.selectorText) {
+			const style = rule.style;
+			let body = "";
+			for (let i = 0; i < style.length; i++) {
+				const prop = style[i];
+				const role = PROPS[prop];
+				if (!role) continue;
+				const mapped = mapValue(style.getPropertyValue(prop), role, opts);
+				if (mapped) body += `${prop}:${mapped} !important;`;
+			}
+			if (body) out = `${rule.selectorText}{${body}}`;
+		} else if ((rule.type === CSS_MEDIA_RULE || rule.type === CSS_SUPPORTS_RULE) && rule.cssRules) {
+			let inner = "";
+			for (const child of Array.from(rule.cssRules)) inner += themeRule(child, opts, cache);
+			if (inner) out = `${rule.type === CSS_MEDIA_RULE ? "@media" : "@supports"} ${rule.conditionText ?? ""}{${inner}}`;
+		}
+		cache?.set(rule, out);
+		return out;
+	}
+	function pageSheets(doc) {
+		const sheets = [];
+		for (const sheet of Array.from(doc.styleSheets)) {
+			const owner = sheet.ownerNode;
+			if (owner?.id?.startsWith("pfd-") || owner?.hasAttribute?.("data-pfd")) continue;
+			try {
+				sheet.cssRules;
+				sheets.push(sheet);
+			} catch {}
+		}
+		return sheets;
+	}
+	function sheetSignature(sheets) {
+		let total = 0;
+		for (const sheet of sheets) try {
+			total += sheet.cssRules.length;
+		} catch {}
+		return `${sheets.length}:${total}`;
+	}
+	function themeSheets(sheets, opts, cache) {
+		let out = "";
+		for (const sheet of sheets) {
+			let rules;
+			try {
+				rules = sheet.cssRules;
+			} catch {
+				continue;
+			}
+			for (const rule of Array.from(rules)) out += themeRule(rule, opts, cache);
+		}
+		return out;
+	}
+	var BASE_CSS = `
+html{background-color:var(--pfd-t-bg)!important;scrollbar-color:var(--pfd-t-border-strong) var(--pfd-t-bg);}
+body{background-color:var(--pfd-t-page)!important;color:var(--pfd-t-text);}
+::selection{background:color-mix(in srgb,var(--pfd-t-accent) 40%,transparent);}
+input,textarea,select{background-color:var(--pfd-t-surface2);color:var(--pfd-t-text);border-color:var(--pfd-t-border);}
+input::placeholder,textarea::placeholder{color:var(--pfd-t-subtle)!important;}
+a{caret-color:var(--pfd-t-accent);}
+`;
+	var tint = (color, pct) => `color-mix(in srgb, ${color} ${pct}%, transparent)`;
+	function safeImageUrl(url) {
+		const u = url.trim();
+		if (!/^(https?:\/\/|data:image\/(png|jpe?g|gif|webp|avif);base64,)/i.test(u)) return null;
+		return `url("${u.replace(/["\\\n\r]/g, (ch) => encodeURIComponent(ch))}")`;
+	}
+	function backdropLayers(b) {
+		switch (b.kind) {
+			case "aurora": return [
+				`radial-gradient(60% 50% at 12% 8%, ${tint("var(--pfd-t-accent)", 32)}, transparent 70%)`,
+				`radial-gradient(45% 40% at 88% 18%, ${tint("#a855f7", 26)}, transparent 70%)`,
+				`radial-gradient(60% 55% at 50% 105%, ${tint("#14b8a6", 22)}, transparent 70%)`
+			].join(",");
+			case "sunset": return `linear-gradient(165deg, ${tint("#f97316", 22)}, ${tint("#db2777", 16)} 45%, ${tint("#7c3aed", 18)})`;
+			case "ocean": return `linear-gradient(180deg, ${tint("#0ea5e9", 18)}, ${tint("#1e3a8a", 24)})`;
+			case "nebula": return [
+				`radial-gradient(40% 35% at 75% 25%, ${tint("#ec4899", 24)}, transparent 70%)`,
+				`radial-gradient(45% 40% at 20% 70%, ${tint("#6366f1", 26)}, transparent 70%)`,
+				`radial-gradient(30% 30% at 55% 55%, ${tint("var(--pfd-t-accent)", 14)}, transparent 70%)`
+			].join(",");
+			case "dots": return `radial-gradient(${tint("var(--pfd-t-text)", 16)} 1px, transparent 1.6px) 0 0/22px 22px`;
+			case "grid": return [`linear-gradient(${tint("var(--pfd-t-text)", 7)} 1px, transparent 1px) 0 0/32px 32px`, `linear-gradient(90deg, ${tint("var(--pfd-t-text)", 7)} 1px, transparent 1px) 0 0/32px 32px`].join(",");
+			case "image": {
+				const url = b.image ? safeImageUrl(b.image) : null;
+				if (!url) return null;
+				const veil = tint("var(--pfd-t-bg)", Math.min(90, Math.max(0, b.dim ?? 40)));
+				return `linear-gradient(${veil}, ${veil}), ${url} center/cover no-repeat`;
+			}
+			default: return null;
+		}
+	}
+	function backdropCss(b) {
+		const layers = backdropLayers(b);
+		if (!layers) return "";
+		const blur = b.kind === "image" ? Math.min(40, Math.max(0, b.blur ?? 0)) : 0;
+		return `html::before{content:"";position:fixed;inset:${blur ? `${-blur * 2}px` : "0"};z-index:-1;pointer-events:none;background:${layers};background-color:var(--pfd-t-bg);${blur ? `filter:blur(${blur}px);` : ""}}`;
+	}
+	function userCss(css, name, version) {
+		return `/* ==UserStyle==
+@name         Fanbox: ${name}
+@namespace    github.com/bropines/PixivFanboxDownloader
+@version      ${version}
+@description  Site theme exported from Pixiv Fanbox Downloader. Fanbox renames its classes on updates; export again then.
+@license      GPL-3.0-or-later
+==/UserStyle== */
+
+@-moz-document domain("fanbox.cc") {
+${css}
+}
+`;
+	}
+	var ID = "site.theme";
+	var STYLE_ID = "pfd-site-theme";
+	var IMAGE_KEY = "pfd.themeImage";
+	var FILE_PREFIX = "file:";
+	var get = (key) => getModuleSetting(ID, key);
+	var styleEl = null;
+	var cache = new WeakMap();
+	var cacheKey = "";
+	var signature = "";
+	var imageData = "";
+	var darkQuery = typeof matchMedia === "function" ? matchMedia("(prefers-color-scheme: dark)") : null;
+	function palette() {
+		const preset = get("preset");
+		const found = PRESETS.find((p) => p.id === preset);
+		const base = found ? {
+			bg: found.bg,
+			surface: found.surface,
+			text: found.text,
+			accent: found.accent
+		} : {
+			bg: get("customBg"),
+			surface: get("customSurface"),
+			text: get("customText"),
+			accent: "#0096fa"
+		};
+		const accent = get("accent");
+		if (accent === "custom") base.accent = get("accentColor") || base.accent;
+		else if (ACCENTS[accent]) base.accent = ACCENTS[accent];
+		return base;
+	}
+	function backdropImage() {
+		const value = get("backdropImage");
+		return value.startsWith(FILE_PREFIX) ? imageData : value;
+	}
+	function active() {
+		return get("when") !== "system" || !!darkQuery?.matches;
+	}
+	function buildThemeCss(useCache = true) {
+		const base = palette();
+		const backdrop = backdropCss({
+			kind: get("backdrop"),
+			image: backdropImage(),
+			blur: get("backdropBlur"),
+			dim: get("backdropDim")
+		});
+		const opts = {
+			dark: isDarkPalette(base),
+			accent: get("accent") !== "keep"
+		};
+		const key = `${opts.dark}|${opts.accent}`;
+		if (key !== cacheKey) {
+			cache = new WeakMap();
+			cacheKey = key;
+		}
+		const sheets = pageSheets(document);
+		signature = sheetSignature(sheets);
+		return [
+			paletteVars(base, {
+				backdrop: !!backdrop,
+				surfaceOpacity: get("surfaceOpacity")
+			}),
+			BASE_CSS,
+			backdrop,
+			themeSheets(sheets, opts, useCache ? cache : void 0),
+			get("customCss")
+		].join("\n");
+	}
+	function apply() {
+		if (!active()) {
+			remove();
+			return;
+		}
+		if (!styleEl || !styleEl.isConnected) {
+			styleEl = document.createElement("style");
+			styleEl.id = STYLE_ID;
+			(document.head ?? document.documentElement).append(styleEl);
+		}
+		styleEl.textContent = buildThemeCss();
+		document.documentElement.dataset.pfdSiteTheme = isDarkPalette(palette()) ? "dark" : "light";
+		applyKitTheme();
+	}
+	function remove() {
+		styleEl?.remove();
+		styleEl = null;
+		delete document.documentElement.dataset.pfdSiteTheme;
+		applyKitTheme();
+	}
+	function rescan() {
+		if (!styleEl || document.hidden) return;
+		if (sheetSignature(pageSheets(document)) !== signature) apply();
+	}
+	async function readPicture(file) {
+		const bitmap = await createImageBitmap(file);
+		const scale = Math.min(1, 2560 / Math.max(bitmap.width, bitmap.height));
+		const canvas = document.createElement("canvas");
+		canvas.width = Math.round(bitmap.width * scale);
+		canvas.height = Math.round(bitmap.height * scale);
+		canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+		bitmap.close();
+		return canvas.toDataURL("image/jpeg", .85);
+	}
+	function pickPicture(rerender) {
+		const input = document.createElement("input");
+		input.type = "file";
+		input.accept = "image/*";
+		input.addEventListener("change", async () => {
+			const file = input.files?.[0];
+			if (!file) return;
+			try {
+				imageData = await readPicture(file);
+				await getPlatform().storage.set(IMAGE_KEY, imageData);
+				setModuleSetting(ID, "backdropImage", FILE_PREFIX + file.name);
+				if (getModuleSetting(ID, "backdrop") !== "image") setModuleSetting(ID, "backdrop", "image");
+				rerender();
+			} catch (error) {
+				toast({
+					title: t("theme.pictureFailed"),
+					description: String(error?.message ?? error),
+					variant: "destructive"
+				});
+			}
+		});
+		input.click();
+	}
+	function exportStylus() {
+		const preset = get("preset");
+		const name = PRESETS.find((p) => p.id === preset)?.label ?? "Custom";
+		const now = new Date();
+		const version = `1.${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, "0")}${String(now.getDate()).padStart(2, "0")}.${now.getHours() * 60 + now.getMinutes()}`;
+		const blob = new Blob([userCss(buildThemeCss(false), name, version)], { type: "text/css" });
+		getPlatform().download({
+			blob,
+			filename: `fanbox-theme-${preset}.user.css`,
+			conflict: "uniquify"
+		}).then((result) => toast({
+			title: result.ok ? t("theme.exported") : t("theme.exportFailed"),
+			variant: result.ok ? "success" : "destructive"
+		}));
+	}
+	async function copyCss() {
+		try {
+			await navigator.clipboard.writeText(buildThemeCss(false));
+			toast({
+				title: t("theme.copied"),
+				variant: "success"
+			});
+		} catch {
+			toast({
+				title: t("theme.copyFailed"),
+				variant: "destructive"
+			});
+		}
+	}
+	function settingsExtra(rerender) {
+		return el("div", { className: "pfd-set pfd-set--stack" }, [el("div", { className: "pfd-set__control pfd-row pfd-row--wrap" }, [
+			button({
+				icon: "image",
+				variant: "outline",
+				size: "sm",
+				label: t("theme.pickPicture"),
+				onClick: () => pickPicture(rerender)
+			}),
+			button({
+				icon: "download",
+				variant: "outline",
+				size: "sm",
+				label: t("theme.exportStylus"),
+				onClick: exportStylus
+			}),
+			button({
+				icon: "copy",
+				variant: "outline",
+				size: "sm",
+				label: t("theme.copyCss"),
+				onClick: () => void copyCss()
+			})
+		]), el("div", { className: "pfd-set__hint" }, [t("theme.stylusHint")])]);
+	}
+	var opt = (value, label) => ({
+		value,
+		label
+	});
+	var SETTINGS = [
+		{
+			key: "preset",
+			type: "select",
+			default: "dark",
+			label: "Palette",
+			options: [...PRESETS.map((p) => opt(p.id, p.label)), opt("custom", "Custom colours")]
+		},
+		{
+			key: "when",
+			type: "select",
+			default: "always",
+			label: "When",
+			options: [opt("always", "Always"), opt("system", "When the system is dark")]
+		},
+		{
+			key: "customBg",
+			type: "color",
+			default: "#141418",
+			label: "Page background",
+			visibleIf: (g) => g("preset") === "custom"
+		},
+		{
+			key: "customSurface",
+			type: "color",
+			default: "#1e1e24",
+			label: "Cards",
+			visibleIf: (g) => g("preset") === "custom"
+		},
+		{
+			key: "customText",
+			type: "color",
+			default: "#e8e8ec",
+			label: "Text",
+			visibleIf: (g) => g("preset") === "custom"
+		},
+		{
+			key: "accent",
+			type: "select",
+			default: "palette",
+			label: "Accent colour",
+			hint: "Replaces Fanbox blue on buttons and links.",
+			options: [
+				opt("palette", "From the palette"),
+				opt("keep", "Keep Fanbox blue"),
+				...Object.keys(ACCENTS).filter((k) => k !== "fanbox").map((k) => opt(k, k[0].toUpperCase() + k.slice(1))),
+				opt("custom", "Custom")
+			]
+		},
+		{
+			key: "accentColor",
+			type: "color",
+			default: "#ff6f91",
+			label: "Custom accent",
+			visibleIf: (g) => g("accent") === "custom"
+		},
+		{
+			key: "backdrop",
+			type: "select",
+			default: "none",
+			label: "Backdrop",
+			options: [
+				opt("none", "None"),
+				opt("aurora", "Aurora"),
+				opt("nebula", "Nebula"),
+				opt("sunset", "Sunset"),
+				opt("ocean", "Ocean"),
+				opt("dots", "Dots"),
+				opt("grid", "Grid"),
+				opt("image", "Picture")
+			]
+		},
+		{
+			key: "backdropImage",
+			type: "text",
+			default: "",
+			label: "Picture URL",
+			placeholder: "https://…",
+			hint: "A link to a picture, or pick a file below.",
+			visibleIf: (g) => g("backdrop") === "image"
+		},
+		{
+			key: "backdropDim",
+			type: "number",
+			default: 55,
+			min: 0,
+			max: 90,
+			step: 5,
+			unit: "%",
+			label: "Dim the picture",
+			visibleIf: (g) => g("backdrop") === "image"
+		},
+		{
+			key: "backdropBlur",
+			type: "number",
+			default: 0,
+			min: 0,
+			max: 40,
+			unit: "px",
+			label: "Blur the picture",
+			visibleIf: (g) => g("backdrop") === "image"
+		},
+		{
+			key: "surfaceOpacity",
+			type: "number",
+			default: 88,
+			min: 30,
+			max: 100,
+			step: 2,
+			unit: "%",
+			label: "Card opacity over the backdrop",
+			visibleIf: (g) => g("backdrop") !== "none"
+		},
+		{
+			key: "customCss",
+			type: "code",
+			default: "",
+			label: "Extra CSS",
+			hint: "Added after the theme. Palette variables: --pfd-t-bg, --pfd-t-surface, --pfd-t-text, --pfd-t-muted, --pfd-t-border, --pfd-t-accent.",
+			placeholder: "/* e.g. */ article { font-size: 16px; }"
+		}
+	];
 	var MODULES = [
 		coreModule,
 		downloadModule,
 		namingModule,
 		downloadPostModule,
 		downloadCreatorModule,
-		{
-			id: "download.selection",
-			name: "Select posts",
-			description: "Checkboxes on post cards. Shift+click selects a range, Ctrl+click a single card.",
-			group: "download",
-			pages: [
-				"creator",
-				"posts",
-				"tag"
-			],
-			requires: ["download.creator"],
-			mount(ctx) {
-				decorate();
-				document.addEventListener("click", onCardClick, true);
-				const onKey = (event) => {
-					if (event.key === "Escape" && selected.size) clear();
-				};
-				window.addEventListener("keydown", onKey);
-				const onVisible = () => !document.hidden && decorate();
-				document.addEventListener("visibilitychange", onVisible);
-				ctx.onCleanup(() => {
-					document.removeEventListener("click", onCardClick, true);
-					document.removeEventListener("visibilitychange", onVisible);
-					window.removeEventListener("keydown", onKey);
-					clear();
-					for (const card of cards()) {
-						card.querySelector(":scope > .pfd-card-check")?.remove();
-						delete card.dataset.pfdCard;
-						delete card.dataset.pfdSelected;
-					}
-				});
-			},
-			update() {
-				decorate();
-			}
-		},
+		selectionModule,
 		downloadTagModule,
 		downloadSupportingModule,
 		downloadFollowingModule,
@@ -7448,7 +8830,39 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		resumeModule,
 		limitsModule,
 		fanCardModule,
-		notifyModule
+		notifyModule,
+		{
+			id: ID,
+			name: "Site theme",
+			description: "Recolours Fanbox: dark and light palettes, accent colour, backdrops, extra CSS. Exports to Stylus.",
+			group: "interface",
+			section: "interface",
+			pages: "any",
+			defaultEnabled: false,
+			settings: SETTINGS,
+			settingsExtra,
+			setup() {
+				getPlatform().storage.get(IMAGE_KEY).then((data) => {
+					imageData = data ?? "";
+					if (imageData && styleEl && get("backdropImage").startsWith(FILE_PREFIX)) apply();
+				});
+			},
+			mount(ctx) {
+				apply();
+				for (const s of SETTINGS) ctx.onCleanup(ctx.settings.onChange(s.key, () => apply()));
+				const onScheme = () => apply();
+				darkQuery?.addEventListener("change", onScheme);
+				document.addEventListener("visibilitychange", rescan);
+				ctx.onCleanup(() => {
+					darkQuery?.removeEventListener("change", onScheme);
+					document.removeEventListener("visibilitychange", rescan);
+					remove();
+				});
+			},
+			update() {
+				rescan();
+			}
+		}
 	];
 	function registerAllModules() {
 		for (const module of MODULES) registerModule(module);
@@ -7543,13 +8957,21 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 	}
 	function gmDownload(request, url) {
 		return new Promise((resolve) => {
+			let bytes;
 			const control = _GM_download({
 				url,
 				name: folders ? request.filename : request.filename.replace(/\//g, " - "),
 				saveAs: false,
 				conflictAction: request.conflict,
 				headers: { Referer: REFERER },
-				onload: () => resolve({ ok: true }),
+				onprogress: (event) => {
+					const size = Number(event?.total || event?.loaded || 0);
+					if (size > 0) bytes = size;
+				},
+				onload: () => resolve({
+					ok: true,
+					bytes
+				}),
 				onerror: (event) => {
 					const error = String(event?.error ?? "download failed");
 					resolve({
