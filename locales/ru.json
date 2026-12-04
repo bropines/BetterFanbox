@@ -493,6 +493,9 @@
     "mod.download.setting.conflict.option.overwrite.hint": "photo.png заменится новым файлом.",
     "mod.download.setting.conflict.option.prompt.hint": "Браузер спросит, куда сохранить каждый такой файл.",
     "mod.site.theme.setting.when.option.always.hint": "Fanbox в теме и днём, и ночью.",
-    "mod.site.theme.setting.when.option.system.hint": "Тема только пока в системе тёмный режим; в светлом Fanbox выглядит как обычно."
+    "mod.site.theme.setting.when.option.system.hint": "Тема только пока в системе тёмный режим; в светлом Fanbox выглядит как обычно.",
+    "color.shade": "Насыщенность и яркость",
+    "color.hue": "Оттенок",
+    "color.pick": "Взять цвет с экрана"
   }
 }

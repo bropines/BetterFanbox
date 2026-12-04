@@ -272,6 +272,9 @@ export const en = {
   'preview.files': "files",
   'preview.support': "Support",
   'preview.link': "A link",
+  'color.shade': "Saturation and brightness",
+  'color.hue': "Hue",
+  'color.pick': "Pick a colour from the screen",
 } as const;
 
 export type UiKey = keyof typeof en;

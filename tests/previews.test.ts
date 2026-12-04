@@ -36,3 +36,18 @@ describe('setting previews', () => {
     expect(panelPreview().querySelector('.pfd-lookpv__dock')).not.toBeNull();
   });
 });
+
+describe('colour picker maths', async () => {
+  const { hexToHsv, hsvToHex, normalizeHex } = await import('../src/ui/colorPicker');
+  it('normalizes hex', () => {
+    expect(normalizeHex('#ABC')).toBe('#aabbcc');
+    expect(normalizeHex('ff6f91')).toBe('#ff6f91');
+    expect(normalizeHex('#12345')).toBeNull();
+    expect(normalizeHex('red')).toBeNull();
+  });
+  it('round-trips through HSV', () => {
+    for (const hex of ['#ff6f91', '#000000', '#ffffff', '#0096fa', '#22c55e', '#7f7f7f', '#b5651d']) expect(hsvToHex(hexToHsv(hex))).toBe(hex);
+    expect(hexToHsv('#ff0000')).toEqual({ h: 0, s: 1, v: 1 });
+    expect(hsvToHex({ h: 120, s: 1, v: 1 })).toBe('#00ff00');
+  });
+});

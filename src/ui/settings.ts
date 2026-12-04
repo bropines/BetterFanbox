@@ -22,6 +22,12 @@ const GROUPS: ModuleGroup[] = ['core', 'download', 'content', 'tools', 'interfac
 
 const modName = (m: PfdModule) => tx(`mod.${m.id}.name`, m.name);
 const modDesc = (m: PfdModule) => (m.description ? tx(`mod.${m.id}.description`, m.description) : '');
+import { colorPicker } from './colorPicker';
+import { ACCENTS, PRESETS } from '../services/siteTheme';
+
+/** Ready colours in the picker: the accents, then the palette backgrounds and cards. */
+const COLOR_SWATCHES = [...Object.values(ACCENTS), '#ff6f91', ...PRESETS.flatMap((p) => [p.accent, p.bg, p.surface]), '#ffffff', '#000000'];
+
 const setLabel = (m: PfdModule, s: SettingDef) => tx(`mod.${m.id}.setting.${s.key}`, s.label);
 const setHint = (m: PfdModule, s: SettingDef) => (s.hint ? tx(`mod.${m.id}.setting.${s.key}.hint`, s.hint) : '');
 
@@ -73,14 +79,15 @@ function control(m: PfdModule, s: SettingDef, rerender: () => void): HTMLElement
         ariaLabel: setLabel(m, s),
         onChange: (v) => set(v.split(/[\n,]/).map((x) => x.trim()).filter(Boolean)),
       });
-    case 'color': {
-      const node = input({ value: String(value), ariaLabel: setLabel(m, s), onChange: (v) => set(v) });
-      node.type = 'color';
-      node.classList.add('pfd-set__color');
-      // Live while dragging in the picker
-      node.addEventListener('input', () => setModuleSetting(m.id, s.key, node.value));
-      return node;
-    }
+    case 'color':
+      return colorPicker({
+        value: String(value),
+        ariaLabel: setLabel(m, s),
+        swatches: COLOR_SWATCHES,
+        // Live while picking; the list redraws once, when the picker closes
+        onInput: (hex) => setModuleSetting(m.id, s.key, hex),
+        onChange: (hex) => set(hex),
+      });
     case 'code': {
       const node = textarea({
         value: String(value),
