@@ -50,10 +50,13 @@ dist/userscript/  committed, so the userscript can update from raw.githubusercon
 
 ## Versions
 
-The version lives only in `package.json` (userscript `@version`, extension manifest and `__PFD_VERSION__`
-come from it). Bump it with every push that changes `dist/userscript`, or Tampermonkey and friends never
-update: patch (6.1.0 → 6.1.1) for fixes, minor (6.1.x → 6.2.0) for features. Plain numbers only: the
-Chrome manifest refuses `-beta` suffixes. Add the changes under a matching heading in CHANGELOG.md.
+`scripts/version.mjs` makes the version for every build: MAJOR.MINOR from `package.json`, PATCH = commits
+since the `version` line in `package.json` last changed, plus one when the sources (not `dist`) have
+uncommitted changes. So each pushed build is higher than the last and userscript managers update, with no
+manual bumps. For a feature release raise MINOR by hand (`6.1.0` → `6.2.0`): PATCH starts again from 0.
+`node scripts/version.mjs` prints the current one. Build right before committing, so `dist` carries the
+number of that commit. Plain numbers only (the Chrome manifest refuses suffixes). Note the changes under
+a matching heading in CHANGELOG.md.
 
 ## Gate
 

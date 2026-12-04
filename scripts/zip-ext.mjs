@@ -5,7 +5,8 @@ import { zipSync } from 'fflate';
 
 const root = new URL('..', import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1');
 const dir = join(root, 'dist', 'extension');
-const { version } = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
+// The version the extension was built with (scripts/version.mjs)
+const { version } = JSON.parse(readFileSync(join(root, 'dist', 'extension', 'manifest.json'), 'utf8'));
 
 const files = {};
 const walk = (path) => {

@@ -3,10 +3,11 @@
 // and an IIFE background works both as a Chrome service worker and as Firefox background scripts.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { build } from 'vite';
+import { resolveVersion } from './version.mjs';
 
 const root = new URL('..', import.meta.url);
 const out = new URL('dist/extension/', root);
-const { version } = JSON.parse(readFileSync(new URL('package.json', root), 'utf8'));
+const version = resolveVersion();
 const REPO = 'https://github.com/bropines/BetterFanbox';
 
 rmSync(out, { recursive: true, force: true });

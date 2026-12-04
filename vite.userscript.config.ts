@@ -1,8 +1,10 @@
-import { readFileSync } from 'node:fs';
 import { defineConfig } from 'vite';
 import monkey from 'vite-plugin-monkey';
 
-const { version } = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
+import { resolveVersion } from './scripts/version.mjs';
+
+// MAJOR.MINOR from package.json, PATCH from the commit count (scripts/version.mjs)
+const version = resolveVersion();
 const REPO = 'https://github.com/bropines/BetterFanbox';
 const RAW = `${REPO}/raw/complex-rework/dist/userscript`;
 

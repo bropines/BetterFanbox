@@ -22,6 +22,10 @@ The history of the original extension (versions up to 5.x) is in [CHANGELOG-lega
 - The page froze when the language was changed while the panel or settings were open.
 - Task buttons no longer get cut off in a narrow panel.
 
+### Build
+
+- The last version number counts commits by itself (scripts/version.mjs), so every pushed build updates in userscript managers.
+
 ## 6.0.0: the rework, renamed BetterFanbox
 
 A new codebase; settings and history of 5.x are not migrated automatically, but the old history
