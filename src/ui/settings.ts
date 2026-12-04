@@ -10,7 +10,7 @@ import {
 } from '../core/registry';
 import { exportSettings, replaceSettings } from '../core/settings';
 import type { ModuleGroup, PfdModule, SectionId, SettingDef, SettingValue } from '../core/types';
-import { formatNumber, t, tx } from '../i18n';
+import { formatNumber, onLanguageChange, t, tx } from '../i18n';
 import { getPlatform } from '../platform';
 import { clearHistory, exportHistory, historyStats, importHistory, loadHistory } from '../services/history';
 import { buildFileName, TOKENS } from '../services/naming';
@@ -430,7 +430,12 @@ export function openSettings(tab: string = 'general'): void {
     description: t('settings.description'),
     className: 'pfd-settings-dialog',
     content: [el('div', { className: 'pfd-settings' }, [el('div', { className: 'pfd-settings__search' }, [kitIcon('search'), search]), holder])],
-    onClose: () => (openDialog = null),
+    onClose: () => {
+      offLanguage();
+      openDialog = null;
+    },
   });
+  // A new language: open the dialog again, on the same tab, in that language
+  const offLanguage = onLanguageChange(() => openSettings(currentTab));
   openDialog.open();
 }

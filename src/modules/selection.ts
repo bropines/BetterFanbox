@@ -1,6 +1,8 @@
 import type { PfdModule } from '../core/types';
-import { t } from '../i18n';
-import { portal } from '../ui/kit';
+import { onLanguageChange, t } from '../i18n';
+import { defaultMode } from '../app/jobs';
+import type { DownloadMode } from '../services/job';
+import { button, portal, tooltip } from '../ui/kit';
 import { icon } from '../ui/icons';
 import { popIn, rollNumber } from '../ui/motion';
 import { actionButton } from '../ui/widgets';
@@ -113,18 +115,20 @@ function renderBar(): void {
   }
   if (!bar) {
     const count = el('span', { className: 'pfd-selbar__count' });
-    const go = actionButton({
-      label: t('select.download'),
-      icon: 'download',
-      onClick: async () => {
-        const ids = [...selected];
-        const ok = await runSource({ kind: 'posts', postIds: ids }, t('label.selection', { count: ids.length }), false);
-        if (ok) clear();
-      },
+    const start = async (mode?: DownloadMode) => {
+      const ids = [...selected];
+      const ok = await runSource({ kind: 'posts', postIds: ids }, t('label.selection', { count: ids.length }), false, mode);
+      if (ok) clear();
+    };
+    const go = actionButton({ label: t('select.download'), icon: defaultMode() === 'zip' ? 'archive' : 'download', onClick: () => start() });
+    const other = defaultMode() === 'zip' ? (['files', 'folders', t('action.asFiles')] as const) : (['zip', 'archive', t('action.asZip')] as const);
+    const alt = tooltip(button({ icon: other[1], variant: 'ghost', size: 'icon', ariaLabel: other[2], onClick: () => void start(other[0]) }), { text: other[2] });
+    const list = tooltip(button({ icon: 'list', variant: 'ghost', size: 'icon', ariaLabel: t('action.collect'), onClick: () => void start('collect') }), {
+      text: t('action.collect'),
     });
     const all = actionButton({ label: t('select.all'), icon: 'check', variant: 'outline', onClick: () => selectAll() });
     const cancel = actionButton({ label: t('select.clear'), icon: 'x', variant: 'outline', onClick: () => clear() });
-    bar = el('div', { className: 'pfd-selbar' }, [count, all, cancel, go]);
+    bar = el('div', { className: 'pfd-selbar' }, [count, all, cancel, alt, list, go]);
     bar.count = count;
     bar.setAttribute('role', 'toolbar');
     portal(bar);
@@ -161,7 +165,14 @@ export const selectionModule: PfdModule = {
     // Hidden tabs have no layout, so cards measure 0x0 there: look again when the tab is shown
     const onVisible = () => !document.hidden && decorate();
     document.addEventListener('visibilitychange', onVisible);
+    const offLanguage = onLanguageChange(() => {
+      for (const card of cards()) card.querySelector(':scope > .pfd-card-check')?.setAttribute('aria-label', t('select.card'));
+      bar?.remove();
+      bar = null;
+      renderBar();
+    });
     ctx.onCleanup(() => {
+      offLanguage();
       document.removeEventListener('click', onCardClick, true);
       document.removeEventListener('visibilitychange', onVisible);
       window.removeEventListener('keydown', onKey);
