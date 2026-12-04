@@ -65,7 +65,8 @@ export function backdropSample(base: PaletteBase, b: Backdrop): HTMLElement {
   const node = el('span', { className: 'pfd-sw pfd-sw-backdrop' });
   setThemeVars(node, base);
   const layers = backdropLayers(b);
-  node.style.background = layers ? `${layers}, ${base.bg}` : base.bg;
+  // Twice: the page tints are faint, a small tile needs them stronger to show the difference
+  node.style.background = layers ? (b.kind === 'image' ? `${layers}, ${base.bg}` : `${layers}, ${layers}, ${base.bg}`) : base.bg;
   if (!layers && b.kind === 'image') node.append(kitIcon('image'));
   return node;
 }
@@ -84,7 +85,7 @@ export function panelPreview(): HTMLElement {
   ]);
   for (const b of panel.querySelectorAll('button')) b.tabIndex = -1;
   const dock = el('span', { className: 'pfd-lookpv__dock' }, [kitIcon('download')]);
-  const node = el('div', { className: 'pfd-preview pfd-lookpv' }, [panel, dock]);
+  const node = el('div', { className: 'pfd-mock pfd-lookpv' }, [panel, dock]);
   node.setAttribute('aria-hidden', 'true');
   return node;
 }
@@ -92,7 +93,7 @@ export function panelPreview(): HTMLElement {
 /** A mock-up of a Fanbox page with the site theme: the header, a post card, a button. */
 export function sitePreview(base: PaletteBase, b: Backdrop, surfaceOpacity: number): HTMLElement {
   const layers = backdropLayers(b);
-  const page = el('div', { className: 'pfd-preview pfd-sitepv' });
+  const page = el('div', { className: 'pfd-mock pfd-sitepv' });
   setThemeVars(page, base, { backdrop: !!layers, surfaceOpacity });
   const back = el('div', { className: 'pfd-sitepv__back' });
   back.style.background = layers ? `${layers}, ${base.bg}` : base.bg;
@@ -124,5 +125,5 @@ export function sitePreview(base: PaletteBase, b: Backdrop, surfaceOpacity: numb
 
 /** A captioned block for the end of a module's settings. */
 export function previewBlock(content: HTMLElement): HTMLElement {
-  return el('div', { className: 'pfd-set pfd-set--stack' }, [el('div', { className: 'pfd-preview__caption' }, [t('preview.title')]), content]);
+  return el('div', { className: 'pfd-set pfd-set--stack' }, [el('div', { className: 'pfd-mock__caption' }, [t('preview.title')]), content]);
 }

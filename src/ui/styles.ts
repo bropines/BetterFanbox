@@ -154,7 +154,7 @@ export const appStyles = String.raw`
 .pfd-sw-text { font-size: 18px; color: var(--pfd-muted-foreground); }
 
 /* ---- live previews ---- */
-.pfd-preview { border: 1px solid var(--pfd-border); border-radius: calc(var(--pfd-radius) + 4px); overflow: hidden; }
+.pfd-mock { border: 1px solid var(--pfd-border); border-radius: calc(var(--pfd-radius) + 4px); overflow: hidden; }
 .pfd-sw-dot--none { background: transparent; border: 1.5px dashed var(--pfd-muted-foreground); box-shadow: none; }
 .pfd-sw-corner { display: block; width: 26px; height: 26px; background: var(--pfd-primary); opacity: .85; }
 .pfd-sw-dock { display: grid; place-items: center; border-radius: 999px; background: var(--pfd-primary); color: var(--pfd-primary-foreground); box-shadow: 0 3px 8px -2px rgba(0,0,0,.4); }
@@ -165,7 +165,7 @@ export const appStyles = String.raw`
 .pfd-sw-backdrop { display: grid; place-items: center; color: var(--pfd-t-text); }
 .pfd-sw-backdrop .pfd-ui-icon { width: 18px; height: 18px; opacity: .7; }
 
-.pfd-lookpv { position: relative; height: 168px; padding: 12px; background: repeating-linear-gradient(45deg, var(--pfd-muted) 0 10px, transparent 10px 20px); }
+.pfd-lookpv { position: relative; min-height: 168px; padding: 12px; background: repeating-linear-gradient(45deg, var(--pfd-muted) 0 10px, transparent 10px 20px); }
 .pfd-lookpv__panel { width: min(250px, 72%); display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; background: var(--pfd-card); color: var(--pfd-card-foreground);
   border: 1px solid var(--pfd-border); border-radius: calc(var(--pfd-radius) + 4px); box-shadow: 0 10px 30px -10px rgba(0,0,0,.45); font-size: 12px; }
 .pfd-lookpv__head { display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
@@ -176,7 +176,7 @@ export const appStyles = String.raw`
   border: 1px solid var(--pfd-border); background: var(--pfd-dock-bg, var(--pfd-primary)); color: var(--pfd-dock-fg, var(--pfd-primary-foreground)); box-shadow: 0 8px 24px -6px rgba(0,0,0,.45); }
 .pfd-lookpv__dock .pfd-ui-icon { width: calc(var(--pfd-dock-size, 52px) * .42); height: calc(var(--pfd-dock-size, 52px) * .42); }
 
-.pfd-sitepv { position: relative; isolation: isolate; height: 190px; padding: 0 12px 12px; color: var(--pfd-t-text); font-size: 12px; background: var(--pfd-t-bg); }
+.pfd-sitepv { position: relative; isolation: isolate; overflow: hidden; padding: 0 12px 12px; color: var(--pfd-t-text); font-size: 12px; background: var(--pfd-t-bg); }
 .pfd-sitepv__back { position: absolute; inset: 0; z-index: -1; }
 .pfd-sitepv__bar { display: flex; align-items: center; gap: 8px; height: 30px; margin: 0 -12px 10px; padding: 0 12px; background: var(--pfd-t-surface); border-bottom: 1px solid var(--pfd-t-border); }
 .pfd-sitepv__logo { width: 16px; height: 16px; border-radius: 4px; background: var(--pfd-t-accent); }
@@ -190,7 +190,7 @@ export const appStyles = String.raw`
 .pfd-sitepv__actions { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
 .pfd-sitepv__btn { padding: 3px 10px; border-radius: 999px; background: var(--pfd-t-accent); color: var(--pfd-t-accent-text); font-weight: 600; font-size: 11px; }
 .pfd-sitepv__link { color: var(--pfd-t-accent); text-decoration: underline; font-size: 11px; }
-.pfd-preview__caption { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--pfd-muted-foreground); margin-bottom: 6px; }
+.pfd-mock__caption { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--pfd-muted-foreground); margin-bottom: 6px; }
 .pfd-set__label { font-size: 13px; font-weight: 500; }
 .pfd-set__hint { font-size: 12px; color: var(--pfd-muted-foreground); line-height: 1.45; grid-column: 1 / -1; }
 .pfd-set__control { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }

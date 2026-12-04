@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            BetterFanbox
 // @namespace       https://github.com/bropines/BetterFanbox
-// @version         6.1.3
+// @version         6.1.4
 // @author          bropines (rework), xuejianxianzun (original)
 // @description     pixivFANBOX, better: download posts, images and files (one post, a creator, supported creators, a tag) as an archive or folders; site themes.
 // @description:ru  pixivFANBOX, только лучше: скачивание постов, картинок и файлов (пост, автор, поддерживаемые, тег) архивом или по папкам; темы сайта.
@@ -3724,7 +3724,7 @@ ${css}
 		const node = el("span", { className: "pfd-sw pfd-sw-backdrop" });
 		setThemeVars(node, base);
 		const layers = backdropLayers(b);
-		node.style.background = layers ? `${layers}, ${base.bg}` : base.bg;
+		node.style.background = layers ? b.kind === "image" ? `${layers}, ${base.bg}` : `${layers}, ${layers}, ${base.bg}` : base.bg;
 		if (!layers && b.kind === "image") node.append(kitIcon("image"));
 		return node;
 	}
@@ -3748,13 +3748,13 @@ ${css}
 			})])
 		]);
 		for (const b of panel.querySelectorAll("button")) b.tabIndex = -1;
-		const node = el("div", { className: "pfd-preview pfd-lookpv" }, [panel, el("span", { className: "pfd-lookpv__dock" }, [kitIcon("download")])]);
+		const node = el("div", { className: "pfd-mock pfd-lookpv" }, [panel, el("span", { className: "pfd-lookpv__dock" }, [kitIcon("download")])]);
 		node.setAttribute("aria-hidden", "true");
 		return node;
 	}
 	function sitePreview(base, b, surfaceOpacity) {
 		const layers = backdropLayers(b);
-		const page = el("div", { className: "pfd-preview pfd-sitepv" });
+		const page = el("div", { className: "pfd-mock pfd-sitepv" });
 		setThemeVars(page, base, {
 			backdrop: !!layers,
 			surfaceOpacity
@@ -3784,7 +3784,7 @@ ${css}
 		return page;
 	}
 	function previewBlock(content) {
-		return el("div", { className: "pfd-set pfd-set--stack" }, [el("div", { className: "pfd-preview__caption" }, [t("preview.title")]), content]);
+		return el("div", { className: "pfd-set pfd-set--stack" }, [el("div", { className: "pfd-mock__caption" }, [t("preview.title")]), content]);
 	}
 	var Emitter = class {
 		handlers = new Map();
@@ -6985,7 +6985,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			el("div", {}, [
 				el("b", {}, ["BetterFanbox "]),
 				badge({
-					text: "6.1.3",
+					text: "6.1.4",
 					variant: "secondary"
 				}),
 				" ",
@@ -7573,7 +7573,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 .pfd-sw-text { font-size: 18px; color: var(--pfd-muted-foreground); }
 
 /* ---- live previews ---- */
-.pfd-preview { border: 1px solid var(--pfd-border); border-radius: calc(var(--pfd-radius) + 4px); overflow: hidden; }
+.pfd-mock { border: 1px solid var(--pfd-border); border-radius: calc(var(--pfd-radius) + 4px); overflow: hidden; }
 .pfd-sw-dot--none { background: transparent; border: 1.5px dashed var(--pfd-muted-foreground); box-shadow: none; }
 .pfd-sw-corner { display: block; width: 26px; height: 26px; background: var(--pfd-primary); opacity: .85; }
 .pfd-sw-dock { display: grid; place-items: center; border-radius: 999px; background: var(--pfd-primary); color: var(--pfd-primary-foreground); box-shadow: 0 3px 8px -2px rgba(0,0,0,.4); }
@@ -7584,7 +7584,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 .pfd-sw-backdrop { display: grid; place-items: center; color: var(--pfd-t-text); }
 .pfd-sw-backdrop .pfd-ui-icon { width: 18px; height: 18px; opacity: .7; }
 
-.pfd-lookpv { position: relative; height: 168px; padding: 12px; background: repeating-linear-gradient(45deg, var(--pfd-muted) 0 10px, transparent 10px 20px); }
+.pfd-lookpv { position: relative; min-height: 168px; padding: 12px; background: repeating-linear-gradient(45deg, var(--pfd-muted) 0 10px, transparent 10px 20px); }
 .pfd-lookpv__panel { width: min(250px, 72%); display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; background: var(--pfd-card); color: var(--pfd-card-foreground);
   border: 1px solid var(--pfd-border); border-radius: calc(var(--pfd-radius) + 4px); box-shadow: 0 10px 30px -10px rgba(0,0,0,.45); font-size: 12px; }
 .pfd-lookpv__head { display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
@@ -7595,7 +7595,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
   border: 1px solid var(--pfd-border); background: var(--pfd-dock-bg, var(--pfd-primary)); color: var(--pfd-dock-fg, var(--pfd-primary-foreground)); box-shadow: 0 8px 24px -6px rgba(0,0,0,.45); }
 .pfd-lookpv__dock .pfd-ui-icon { width: calc(var(--pfd-dock-size, 52px) * .42); height: calc(var(--pfd-dock-size, 52px) * .42); }
 
-.pfd-sitepv { position: relative; isolation: isolate; height: 190px; padding: 0 12px 12px; color: var(--pfd-t-text); font-size: 12px; background: var(--pfd-t-bg); }
+.pfd-sitepv { position: relative; isolation: isolate; overflow: hidden; padding: 0 12px 12px; color: var(--pfd-t-text); font-size: 12px; background: var(--pfd-t-bg); }
 .pfd-sitepv__back { position: absolute; inset: 0; z-index: -1; }
 .pfd-sitepv__bar { display: flex; align-items: center; gap: 8px; height: 30px; margin: 0 -12px 10px; padding: 0 12px; background: var(--pfd-t-surface); border-bottom: 1px solid var(--pfd-t-border); }
 .pfd-sitepv__logo { width: 16px; height: 16px; border-radius: 4px; background: var(--pfd-t-accent); }
@@ -7609,7 +7609,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 .pfd-sitepv__actions { display: flex; align-items: center; gap: 10px; margin-top: 2px; }
 .pfd-sitepv__btn { padding: 3px 10px; border-radius: 999px; background: var(--pfd-t-accent); color: var(--pfd-t-accent-text); font-weight: 600; font-size: 11px; }
 .pfd-sitepv__link { color: var(--pfd-t-accent); text-decoration: underline; font-size: 11px; }
-.pfd-preview__caption { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--pfd-muted-foreground); margin-bottom: 6px; }
+.pfd-mock__caption { font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--pfd-muted-foreground); margin-bottom: 6px; }
 .pfd-set__label { font-size: 13px; font-weight: 500; }
 .pfd-set__hint { font-size: 12px; color: var(--pfd-muted-foreground); line-height: 1.45; grid-column: 1 / -1; }
 .pfd-set__control { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
@@ -10513,8 +10513,8 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			setup() {
 				const storage = getPlatform().storage;
 				storage.get(SEEN_KEY).then((seen) => {
-					if (seen === "6.1.3") return;
-					storage.set(SEEN_KEY, "6.1.3");
+					if (seen === "6.1.4") return;
+					storage.set(SEEN_KEY, "6.1.4");
 					if (!seen) toast({
 						title: t("welcome.title"),
 						description: t("welcome.text"),
@@ -10525,7 +10525,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 						}
 					});
 					else toast({
-						title: t("welcome.updated", { version: "6.1.3" }),
+						title: t("welcome.updated", { version: "6.1.4" }),
 						duration: 1e4,
 						link: {
 							label: t("welcome.whatsNew"),
