@@ -13,7 +13,7 @@
 import { PRESETS, isDarkPalette, type PaletteBase } from './siteTheme';
 
 /** Raise when the generated style changes, so style managers offer the update. */
-export const PRELOAD_STYLE_REVISION = 1;
+export const PRELOAD_STYLE_REVISION = 2;
 export const PRELOAD_STYLE_URL = 'https://raw.githubusercontent.com/bropines/BetterFanbox/complex-rework/extras/pfd-preload.user.css';
 export const STYLUS_URL = 'https://github.com/openstyles/stylus#readme';
 /** Set on <html> once the script has applied (or decided against) the site theme. */
@@ -37,6 +37,13 @@ export function installedPreload(doc: Document = document): PreloadState {
   };
 }
 
+const CUSTOM_LABEL = 'Custom colours';
+
+/** How a palette is called in the style's options in Stylus (they are in English). */
+export function preloadOptionLabel(id: string): string {
+  return id === 'custom' ? CUSTOM_LABEL : (PRESETS.find((p) => p.id === id)?.label ?? id);
+}
+
 /** The declarations one palette option puts on <html>. */
 function paletteDeclarations(id: string, p: PaletteBase): string {
   return `--pfd-preload-palette:${id};--pfd-pre-bg:${p.bg};--pfd-pre-surface:${p.surface};--pfd-pre-text:${p.text};color-scheme:${isDarkPalette(p) ? 'dark' : 'light'}`;
@@ -47,7 +54,7 @@ export function preloadUserCss(): string {
   const fallback = PRESETS[0]!;
   const options = [
     ...PRESETS.map((p, i) => [`${p.label}${i === 0 ? '*' : ''}`, paletteDeclarations(p.id, p)]),
-    ['Custom colours (below)', '--pfd-preload-palette:custom'],
+    [CUSTOM_LABEL, '--pfd-preload-palette:custom'],
   ];
   const select = `{\n${options.map(([label, value]) => `  ${JSON.stringify(label)}: ${JSON.stringify(value)}`).join(',\n')}\n}`;
   const pending = `html:not([${READY_ATTR}])`;
@@ -57,16 +64,16 @@ export function preloadUserCss(): string {
 @version      ${PRELOAD_STYLE_REVISION}.0.0
 @homepageURL  https://github.com/bropines/BetterFanbox
 @updateURL    ${PRELOAD_STYLE_URL}
-@description  Paints Fanbox in your BetterFanbox site theme palette from the first frame, until the userscript applies the full theme. Style managers (Stylus, AdGuard) apply this before userscript managers inject scripts. Pick the same palette as in BetterFanbox.
+@description  Removes the white flash while Fanbox loads, before BetterFanbox turns its theme on. In the options (gear icon) pick the same palette as in BetterFanbox.
 @author       bropines
 @license      GPL-3.0-or-later
 @preprocessor uso
-@var select   palette "Palette (the same as in BetterFanbox)" ${select}
-@var select   when "When" {"Always*": "all", "When the system is dark": "(prefers-color-scheme: dark)"}
-@var checkbox cloak "Hide the page until the theme is ready (2 s at most)" 1
-@var color    customBg "Custom: page background" ${fallback.bg}
-@var color    customSurface "Custom: cards" ${fallback.surface}
-@var color    customText "Custom: text" ${fallback.text}
+@var select   palette "Palette: the same as in BetterFanbox" ${select}
+@var select   when "Works" {"Always*": "all", "Only when the system is dark": "(prefers-color-scheme: dark)"}
+@var checkbox cloak "Hide the page while it loads (2 s at most)" 1
+@var color    customBg "Custom colours: background" ${fallback.bg}
+@var color    customSurface "Custom colours: cards" ${fallback.surface}
+@var color    customText "Custom colours: text" ${fallback.text}
 ==/UserStyle== */
 
 /* Generated from src/services/preloadStyle.ts (npm run preload-style): edit that, not this file. */

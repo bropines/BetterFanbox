@@ -143,6 +143,10 @@ export const appStyles = String.raw`
 .pfd-set { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: center; padding: 10px 2px; border-bottom: 1px solid var(--pfd-border); }
 .pfd-set:last-child { border-bottom: 0; }
 .pfd-set--stack { grid-template-columns: 1fr; }
+.pfd-preload-steps { grid-column: 1 / -1; font-size: 12.5px; line-height: 1.5; color: var(--pfd-foreground); }
+.pfd-preload-steps ol { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+.pfd-preload-steps p { margin: 0; }
+.pfd-preload-steps b { font-weight: 600; }
 .pfd-set__example { grid-column: 1 / -1; font-size: 12px; line-height: 1.45; color: var(--pfd-foreground); opacity: .78; padding: 6px 8px; border-radius: var(--pfd-radius);
   background: var(--pfd-muted); font-variant-numeric: tabular-nums; }
 
