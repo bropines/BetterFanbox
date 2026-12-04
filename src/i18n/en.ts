@@ -251,7 +251,7 @@ export const en = {
   'listed.count': '{picked} of {total} posts · {files} files',
   'listed.files': '{count, plural, one{# file} other{# files}}',
   'listed.save': 'Save the list (JSON)',
-  'panel.dragHint': "Drag to move the panel; double-click to put it back",
+  'panel.dragHint': "Drag to move the panel together with the button; double-click puts both back in the corner",
   'job.listedPosts': "{count, plural, one{# post listed} other{# posts listed}}",
   'job.scanPosts': "Reading posts: {read} of {total}",
   'job.scanPages': "Reading the list: page {page} of {total}",

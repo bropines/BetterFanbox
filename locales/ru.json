@@ -403,7 +403,7 @@
     "mod.scope.setting.idTo.hint": "0: без ограничения.",
     "mod.scope.setting.count": "Сколько",
     "mod.scope.setting.count.hint": "Для подписок считается у каждого автора.",
-    "panel.dragHint": "Перетащите, чтобы сдвинуть панель; двойной щелчок вернёт её на место",
+    "panel.dragHint": "Перетащите, чтобы сдвинуть панель вместе с кнопкой; двойной щелчок вернёт обе в угол",
     "job.listedPosts": "{count, plural, one{В списке # пост} few{В списке # поста} many{В списке # постов} other{В списке # поста}}",
     "job.scanPosts": "Чтение постов: {read} из {total}",
     "job.scanPages": "Чтение списка: страница {page} из {total}",

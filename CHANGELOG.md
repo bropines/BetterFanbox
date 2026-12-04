@@ -19,13 +19,16 @@ The history of the original extension (versions up to 5.x) is in [CHANGELOG-lega
 - Settings show what they change: colour, size, corner and position choices are tiles with a sample;
   options like "Save as" or "When a file already exists" show an example for the chosen one; the
   Interface tab has a live mock-up of the panel and button, the site theme a mini Fanbox page.
-- The download button can be dragged too; picking a corner in the settings puts it back.
+- The download button can be dragged too, and the panel follows it: it opens next to the button and moves
+  with it; dragging the panel by its header takes the button along. Picking a corner in the settings or
+  double-clicking the panel header puts both back.
 
 ### Fixed
 
 - The page froze when the language was changed while the panel or settings were open.
 - Task buttons no longer get cut off in a narrow panel.
 - Dragging the download button quickly no longer loses it when the pointer leaves the button.
+- The dragged button keeps its place after a page reload.
 
 ### Build
 
