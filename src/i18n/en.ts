@@ -7,7 +7,7 @@ export const en = {
   'common.notifications': 'Notifications',
 
   'dock.label': 'BetterFanbox',
-  'dock.title': 'BetterFanbox (Alt+X)',
+  'dock.title': 'BetterFanbox (Alt+X). Drag to move',
 
   'panel.context.post': 'Post {id} by {creator}',
   'panel.context.creator': 'Creator {creator}',

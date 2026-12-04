@@ -38,7 +38,7 @@ let appliedVars: string[] = [];
  * variables, which win over the built-in light and dark tokens.
  */
 function applyAppearance(): void {
-  const g = <T>(key: string) => getModuleSetting('core', key) as T;
+  const g = <T>(key: string) => getModuleSetting(LOOK, key) as T;
   const theme = g<string>('theme');
   let palette: PaletteBase | null = null;
   if (theme === 'site') palette = getSitePalette();
@@ -81,12 +81,24 @@ export function applyKitTheme(): void {
   applyAppearance();
 }
 
+const LOOK = 'look';
 const APPEARANCE_KEYS = ['theme', 'accent', 'radius', 'dockSize', 'dockColor', 'dockCustom'];
+/** Settings that lived in the General module before 6.1.2. */
+const MOVED_KEYS = [...APPEARANCE_KEYS, 'motion', 'dockSide', 'panelPos'];
+
+function moveOldLookSettings(): void {
+  for (const key of MOVED_KEYS) {
+    const old = readRaw(`mod.core.${key}`);
+    if (old === undefined) continue;
+    if (readRaw(`mod.${LOOK}.${key}`) === undefined) writeRaw(`mod.${LOOK}.${key}`, old);
+    writeRaw(`mod.core.${key}`, undefined);
+  }
+}
 
 export const coreModule: PfdModule = {
   id: 'core',
   name: 'General',
-  description: 'Language, look and placement of the download button.',
+  description: 'Language and advanced settings. The look of the panel is under Interface.',
   group: 'core',
   section: 'general',
   pages: 'any',
@@ -99,11 +111,33 @@ export const coreModule: PfdModule = {
       label: 'Language',
       options: [{ value: 'auto', label: 'Auto (browser language)' }, ...LANGUAGES.map((l) => ({ value: l.code, label: l.name }))],
     },
+    { key: 'showAdvanced', type: 'boolean', default: false, label: 'Show advanced settings' },
+  ],
+  setup(ctx) {
+    void LANG_SETTING; // the language lives at mod.core.lang, read by i18n before modules start
+    moveOldLookSettings();
+    applyAppearance();
+    setMotionPreference(getModuleSetting<'auto' | 'on' | 'off'>(LOOK, 'motion'));
+    ctx.settings.onChange('lang', () => reloadLanguage());
+    mountUi();
+  },
+};
+
+/** How the panel and the download button look and where they sit. */
+export const lookModule: PfdModule = {
+  id: LOOK,
+  name: 'Panel and button',
+  description: 'Theme, colours and corners of the panel; size, colour and place of the download button.',
+  group: 'interface',
+  section: 'interface',
+  pages: 'any',
+  locked: true,
+  settings: [
     {
       key: 'theme',
       type: 'select',
       default: 'auto',
-      label: 'Theme',
+      label: 'Panel theme',
       options: [
         { value: 'auto', label: 'Like the system' },
         { value: 'light', label: 'Light' },
@@ -150,6 +184,7 @@ export const coreModule: PfdModule = {
       type: 'select',
       default: 'right',
       label: 'Download button position',
+      hint: 'You can also drag the button and the panel. Choosing a corner here puts both back.',
       options: [
         { value: 'right', label: 'Bottom right' },
         { value: 'left', label: 'Bottom left' },
@@ -179,20 +214,20 @@ export const coreModule: PfdModule = {
       ],
     },
     { key: 'dockCustom', type: 'color', default: '#ff6f91', label: 'Button colour', visibleIf: (get) => get('dockColor') === 'custom' },
-    // Where the panel was dragged to, "x,y" in px; empty: next to the button
+    // Where the panel and the button were dragged to, "x,y" in px; empty: the corner
     { key: 'panelPos', type: 'text', default: '', label: 'Panel position', visibleIf: () => false },
-    { key: 'showAdvanced', type: 'boolean', default: false, label: 'Show advanced settings' },
+    { key: 'dockPos', type: 'text', default: '', label: 'Button position', visibleIf: () => false },
   ],
   setup(ctx) {
-    void LANG_SETTING; // the language lives at mod.core.lang, read by i18n before modules start
-    applyAppearance();
-    setMotionPreference(ctx.settings.get<'auto' | 'on' | 'off'>('motion'));
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyAppearance());
     for (const key of APPEARANCE_KEYS) ctx.settings.onChange(key, () => applyAppearance());
     ctx.settings.onChange('motion', (v) => setMotionPreference(v as 'auto' | 'on' | 'off'));
-    ctx.settings.onChange('lang', () => reloadLanguage());
-    ctx.settings.onChange('dockSide', () => refreshPanel());
-    mountUi();
+    ctx.settings.onChange('dockSide', () => {
+      // A corner chosen here puts the dragged button and panel back
+      ctx.settings.set('dockPos', '');
+      ctx.settings.set('panelPos', '');
+      refreshPanel();
+    });
   },
 };
 

@@ -28,7 +28,7 @@ let panelOpen = false;
 let jobView: JobView | null = null;
 
 function side(): string {
-  return getModuleSetting<string>('core', 'dockSide');
+  return getModuleSetting<string>('look', 'dockSide');
 }
 
 function pageContext(page: PageInfo): string {
@@ -393,7 +393,7 @@ function placePanel(node: HTMLElement, x: number, y: number): void {
 }
 
 function savedPosition(): [number, number] | null {
-  const m = /^(-?\d+),(-?\d+)$/.exec(getModuleSetting<string>('core', 'panelPos') || '');
+  const m = /^(-?\d+),(-?\d+)$/.exec(getModuleSetting<string>('look', 'panelPos') || '');
   return m ? [Number(m[1]), Number(m[2])] : null;
 }
 
@@ -413,7 +413,7 @@ function makeDraggable(node: HTMLElement, handle: HTMLElement): void {
       handle.removeEventListener('pointerup', up);
       handle.removeEventListener('pointercancel', up);
       delete node.dataset.dragging;
-      if ('moved' in node.dataset) setModuleSetting('core', 'panelPos', `${parseInt(node.style.left, 10)},${parseInt(node.style.top, 10)}`);
+      if ('moved' in node.dataset) setModuleSetting('look', 'panelPos', `${parseInt(node.style.left, 10)},${parseInt(node.style.top, 10)}`);
     };
     handle.addEventListener('pointermove', move);
     handle.addEventListener('pointerup', up);
@@ -423,13 +423,77 @@ function makeDraggable(node: HTMLElement, handle: HTMLElement): void {
     if ((event.target as HTMLElement).closest('button')) return;
     node.style.left = node.style.top = node.style.maxHeight = '';
     delete node.dataset.moved;
-    setModuleSetting('core', 'panelPos', '');
+    setModuleSetting('look', 'panelPos', '');
   });
 }
 
 window.addEventListener('resize', () => {
   if (panel && 'moved' in panel.dataset) placePanel(panel, parseInt(panel.style.left, 10), parseInt(panel.style.top, 10));
+  if (dock && 'moved' in dock.dataset) placeDock(parseInt(dock.style.left, 10), parseInt(dock.style.top, 10));
 });
+
+// ---- dragging the button ---------------------------------------------------------------------
+
+function placeDock(x: number, y: number): void {
+  if (!dock) return;
+  const size = dock.offsetWidth || 52;
+  dock.style.left = `${Math.round(Math.min(Math.max(8, x), window.innerWidth - size - 8))}px`;
+  dock.style.top = `${Math.round(Math.min(Math.max(8, y), window.innerHeight - size - 8))}px`;
+  dock.dataset.moved = '';
+}
+
+/** The saved button position, or the corner when there is none. */
+function applyDockPosition(): void {
+  if (!dock) return;
+  const m = /^(-?d+),(-?d+)$/.exec(getModuleSetting<string>('look', 'dockPos') || '');
+  if (m) placeDock(Number(m[1]), Number(m[2]));
+  else {
+    dock.style.left = dock.style.top = '';
+    delete dock.dataset.moved;
+  }
+}
+
+/** A dragged button: open the panel next to it, above when there is room, else below. */
+function placeNearDock(node: HTMLElement): void {
+  if (!dock || !('moved' in dock.dataset)) return;
+  const d = dock.getBoundingClientRect();
+  const p = node.getBoundingClientRect();
+  const x = d.left + d.width / 2 > window.innerWidth / 2 ? d.right - p.width : d.left;
+  const y = d.top - p.height - 12 >= 8 ? d.top - p.height - 12 : d.bottom + 12;
+  placePanel(node, x, y);
+}
+
+let dragged = false;
+
+/** Drag the button anywhere; a short press still opens the panel. */
+function makeDockDraggable(button: HTMLButtonElement): void {
+  button.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0) return;
+    const rect = button.getBoundingClientRect();
+    const startX = event.clientX;
+    const startY = event.clientY;
+    dragged = false;
+    const move = (e: PointerEvent) => {
+      if (!dragged && Math.hypot(e.clientX - startX, e.clientY - startY) < 6) return;
+      if (!dragged) {
+        dragged = true;
+        button.setPointerCapture(e.pointerId);
+        button.dataset.dragging = '';
+      }
+      placeDock(rect.left + e.clientX - startX, rect.top + e.clientY - startY);
+    };
+    const up = () => {
+      button.removeEventListener('pointermove', move);
+      button.removeEventListener('pointerup', up);
+      button.removeEventListener('pointercancel', up);
+      delete button.dataset.dragging;
+      if (dragged) setModuleSetting('look', 'dockPos', `${parseInt(button.style.left, 10)},${parseInt(button.style.top, 10)}`);
+    };
+    button.addEventListener('pointermove', move);
+    button.addEventListener('pointerup', up);
+    button.addEventListener('pointercancel', up);
+  });
+}
 
 export function togglePanel(force?: boolean): void {
   const open = force ?? !panelOpen;
@@ -441,6 +505,7 @@ export function togglePanel(force?: boolean): void {
     renderBody();
     const pos = savedPosition();
     if (pos) placePanel(panel, pos[0], pos[1]);
+    else placeNearDock(panel);
     void popIn(panel, side() === 'left' ? 'bottom left' : 'bottom right');
     panel.querySelector<HTMLElement>('.pfd-w-act, button')?.focus({ preventScroll: true });
   } else if (panel) {
@@ -486,8 +551,17 @@ export function mountUi(): void {
   dock = el('button', { type: 'button', className: 'pfd-dock' }, [kitIcon('download'), dockRing, dockBadge]);
   dock.setAttribute('aria-label', t('dock.label'));
   dock.title = t('dock.title');
-  dock.addEventListener('click', () => togglePanel());
+  dock.addEventListener('click', () => {
+    // The click that ends a drag does not toggle the panel
+    if (dragged) {
+      dragged = false;
+      return;
+    }
+    togglePanel();
+  });
+  makeDockDraggable(dock);
   portal(dock);
+  applyDockPosition();
   updateDock();
 
   let jobOff: (() => void) | null = null;
@@ -535,7 +609,15 @@ export function mountUi(): void {
 }
 
 export function refreshPanel(): void {
-  if (panel) panel.dataset.side = side();
+  applyDockPosition();
+  if (panel) {
+    panel.dataset.side = side();
+    if (!savedPosition()) {
+      panel.style.left = panel.style.top = panel.style.maxHeight = '';
+      delete panel.dataset.moved;
+      placeNearDock(panel);
+    }
+  }
   updateDock();
   renderBody();
 }

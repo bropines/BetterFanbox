@@ -8,6 +8,9 @@ export const appStyles = String.raw`
   background: var(--pfd-dock-bg, var(--pfd-primary)); color: var(--pfd-dock-fg, var(--pfd-primary-foreground)); box-shadow: 0 8px 24px -6px rgba(0,0,0,.45);
   transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s; }
 .pfd-dock[data-side="left"] { right: auto; left: 24px; }
+.pfd-dock { touch-action: none; }
+.pfd-dock[data-moved] { right: auto; bottom: auto; }
+.pfd-dock[data-dragging] { cursor: grabbing; transition: box-shadow .2s; }
 .pfd-dock:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 12px 28px -6px rgba(0,0,0,.5); }
 .pfd-dock:active { transform: scale(.94); }
 .pfd-dock:focus-visible { outline: 2px solid var(--pfd-ring); outline-offset: 3px; }

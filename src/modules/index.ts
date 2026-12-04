@@ -9,6 +9,7 @@ import {
   historyModule,
   limitsModule,
   linksModule,
+  lookModule,
   namingModule,
   textModule,
 } from './basic';
@@ -28,6 +29,7 @@ import { unifiedUrlModule, welcomeModule } from './qol';
 /** Every module, in the order they set up (core first: it mounts the dock). */
 export const MODULES: PfdModule[] = [
   coreModule,
+  lookModule,
   downloadModule,
   namingModule,
   downloadPostModule,
