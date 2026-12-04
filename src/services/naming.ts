@@ -28,6 +28,73 @@ export interface NamingOptions {
   zeroPaddingLength: number;
   /** zh/ja style 【15P1V】 or English style [15P+1V] for {PVA} */
   pvaStyle: 'cjk' | 'en';
+  /** Longest whole path in characters (Windows); 0 or absent: no limit on the whole path. */
+  maxPath?: number;
+}
+
+/** Folder and file names longer than this are cut: 255 is the limit almost everywhere. */
+export const MAX_NAME_CHARS = 250;
+/** Linux and macOS count bytes (UTF-8): a Japanese character is 3. */
+export const MAX_NAME_BYTES = 250;
+/** No part is cut shorter than this to fit the whole path. */
+const MIN_PART = 12;
+const ELLIPSIS = '…';
+
+/** Is this Windows (where a path breaks at 260 characters)? */
+export function isWindows(nav: { userAgent?: string; userAgentData?: { platform?: string } } = globalThis.navigator ?? {}): boolean {
+  const platform = nav.userAgentData?.platform;
+  return platform ? /windows/i.test(platform) : /Windows/i.test(nav.userAgent ?? '');
+}
+
+const utf8Length = (text: string) => new TextEncoder().encode(text).length;
+
+/** Cuts text to fit, never through a surrogate pair, ending in "…"; trailing spaces and dots go too. */
+function cut(text: string, maxChars: number, maxBytes = Infinity): string {
+  if (text.length <= maxChars && utf8Length(text) <= maxBytes) return text;
+  const chars = Array.from(text);
+  let out = '';
+  let bytes = utf8Length(ELLIPSIS);
+  for (const ch of chars) {
+    const b = utf8Length(ch);
+    if (out.length + ch.length + ELLIPSIS.length > maxChars || bytes + b > maxBytes) break;
+    out += ch;
+    bytes += b;
+  }
+  return out.replace(/[\s.．]+$/u, '') + ELLIPSIS;
+}
+
+// CON, PRN, AUX, NUL, COM1–9, LPT1–9: Windows refuses them as names, with any extension
+const RESERVED = /^(con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])(\.|$)/i;
+
+/**
+ * Makes a relative path safe to save everywhere: reserved names get an underscore, each name fits
+ * 250 characters and 250 bytes, and with maxPath the whole path is shortened, longest name first,
+ * keeping the extension. The same input always gives the same path.
+ */
+export function fitPath(path: string, maxPath = 0): string {
+  const parts = path.split('/');
+  const last = parts.length - 1;
+  const fileExt = /(\.[A-Za-z0-9]{1,8})$/.exec(parts[last]!)?.[1] ?? '';
+  // The extension is kept out of every cut
+  const stems = parts.map((p, i) => (i === last && fileExt ? p.slice(0, -fileExt.length) : p));
+  const extOf = (i: number) => (i === last ? fileExt : '');
+  for (let i = 0; i < stems.length; i++) {
+    if (RESERVED.test(stems[i]! + extOf(i))) stems[i] = `${stems[i]}_`;
+    stems[i] = cut(stems[i]!, MAX_NAME_CHARS - extOf(i).length, MAX_NAME_BYTES - utf8Length(extOf(i)));
+  }
+  const total = () => stems.reduce((n, s, i) => n + s.length + extOf(i).length, 0) + last;
+  if (maxPath > 0) {
+    let guard = 200;
+    while (total() > maxPath && guard-- > 0) {
+      // The longest name gives way first
+      let longest = -1;
+      for (let i = 0; i < stems.length; i++) if (stems[i]!.length > MIN_PART && (longest < 0 || stems[i]!.length > stems[longest]!.length)) longest = i;
+      if (longest < 0) break;
+      const over = total() - maxPath;
+      stems[longest] = cut(stems[longest]!, Math.max(MIN_PART, stems[longest]!.length - over));
+    }
+  }
+  return stems.map((s, i) => s + extOf(i)).join('/');
 }
 
 export const DEFAULT_IMAGE_TEMPLATE = 'fanbox/{user}/{date}-{title}/{index}';
@@ -148,7 +215,7 @@ export function buildFileName(template: string, data: NameData, options: NamingO
     )
     .filter(Boolean);
   const base = parts.join('/') || data.name || data.postId;
-  return data.ext ? `${base}.${data.ext}` : base;
+  return fitPath(data.ext ? `${base}.${data.ext}` : base, options.maxPath);
 }
 
 export function isImageExt(ext: string): boolean {

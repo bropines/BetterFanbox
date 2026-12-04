@@ -204,6 +204,7 @@ export const en = {
   'unit.MB': 'MB',
   'unit.JPY': 'JPY',
   'unit.px': 'px',
+  'unit.chars': 'chars',
   'unit.%': '%',
 
   'welcome.title': 'BetterFanbox is ready',

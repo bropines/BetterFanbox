@@ -9,6 +9,7 @@ import {
   GM_xmlhttpRequest,
 } from '$';
 import type { DownloadRequest, DownloadResult, Platform } from '../types';
+import { fitPath } from '../../services/naming';
 
 const ASSET_BASE = 'https://raw.githubusercontent.com/bropines/BetterFanbox/complex-rework/public/';
 const REFERER = 'https://www.fanbox.cc/';
@@ -83,7 +84,8 @@ function anchorSave(blob: Blob, filename: string): void {
 function gmDownload(request: DownloadRequest, url: string): Promise<DownloadResult> {
   return new Promise((resolve) => {
     let bytes: number | undefined;
-    const name = folders ? request.filename : request.filename.replace(/\//g, ' - ');
+    // Without folders the path becomes one name, which must still fit 255
+    const name = folders ? request.filename : fitPath(request.filename.replace(/\//g, ' - '));
     const control = GM_download({
       url,
       name,

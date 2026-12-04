@@ -512,6 +512,17 @@
     "preload.stepInstall": "Нажмите «Установить стиль» и подтвердите в Stylus.",
     "preload.stepDefault": "Всё: стиль уже настроен на вашу палитру.",
     "preload.stepPalette": "В настройках стиля (шестерёнка) выберите палитру «{palette}» и нажмите «Сохранить».",
-    "preload.stepCustom": "В настройках стиля (шестерёнка) выберите «Custom colours» и задайте те же цвета фона, карточек и текста, что здесь."
+    "preload.stepCustom": "В настройках стиля (шестерёнка) выберите «Custom colours» и задайте те же цвета фона, карточек и текста, что здесь.",
+    "unit.chars": "симв.",
+    "mod.naming.setting.pathLimit": "Укорачивать длинные пути",
+    "mod.naming.setting.pathLimit.hint": "Windows не сохраняет файл, если полный путь вместе с C:\\Users\\…\\Downloads\\ длиннее 260 символов. Длинные названия обрезаются с «…», чтобы влезть.",
+    "mod.naming.setting.pathLimit.option.auto": "В Windows",
+    "mod.naming.setting.pathLimit.option.always": "Всегда",
+    "mod.naming.setting.pathLimit.option.never": "Никогда",
+    "mod.naming.setting.pathLimit.option.auto.hint": "Только в Windows. В других системах обрезаются лишь отдельные имена длиннее 255.",
+    "mod.naming.setting.pathLimit.option.always.hint": "И в других системах: пригодится, если файлы потом скопируют на Windows.",
+    "mod.naming.setting.pathLimit.option.never.hint": "Пути остаются какой длины получились. В Windows такие файлы не сохранятся.",
+    "mod.naming.setting.maxPath": "Самый длинный путь",
+    "mod.naming.setting.maxPath.hint": "Считается от папки загрузок: 260 минус длина пути к самой этой папке, с запасом."
   }
 }

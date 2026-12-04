@@ -2,7 +2,7 @@ import { getModuleSetting, isModuleEnabled } from '../core/registry';
 import { getLanguage, t } from '../i18n';
 import { getPlatform, type ConflictAction } from '../platform';
 import { OPEN_FILE_FILTER, OPEN_POST_FILTER, FILE_TYPE_NAMES, splitWords, type FileFilter, type PostFilter } from '../services/filters';
-import { DEFAULT_FILE_TEMPLATE, DEFAULT_IMAGE_TEMPLATE } from '../services/naming';
+import { DEFAULT_FILE_TEMPLATE, DEFAULT_IMAGE_TEMPLATE, isWindows } from '../services/naming';
 import { canStreamArchive, pickArchiveFile } from '../services/archive';
 import { scopeFromSettings, type ScopeMode, type ScopeSettings } from '../services/scope';
 import { Job, type DownloadMode, type JobEnv, type JobSource } from '../services/job';
@@ -58,6 +58,13 @@ export function fileFilterFromSettings(): FileFilter {
   };
 }
 
+/** The whole-path limit: on Windows (or always, if chosen), else none. */
+export function maxPathSetting(): number {
+  const mode = getModuleSetting<string>('naming', 'pathLimit');
+  const on = mode === 'always' || (mode === 'auto' && isWindows());
+  return on ? getModuleSetting<number>('naming', 'maxPath') : 0;
+}
+
 export function namingFromSettings(): JobEnv['naming'] {
   return {
     image: getModuleSetting<string>('naming', 'imageTemplate') || DEFAULT_IMAGE_TEMPLATE,
@@ -67,6 +74,7 @@ export function namingFromSettings(): JobEnv['naming'] {
       zeroPadding: getModuleSetting<boolean>('naming', 'zeroPadding'),
       zeroPaddingLength: getModuleSetting<number>('naming', 'zeroPaddingLength'),
       pvaStyle: /^(zh|ja)/.test(getLanguage()) ? 'cjk' : 'en',
+      maxPath: maxPathSetting(),
     },
   };
 }

@@ -15,6 +15,9 @@ The history of the original extension (versions up to 5.x) is in [CHANGELOG-lega
 - Panel: drag it by the header (double-click puts it back); themes from the site theme presets or
   "like the site theme", accent colour, corners; download button size and colour.
 - Hovering the download button shows a settings shortcut beside it.
+- Long paths on Windows: names are shortened to fit the "Longest path" setting (the longest part first, the
+  extension kept), every name to 250 characters and bytes, and reserved names (CON, NUL, COM1…) get a `_`.
+  "Auto" turns it on only on Windows.
 - No white flash before the site theme: the script now starts at document start and first of all puts the
   last theme (cached in the site's localStorage) on the page. In the extension this is before the page is
   drawn; userscript managers are almost always in time too.
