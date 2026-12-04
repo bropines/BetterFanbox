@@ -27,3 +27,6 @@ _metadata
 
 .eslintcache
 .workbuddy
+# rework
+dist/extension
+.claude/
