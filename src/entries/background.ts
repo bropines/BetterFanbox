@@ -78,6 +78,11 @@ async function fetchAsDataUrl(url: string): Promise<FetchReply> {
   try {
     const response = await fetch(url, { credentials: 'include' });
     if (!response.ok) return { ok: false, error: `HTTP ${response.status}` };
+    // A data: URL above ~48 MiB does not fit through runtime messaging: the caller saves it as a file.
+    if (Number(response.headers.get('content-length') || 0) > 48 * 1024 * 1024) {
+      void response.body?.cancel();
+      return { ok: false, error: 'too large to read' };
+    }
     const buffer = new Uint8Array(await response.arrayBuffer());
     let binary = '';
     for (let i = 0; i < buffer.length; i += 0x8000) binary += String.fromCharCode(...buffer.subarray(i, i + 0x8000));

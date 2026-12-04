@@ -47,8 +47,15 @@ function anchorDownload(request: DownloadRequest): DownloadResult {
 
 let counter = 0;
 
+/** Above this a data: URL is too big to pass to Chrome's service worker (message limit 64 MiB). */
+const DATA_URL_LIMIT = 32 * 1024 * 1024;
+
 async function download(request: DownloadRequest): Promise<DownloadResult> {
   if (request.signal?.aborted) return { ok: false, canceled: true };
+  // A big generated file (an archive part) on Chrome: save it through a link, into the download folder.
+  if (request.blob && !isFirefox && request.blob.size > DATA_URL_LIMIT) {
+    return { ...anchorDownload(request), bytes: request.blob.size };
+  }
   const token = `${Date.now().toString(36)}-${(++counter).toString(36)}`;
   const message: DownloadMessage = { type: 'pfd:download', token, filename: request.filename, conflict: request.conflict };
   if (request.blob) {

@@ -82,6 +82,7 @@ function anchorSave(blob: Blob, filename: string): void {
 
 function gmDownload(request: DownloadRequest, url: string): Promise<DownloadResult> {
   return new Promise((resolve) => {
+    let bytes: number | undefined;
     const name = folders ? request.filename : request.filename.replace(/\//g, ' - ');
     const control = GM_download({
       url,
@@ -89,7 +90,12 @@ function gmDownload(request: DownloadRequest, url: string): Promise<DownloadResu
       saveAs: false,
       conflictAction: request.conflict,
       headers: { Referer: REFERER },
-      onload: () => resolve({ ok: true }),
+      // GM_download reports no size on load; the last progress event carries it.
+      onprogress: (event: { total?: number; loaded?: number }) => {
+        const size = Number(event?.total || event?.loaded || 0);
+        if (size > 0) bytes = size;
+      },
+      onload: () => resolve({ ok: true, bytes }),
       onerror: (event) => {
         const error = String((event as { error?: string })?.error ?? 'download failed');
         resolve({
