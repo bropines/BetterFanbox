@@ -1,14 +1,14 @@
 import { actionEvents, actionsFor, type PanelAction } from '../app/actions';
-import { clearFinishedJob, currentJob, isBusy, jobEvents } from '../app/jobs';
+import { clearFinishedJob, currentJob, defaultMode, isBusy, jobEvents } from '../app/jobs';
 import { getModuleSetting, isModuleEnabled, setModuleSetting } from '../core/registry';
 import { getCurrentPage } from '../core/registry';
 import { onPageChange } from '../core/router';
 import type { PageInfo } from '../core/types';
 import { formatBytes, formatNumber, onLanguageChange, t } from '../i18n';
-import type { ActivityItem, Job } from '../services/job';
+import type { ActivityItem, DownloadMode, Job } from '../services/job';
 import { el } from '../utils/dom';
 import type { IconName } from './icons';
-import { addKitStyles, button, checkbox, getKitRoot, kitIcon, portal, progress, setProgress } from './kit';
+import { addKitStyles, button, checkbox, getKitRoot, kitIcon, portal, progress, setProgress, tooltip } from './kit';
 import { bump, enterRow, popIn, popOut } from './motion';
 import { openSettings } from './settings';
 import { appStyles } from './styles';
@@ -180,8 +180,14 @@ class JobView {
     const job = this.job;
     const nodes: HTMLElement[] = [];
     if (phase === 'ready') {
-      nodes.push(actionButton({ label: t('job.startDownload'), icon: 'download', onClick: () => job.startDownloads() }));
+      // Only listed so far: pick how to save
+      const zipFirst = defaultMode() === 'zip';
+      const asZip = actionButton({ label: t('job.saveZip'), icon: 'archive', variant: zipFirst ? 'primary' : 'secondary', onClick: () => job.startDownloads('zip') });
+      const asFiles = actionButton({ label: t('job.saveFiles'), icon: 'folders', variant: zipFirst ? 'secondary' : 'primary', onClick: () => job.startDownloads('files') });
+      nodes.push(...(zipFirst ? [asZip, asFiles] : [asFiles, asZip]));
       nodes.push(actionButton({ label: t('job.cancel'), icon: 'x', variant: 'outline', onClick: () => job.stop() }));
+    } else if (phase === 'packing') {
+      nodes.push(el('div', { className: 'pfd-panel__note' }, [t('job.packing')]));
     } else if (phase === 'paused' || phase === 'held') {
       nodes.push(actionButton({ label: t('job.resume'), icon: 'play', onClick: () => job.startDownloads() }));
       nodes.push(actionButton({ label: t('job.stop'), icon: 'x', variant: 'outline', onClick: () => job.stop() }));
@@ -205,15 +211,30 @@ class JobView {
 // ---- actions ---------------------------------------------------------------------------------
 
 function actionCard(action: PanelAction, page: PageInfo, busy: boolean): HTMLElement {
-  const run = async () => {
+  const run = async (mode?: DownloadMode) => {
     if (busy) return;
-    await action.run(page);
+    await action.run(page, mode);
   };
-  const control =
+  const modes = action.modes !== false;
+  const zip = modes && defaultMode() === 'zip';
+  const label = modes ? t('action.download') : t('action.start');
+  const main =
     action.style === 'hold'
-      ? holdButton({ label: t('action.start'), holdLabel: t('action.hold'), icon: action.icon, onConfirm: () => void run() })
-      : actionButton({ label: t('action.start'), icon: 'download', variant: action.style === 'secondary' ? 'secondary' : 'primary', onClick: run });
-  if (busy) (control as HTMLButtonElement).disabled = true;
+      ? holdButton({ label, holdLabel: t('action.hold'), icon: action.icon, onConfirm: () => void run() })
+      : actionButton({ label, icon: zip ? 'archive' : 'download', variant: action.style === 'secondary' ? 'secondary' : 'primary', onClick: () => run() });
+  const variant = (mode: DownloadMode, icon: IconName, text: string) => {
+    const b = button({ icon, variant: 'ghost', size: 'icon', ariaLabel: text, disabled: busy, onClick: () => void run(mode) });
+    return tooltip(b, { text });
+  };
+  const extra =
+    !modes
+      ? []
+      : [
+          zip ? variant('files', 'folders', t('action.asFiles')) : variant('zip', 'archive', t('action.asZip')),
+          variant('collect', 'list', t('action.collect')),
+        ];
+  if (busy) (main as HTMLButtonElement).disabled = true;
+  const control = el('div', { className: 'pfd-action__controls' }, [...extra, main]);
   return el('div', { className: 'pfd-action' }, [
     el('div', { className: 'pfd-action__icon' }, [kitIcon(action.icon)]),
     el('div', { className: 'pfd-action__text' }, [

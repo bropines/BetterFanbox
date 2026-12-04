@@ -1,6 +1,7 @@
 import { isModuleEnabled } from '../core/registry';
 import type { PageInfo, PageKind } from '../core/types';
 import type { IconName } from '../ui/icons';
+import type { DownloadMode } from '../services/job';
 import { Emitter } from '../utils/emitter';
 
 /**
@@ -18,7 +19,10 @@ export interface PanelAction {
   style?: 'primary' | 'secondary' | 'hold';
   order?: number;
   available?: (page: PageInfo) => boolean;
-  run: (page: PageInfo) => void | Promise<unknown>;
+  /** mode: how to save (archive, folders, only list); absent means the user's default. */
+  run: (page: PageInfo, mode?: DownloadMode) => void | Promise<unknown>;
+  /** Offers the "into folders" and "only list" variants next to the main button. Default true. */
+  modes?: boolean;
 }
 
 const actions = new Map<string, PanelAction>();

@@ -1,6 +1,7 @@
 import { zipSync, strToU8 } from 'fflate';
 import { getPlatform, type ConflictAction, type DownloadResult } from '../platform';
 import { Emitter, sleep } from '../utils/emitter';
+import type { ArchiveWriter } from './archive';
 
 /**
  * Download queue for downloads.fanbox.cc / pixiv.pximg.net (CDN, not the API): a few files at a
@@ -33,7 +34,8 @@ export type ItemOutcome = 'done' | 'skipped' | 'failed' | 'canceled';
 
 export interface QueueEvents extends Record<string, unknown> {
   start: DownloadItem;
-  finish: { item: DownloadItem; outcome: ItemOutcome; bytes?: number; error?: string };
+  /** archived: the file went into the task's archive (committed to disk later). */
+  finish: { item: DownloadItem; outcome: ItemOutcome; bytes?: number; error?: string; archived?: boolean };
   idle: void;
 }
 
@@ -47,6 +49,15 @@ export interface QueueOptions {
   /** Return a reason to hold the queue before the next file (the daily limit). */
   gate?: () => string | null;
   maxAttempts?: number;
+  /** The task's archive, when files go into one ZIP instead of folders. */
+  archive?: () => ArchiveWriter | null;
+}
+
+type OnceResult = DownloadResult & { archived?: boolean };
+
+/** Path inside the task archive: the template's leading "fanbox/" folder is dropped. */
+export function archivePath(filename: string): string {
+  return filename.replace(/^fanbox\//, '') || filename;
 }
 
 export const MAX_CONCURRENCY = 3;
@@ -161,7 +172,7 @@ export class DownloadQueue extends Emitter<QueueEvents> {
 
     const maxAttempts = this.opts.maxAttempts ?? 3;
     let url = item.url;
-    let last: DownloadResult = { ok: false };
+    let last: OnceResult = { ok: false };
     for (let attempt = 1; attempt <= maxAttempts; attempt++) {
       try {
         last = await this.once(item, url, signal);
@@ -169,7 +180,7 @@ export class DownloadQueue extends Emitter<QueueEvents> {
         last = { ok: false, error: String((error as Error)?.message ?? error) };
       }
       if (last.ok) {
-        this.emit('finish', { item, outcome: 'done', bytes: last.bytes ?? item.size });
+        this.emit('finish', { item, outcome: 'done', bytes: last.bytes ?? item.size, ...(last.archived ? { archived: true } : {}) });
         return;
       }
       if (last.canceled || signal.aborted) {
@@ -182,9 +193,15 @@ export class DownloadQueue extends Emitter<QueueEvents> {
     this.emit('finish', { item, outcome: 'failed', error: last.error });
   }
 
-  private async once(item: DownloadItem, url: string | undefined, signal: AbortSignal): Promise<DownloadResult> {
+  private async once(item: DownloadItem, url: string | undefined, signal: AbortSignal): Promise<OnceResult> {
     const platform = getPlatform();
     const conflict = this.opts.conflict();
+    const archive = this.opts.archive?.() ?? null;
+    if (archive && !item.zip) {
+      const result = await this.toArchive(archive, item, url, signal);
+      if (result) return result;
+      // Could not read it into memory (too big for the extension's messaging): save it as a file.
+    }
     if (item.zip) {
       const blob = await makeZip(item.zip, signal);
       return platform.download({ blob, filename: item.filename, conflict, signal });
@@ -195,5 +212,25 @@ export class DownloadQueue extends Emitter<QueueEvents> {
       return { ...result, bytes: result.bytes ?? blob.size };
     }
     return platform.download({ url, filename: item.filename, conflict, signal });
+  }
+
+  /** Reads the file and adds it to the archive; null means "save it as a plain file instead". */
+  private async toArchive(archive: ArchiveWriter, item: DownloadItem, url: string | undefined, signal: AbortSignal): Promise<OnceResult | null> {
+    let data: Uint8Array;
+    if (item.text) data = strToU8(item.text.content);
+    else {
+      try {
+        data = new Uint8Array(await (await getPlatform().fetchBlob(url!, signal)).arrayBuffer());
+      } catch (error) {
+        if (signal.aborted) return { ok: false, canceled: true };
+        const status = (error as { status?: number }).status;
+        const message = String((error as Error)?.message ?? error);
+        if (status !== undefined || /HTTP \d{3}/.test(message)) return { ok: false, error: message, serverFailed: true };
+        return null;
+      }
+    }
+    if (signal.aborted) return { ok: false, canceled: true };
+    await archive.add(archivePath(item.filename), data, { ...(item.key ? { key: item.key } : {}), postId: item.postId });
+    return { ok: true, bytes: data.length, archived: true };
   }
 }

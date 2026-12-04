@@ -1,3 +1,4 @@
+import { unzipSync } from 'fflate';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { clearPostCache } from '../src/api/cache';
 import type { FanboxApi } from '../src/api/fanbox';
@@ -5,7 +6,7 @@ import type { PostBody, PostListItem } from '../src/api/types';
 import { memoryPlatform, setPlatform } from '../src/platform';
 import type { DownloadRequest } from '../src/platform/types';
 import { OPEN_FILE_FILTER, OPEN_POST_FILTER } from '../src/services/filters';
-import { resetHistoryForTests } from '../src/services/history';
+import { hasFile, resetHistoryForTests } from '../src/services/history';
 import { Job, type JobEnv, type JobState } from '../src/services/job';
 import { DEFAULT_FILE_TEMPLATE, DEFAULT_IMAGE_TEMPLATE } from '../src/services/naming';
 
@@ -72,7 +73,8 @@ function env(api: FanboxApi, overrides: Partial<JobEnv> = {}): JobEnv {
     dedup: true,
     recordHistory: true,
     onlyNew: false,
-    autoStart: true,
+    mode: 'files',
+    archive: { name: 'task', stream: false, partBytes: 1024 * 1024 * 1024, handle: null },
     zipPerPost: false,
     queue: { concurrency: () => 2, interval: () => 0, conflict: () => 'uniquify' },
     ...overrides,
@@ -136,5 +138,51 @@ describe('job pipeline', () => {
     const { api, calls } = fakeApi();
     await runToEnd(new Job({ kind: 'creator', creatorId: 'artist' }, 'test', env(api, { postFilter: { ...OPEN_POST_FILTER, idMode: '>', id: 2 } })));
     expect(calls.posts).toEqual(['3']);
+  });
+
+  it('archive mode puts every file into one ZIP and records history once it is saved', async () => {
+    const zips: Array<{ name: string; blob: Blob }> = [];
+    setPlatform(
+      memoryPlatform({
+        fetchBlob: async (url: string) => new Blob([`data of ${url}`]),
+        download: async (r: DownloadRequest) => (zips.push({ name: r.filename, blob: r.blob! }), { ok: true }),
+      }),
+    );
+    const { api } = fakeApi();
+    const state = await runToEnd(new Job({ kind: 'creator', creatorId: 'artist' }, 'test', env(api, { mode: 'zip' })));
+    expect(state.phase).toBe('done');
+    expect(zips.map((z) => z.name)).toEqual(['task.zip']);
+    const entries = Object.keys(unzipSync(new Uint8Array(await zips[0]!.blob.arrayBuffer())));
+    expect(entries).toHaveLength(3);
+    expect(entries).toContain('Artist/2026-03-15-Post 3/1.png');
+    expect(hasFile('images/post/3/img3.png')).toBe(true);
+  });
+
+  it('collect mode lists files and downloads nothing until a mode is picked', async () => {
+    const { api } = fakeApi();
+    const job = new Job({ kind: 'creator', creatorId: 'artist' }, 'test', env(api, { mode: 'collect' }));
+    await job.run();
+    expect(job.state.phase).toBe('ready');
+    expect(job.state.files.total).toBe(3);
+    expect(saved).toEqual([]);
+    const done = new Promise<JobState>((resolve) => job.on('finish', resolve));
+    expect(await job.startDownloads('files')).toBe(true);
+    const state = await done;
+    expect(state.phase).toBe('done');
+    expect(saved).toHaveLength(3);
+  });
+
+  it('archive parts: a new part starts once the size is reached', async () => {
+    const zips: string[] = [];
+    setPlatform(
+      memoryPlatform({
+        fetchBlob: async () => new Blob([new Uint8Array(600)]),
+        download: async (r: DownloadRequest) => (zips.push(r.filename), { ok: true }),
+      }),
+    );
+    const { api } = fakeApi();
+    await runToEnd(new Job({ kind: 'creator', creatorId: 'artist' }, 'test', env(api, { mode: 'zip', archive: { name: 'task', stream: false, partBytes: 1000, handle: null } })));
+    expect(zips.length).toBeGreaterThan(1);
+    expect(zips[0]).toBe('task (part 1).zip');
   });
 });

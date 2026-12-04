@@ -3,7 +3,8 @@ import { getLanguage, t } from '../i18n';
 import { getPlatform } from '../platform';
 import { OPEN_FILE_FILTER, OPEN_POST_FILTER, FILE_TYPE_NAMES, splitWords, type FileFilter, type PostFilter } from '../services/filters';
 import { DEFAULT_FILE_TEMPLATE, DEFAULT_IMAGE_TEMPLATE } from '../services/naming';
-import { Job, type JobEnv, type JobSource } from '../services/job';
+import { canStreamArchive, pickArchiveFile } from '../services/archive';
+import { Job, type DownloadMode, type JobEnv, type JobSource } from '../services/job';
 import { addBytes, bytesToday, loadLimits } from '../services/limits';
 import { Emitter } from '../utils/emitter';
 import { apiEvents, getApi } from './api';
@@ -78,9 +79,29 @@ export interface StartOptions {
   onlyNew?: boolean;
   /** Overrides the history setting (resume always skips what is already saved). */
   dedup?: boolean;
+  /** How to save; the "Save as" setting when absent. */
+  mode?: DownloadMode;
+  /** The archive file already picked by the caller. */
+  handle?: FileSystemFileHandle | null;
 }
 
-export function buildEnv(options: StartOptions = {}): JobEnv {
+/** Archive name: the task label and the date, without characters file systems refuse. */
+export function archiveName(label: string, when = new Date()): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const stamp = `${when.getFullYear()}-${pad(when.getMonth() + 1)}-${pad(when.getDate())} ${pad(when.getHours())}-${pad(when.getMinutes())}`;
+  const clean = label.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 100);
+  return `fanbox ${clean} ${stamp}`.trim();
+}
+
+export function defaultMode(): 'zip' | 'files' {
+  return getModuleSetting<string>('download', 'mode') === 'files' ? 'files' : 'zip';
+}
+
+export function streamArchiveWanted(): boolean {
+  return getModuleSetting<boolean>('download', 'archiveStream') && canStreamArchive();
+}
+
+export function buildEnv(options: StartOptions = {}, label = ''): JobEnv {
   const textOn = isModuleEnabled('content.text');
   const linksOn = isModuleEnabled('content.links');
   const history = isModuleEnabled('history');
@@ -113,7 +134,13 @@ export function buildEnv(options: StartOptions = {}): JobEnv {
     dedup: history && (options.dedup ?? getModuleSetting<boolean>('history', 'dedup')),
     recordHistory: history,
     onlyNew: history && (options.onlyNew ?? false),
-    autoStart: getModuleSetting<boolean>('download', 'autoStart'),
+    mode: options.mode ?? defaultMode(),
+    archive: {
+      name: archiveName(label),
+      stream: streamArchiveWanted(),
+      partBytes: Math.max(100, getModuleSetting<number>('download', 'archivePartMB')) * 1024 * 1024,
+      ...(options.handle !== undefined ? { handle: options.handle } : {}),
+    },
     zipPerPost: zipSetting === 'always' || (zipSetting === 'auto' && !platform.supportsFolders),
     queue: {
       concurrency: () => getModuleSetting<number>('download', 'threads'),
@@ -128,11 +155,22 @@ export function buildEnv(options: StartOptions = {}): JobEnv {
   };
 }
 
-/** Starts a task unless one is running. Returns it, or null when busy. */
-export async function startJob(source: JobSource, label: string, options: StartOptions = {}): Promise<Job | null> {
+/**
+ * Starts a task unless one is running. Returns it, null when busy, or 'cancelled' when the user
+ * closed the "save archive as" dialog. Call it from a click: that dialog needs one.
+ */
+export async function startJob(source: JobSource, label: string, options: StartOptions = {}): Promise<Job | null | 'cancelled'> {
   if (isBusy()) return null;
+  const mode = options.mode ?? defaultMode();
+  let handle = options.handle;
+  if (mode === 'zip' && handle === undefined && streamArchiveWanted()) {
+    // First, while the click still counts as a user gesture
+    const picked = await pickArchiveFile(archiveName(label));
+    if (picked === 'cancel') return 'cancelled';
+    handle = picked === 'unavailable' ? null : picked;
+  }
   await loadLimits();
-  const job = new Job(source, label, buildEnv(options));
+  const job = new Job(source, label, buildEnv({ ...options, mode, ...(handle !== undefined ? { handle } : {}) }, label));
   current = job;
   jobEvents.emit('job', job);
   void job.run();

@@ -45,6 +45,7 @@ export const appStyles = String.raw`
 .pfd-action__icon .pfd-ui-icon { width: 18px; height: 18px; }
 .pfd-action__text { flex: 1; min-width: 0; }
 .pfd-action__title { font-size: 13px; font-weight: 600; }
+.pfd-action__controls { display: flex; align-items: center; gap: 2px; flex: none; }
 .pfd-action__desc { font-size: 12px; color: var(--pfd-muted-foreground); margin-top: 2px; line-height: 1.4; }
 .pfd-option { display: flex; align-items: center; gap: 10px; font-size: 13px; padding: 2px 2px; cursor: pointer; user-select: none; }
 .pfd-option small { display: block; color: var(--pfd-muted-foreground); font-size: 12px; }

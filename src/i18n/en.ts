@@ -24,6 +24,10 @@ export const en = {
   'panel.settings': 'Settings',
 
   'action.start': 'Start',
+  'action.download': 'Download',
+  'action.asZip': 'Download as one archive',
+  'action.asFiles': 'Download as files in folders',
+  'action.collect': 'Only list the posts, choose how to save afterwards',
   'action.hold': 'Hold to start…',
   'action.post.title': 'This post',
   'action.post.description': 'Files of the open post (Alt+Q)',
@@ -65,7 +69,8 @@ export const en = {
   'job.filesOf': '{done} of {total} files',
   'job.looking': 'Looking for files…',
   'job.waitBanner': 'Fanbox asked to slow down. Next request in {time}.',
-  'job.startDownload': 'Download',
+  'job.saveZip': 'As one archive',
+  'job.saveFiles': 'Files in folders',
   'job.cancel': 'Cancel',
   'job.resume': 'Resume',
   'job.stop': 'Stop',
@@ -88,6 +93,13 @@ export const en = {
   'job.postFailed': 'Could not read post {id}: {error}',
   'job.postQueued': '“{title}”: {count, plural, one{# file} other{# files}}',
   'job.fileFailed': 'Failed: {name} {error}',
+  'job.postListed': '“{title}”: {count, plural, one{# file} other{# files}} listed',
+  'job.packing': 'Finishing the archive…',
+  'job.archiveStream': 'Writing the archive to the file you picked.',
+  'job.archiveParts': 'Building the archive “{name}” in memory; it is saved in parts.',
+  'job.archiveSaved': 'Saved {name}',
+  'job.archiveFailed': 'Could not save the archive: {error}',
+  'job.archiveCancelled': 'No file picked for the archive.',
 
   'text.links': 'Links',
   'text.comments': 'Comments',
@@ -179,6 +191,7 @@ export const en = {
 
   'unit.s': 's',
   'unit.GiB': 'GiB',
+  'unit.MB': 'MB',
   'unit.JPY': 'JPY',
 } as const;
 

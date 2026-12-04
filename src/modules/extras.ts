@@ -320,6 +320,7 @@ export const fanCardModule: PfdModule = {
   setup() {
     registerAction({
       id: 'fanCard',
+      modes: false,
       moduleId: 'fanCard',
       pages: ['creator', 'posts', 'post', 'tag', 'other'],
       order: 70,
@@ -332,6 +333,7 @@ export const fanCardModule: PfdModule = {
     });
     registerAction({
       id: 'fanCards',
+      modes: false,
       moduleId: 'fanCard',
       pages: ['home', 'supporting'],
       order: 70,

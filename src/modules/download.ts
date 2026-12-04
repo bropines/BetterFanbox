@@ -13,7 +13,37 @@ export const downloadModule: PfdModule = {
   pages: 'any',
   locked: true,
   settings: [
-    { key: 'autoStart', type: 'boolean', default: true, label: 'Start downloading while posts are still being read' },
+    {
+      key: 'mode',
+      type: 'select',
+      default: 'zip',
+      label: 'Save as',
+      hint: 'The panel also has buttons for the other way and for only listing the posts first.',
+      options: [
+        { value: 'zip', label: 'One archive per task' },
+        { value: 'files', label: 'Files in folders' },
+      ],
+    },
+    {
+      key: 'archiveStream',
+      type: 'boolean',
+      default: true,
+      label: 'Ask where to save the archive',
+      hint: 'Chrome and Edge write it straight to disk while downloading: any size, little memory. Elsewhere the archive is saved in parts.',
+      visibleIf: (get) => get('mode') === 'zip',
+    },
+    {
+      key: 'archivePartMB',
+      type: 'number',
+      default: 1024,
+      min: 100,
+      max: 4000,
+      step: 100,
+      unit: 'MB',
+      label: 'Archive part size',
+      hint: 'Used when the archive is kept in memory: it is saved in parts of this size.',
+      visibleIf: (get) => get('mode') === 'zip',
+    },
     {
       key: 'imageSize',
       type: 'select',
@@ -29,7 +59,7 @@ export const downloadModule: PfdModule = {
       type: 'select',
       default: 'auto',
       label: 'One ZIP per post',
-      hint: 'Auto packs posts into ZIP only where the download method cannot create folders.',
+      hint: 'For files in folders. Auto packs posts into ZIP only where the download method cannot create folders.',
       options: [
         { value: 'auto', label: 'Auto' },
         { value: 'always', label: 'Always' },
@@ -88,7 +118,7 @@ export const downloadPostModule: PfdModule = {
       style: 'primary',
       title: () => t('action.post.title'),
       description: () => t('action.post.description'),
-      run: (page) => runSource({ kind: 'post', postId: page.postId! }, t('label.post', { id: page.postId! }), false),
+      run: (page, mode) => runSource({ kind: 'post', postId: page.postId! }, t('label.post', { id: page.postId! }), false, mode),
     });
   },
   mount(ctx) {
@@ -121,7 +151,7 @@ export const downloadCreatorModule: PfdModule = {
       available: (page) => !!page.creatorId,
       title: () => (onlyNewWanted() ? t('action.creator.titleNew') : t('action.creator.title')),
       description: (page) => t('action.creator.description', { creator: page.creatorId ?? '' }),
-      run: (page) => runSource({ kind: 'creator', creatorId: page.creatorId! }, t('label.creator', { creator: page.creatorId! })),
+      run: (page, mode) => runSource({ kind: 'creator', creatorId: page.creatorId! }, t('label.creator', { creator: page.creatorId! }), onlyNewWanted(), mode),
     });
   },
 };
@@ -143,8 +173,8 @@ export const downloadTagModule: PfdModule = {
       available: (page) => !!page.creatorId && !!page.tag,
       title: () => t('action.tag.title'),
       description: (page) => t('action.tag.description', { tag: page.tag ?? '' }),
-      run: (page) =>
-        runSource({ kind: 'tag', creatorId: page.creatorId!, tag: page.tag! }, t('label.tag', { creator: page.creatorId!, tag: page.tag! })),
+      run: (page, mode) =>
+        runSource({ kind: 'tag', creatorId: page.creatorId!, tag: page.tag! }, t('label.tag', { creator: page.creatorId!, tag: page.tag! }), onlyNewWanted(), mode),
     });
   },
 };
@@ -165,7 +195,7 @@ export const downloadSupportingModule: PfdModule = {
       style: 'primary',
       title: () => t('action.supporting.title'),
       description: () => t('action.supporting.description'),
-      run: () => runSource({ kind: 'supporting' }, t('label.supporting')),
+      run: (_page, mode) => runSource({ kind: 'supporting' }, t('label.supporting'), onlyNewWanted(), mode),
     });
   },
 };
@@ -187,7 +217,7 @@ export const downloadFollowingModule: PfdModule = {
       style: 'hold',
       title: () => t('action.following.title'),
       description: () => t('action.following.description'),
-      run: () => runSource({ kind: 'following' }, t('label.following')),
+      run: (_page, mode) => runSource({ kind: 'following' }, t('label.following'), onlyNewWanted(), mode),
     });
   },
 };

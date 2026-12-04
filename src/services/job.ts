@@ -3,7 +3,9 @@ import type { FanboxApi } from '../api/fanbox';
 import { ApiError } from '../api/gate';
 import type { CommentData, PostBody, PostListItem } from '../api/types';
 import { t } from '../i18n';
+import { getPlatform } from '../platform';
 import { Emitter } from '../utils/emitter';
+import { ArchiveWriter, pickArchiveFile, type EntryMeta } from './archive';
 import { postSkipReason, type PostFilter } from './filters';
 import { hasFile, isPostDone, loadHistory, recordFile, recordPost, flushHistory } from './history';
 import { buildFileName, isImageExt, type NamingOptions } from './naming';
@@ -39,15 +41,33 @@ export interface JobEnv {
   recordHistory: boolean;
   /** Skip posts saved before and not edited since; stop paging a creator at the first fully known page. */
   onlyNew: boolean;
-  autoStart: boolean;
-  /** One ZIP per post (platforms without folders). */
+  /**
+   * zip: everything into one archive; files: into folders; collect: only list the files, the
+   * user picks zip or files afterwards.
+   */
+  mode: DownloadMode;
+  archive: ArchiveEnv;
+  /** One ZIP per post (platforms without folders), in files mode. */
   zipPerPost: boolean;
   queue: Omit<QueueOptions, 'skip'>;
   /** Called with each file's size once saved (daily limit). */
   onBytes?: (bytes: number) => void;
 }
 
-export type JobPhase = 'crawling' | 'ready' | 'downloading' | 'paused' | 'held' | 'done' | 'stopped';
+export type DownloadMode = 'zip' | 'files' | 'collect';
+
+export interface ArchiveEnv {
+  /** Archive name without .zip. */
+  name: string;
+  /** Ask where to save and stream into that file (Chrome, Edge). */
+  stream: boolean;
+  /** Size of one part when the archive is built in memory. */
+  partBytes: number;
+  /** A file already picked (inside the click that started the task). */
+  handle?: FileSystemFileHandle | null;
+}
+
+export type JobPhase = 'crawling' | 'ready' | 'downloading' | 'paused' | 'held' | 'packing' | 'done' | 'stopped';
 
 export interface ActivityItem {
   id: number;
@@ -79,6 +99,13 @@ interface PostTrack {
   updated: string;
   left: number;
   failed: boolean;
+  /** Files of the post inside the archive that is not on disk yet (signed, see onFinish). */
+  uncommitted: number;
+}
+
+interface PostGroup {
+  post: PostBody;
+  items: DownloadItem[];
 }
 
 let activityId = 0;
@@ -101,6 +128,11 @@ export class Job extends Emitter<JobEvents> {
   private readonly tracks = new Map<string, PostTrack>();
   private readonly taskDate = new Date();
   private finished = false;
+  private closing = false;
+  private mode: 'zip' | 'files' | null;
+  private writer: ArchiveWriter | null = null;
+  /** Posts listed in collect mode, queued once the user picks how to save. */
+  private collected: PostGroup[] = [];
 
   constructor(
     readonly source: JobSource,
@@ -108,16 +140,23 @@ export class Job extends Emitter<JobEvents> {
     private readonly env: JobEnv,
   ) {
     super();
+    this.mode = env.mode === 'collect' ? null : env.mode;
     this.queue = new DownloadQueue({
       ...env.queue,
       skip: (item) => !!(env.dedup && item.key && hasFile(item.key)),
+      archive: () => this.writer,
     });
     this.queue.on('start', (item) => {
       this.state.current = item.filename;
       this.changed();
     });
-    this.queue.on('finish', ({ item, outcome, bytes, error }) => this.onFinish(item, outcome, bytes, error));
+    this.queue.on('finish', ({ item, outcome, bytes, error, archived }) => this.onFinish(item, outcome, bytes, error, archived));
     this.queue.on('idle', () => this.checkDone());
+  }
+
+  /** How files are saved: null until the user picks (collect mode). */
+  get downloadMode(): 'zip' | 'files' | null {
+    return this.mode;
   }
 
   get signal(): AbortSignal {
@@ -144,11 +183,12 @@ export class Job extends Emitter<JobEvents> {
 
   async run(): Promise<void> {
     await loadHistory();
-    if (this.env.autoStart) {
+    this.log('info', t('job.started', { label: this.label }));
+    if (this.mode === 'zip' && !(await this.openArchive())) return;
+    if (this.mode) {
       this.state.phase = 'crawling';
       this.queue.start();
     }
-    this.log('info', t('job.started', { label: this.label }));
     this.changed();
     try {
       await this.crawl();
@@ -164,18 +204,70 @@ export class Job extends Emitter<JobEvents> {
       t('job.crawlDone', { read: posts.read, files: this.state.files.total, skipped: posts.skippedFilter + posts.skippedKnown + posts.skippedRestricted }),
     );
     if (posts.skippedRestricted) this.log('warn', t('job.restricted', { count: posts.skippedRestricted }));
-    if (!this.env.autoStart && this.state.files.total > 0) this.state.phase = 'ready';
+    if (!this.mode && this.state.files.total > 0) this.state.phase = 'ready';
     this.changed();
     this.checkDone();
   }
 
-  /** Starts (or continues) downloading. */
-  startDownloads(): void {
-    if (this.finished) return;
+  /**
+   * Starts (or continues) downloading. In collect mode the first call picks how to save; for an
+   * archive it may ask where to save, so call it from a click. Resolves false when the user closed
+   * that dialog.
+   */
+  async startDownloads(mode?: 'zip' | 'files'): Promise<boolean> {
+    if (this.finished || this.closing) return false;
+    if (!this.mode) {
+      const chosen = mode ?? 'zip';
+      if (chosen === 'zip' && !(await this.openArchive())) return false;
+      this.mode = chosen;
+      const groups = this.collected;
+      this.collected = [];
+      for (const group of groups) this.queueGroup(group, true);
+    }
     this.state.phase = this.state.crawlDone ? 'downloading' : 'crawling';
     this.state.holdReason = null;
     this.queue.start();
     this.changed();
+    this.checkDone();
+    return true;
+  }
+
+  /** Opens the task archive: asks where to save when streaming is on. False: the user cancelled. */
+  private async openArchive(): Promise<boolean> {
+    const env = this.env.archive;
+    let handle = env.handle ?? null;
+    if (env.handle === undefined && env.stream) {
+      const picked = await pickArchiveFile(env.name);
+      if (picked === 'cancel') {
+        this.log('warn', t('job.archiveCancelled'));
+        if (this.state.phase === 'crawling' && !this.state.crawlDone) this.stop();
+        return false;
+      }
+      handle = picked === 'unavailable' ? null : picked;
+    }
+    const platform = getPlatform();
+    const writer = new ArchiveWriter({
+      name: env.name,
+      handle,
+      partBytes: env.partBytes,
+      save: async (blob, filename) => {
+        const result = await platform.download({ blob, filename, conflict: 'uniquify' });
+        if (result.ok) this.log('success', t('job.archiveSaved', { name: filename }));
+        else this.log('error', t('job.archiveFailed', { error: result.error ?? '' }));
+        return result.ok;
+      },
+      onCommit: (entries) => this.onCommit(entries),
+    });
+    try {
+      await writer.open();
+    } catch (error) {
+      this.log('error', t('job.archiveFailed', { error: String((error as Error)?.message ?? error) }));
+      if (!this.state.crawlDone) this.stop();
+      return false;
+    }
+    this.writer = writer;
+    this.log('info', t(handle ? 'job.archiveStream' : 'job.archiveParts', { name: env.name }));
+    return true;
   }
 
   pause(): void {
@@ -189,6 +281,7 @@ export class Job extends Emitter<JobEvents> {
     if (this.finished) return;
     this.controller.abort();
     this.queue.stop();
+    void this.writer?.abort();
     this.finish('stopped');
   }
 
@@ -214,13 +307,48 @@ export class Job extends Emitter<JobEvents> {
       this.changed();
       return;
     }
+    if (!this.mode) return;
     if (this.queue.pending === 0 && this.queue.busy === 0) {
       if (this.state.files.total === 0) this.log('warn', t('job.nothing'));
-      this.finish('done');
+      if (this.writer) void this.closeArchive();
+      else this.finish('done');
     } else if (this.queue.isRunning) {
       this.state.phase = 'downloading';
       this.changed();
     }
+  }
+
+  /** Writes the end of the archive (or its last part), then finishes. */
+  private async closeArchive(): Promise<void> {
+    if (this.closing) return;
+    this.closing = true;
+    this.state.phase = 'packing';
+    this.state.current = '';
+    this.log('info', t('job.packing'));
+    this.changed();
+    try {
+      await this.writer!.close();
+    } catch (error) {
+      this.log('error', t('job.archiveFailed', { error: String((error as Error)?.message ?? error) }));
+    }
+    this.finish('done');
+  }
+
+  /** Files whose archive (or part) is now on disk: record them in the history. */
+  private onCommit(entries: EntryMeta[]): void {
+    for (const entry of entries) {
+      if (this.env.recordHistory && entry.key) recordFile(entry.key);
+      const track = this.tracks.get(entry.postId);
+      if (!track) continue;
+      track.uncommitted--;
+      this.settleTrack(entry.postId, track);
+    }
+  }
+
+  private settleTrack(postId: string, track: PostTrack): void {
+    if (track.left > 0 || track.uncommitted > 0) return;
+    this.tracks.delete(postId);
+    if (!track.failed && this.env.recordHistory) recordPost(postId, track.updated);
   }
 
   // ---- crawl ---------------------------------------------------------------------------------
@@ -416,8 +544,20 @@ export class Job extends Emitter<JobEvents> {
     }
 
     if (!items.length) return;
+    const group = { post, items };
+    if (this.mode) this.queueGroup(group);
+    else {
+      this.collected.push(group);
+      this.state.files.total += items.length;
+      this.log('info', t('job.postListed', { title: post.title, count: items.length }));
+      this.changed();
+    }
+  }
+
+  /** listed: the files were already counted when the post was listed (collect mode). */
+  private queueGroup({ post, items }: PostGroup, listed = false): void {
     let queued = items;
-    if (this.env.zipPerPost && items.length > 1) {
+    if (this.mode === 'files' && this.env.zipPerPost && items.length > 1) {
       const folder = commonFolder(items.map((i) => i.filename)) || post.id;
       queued = [
         {
@@ -434,14 +574,14 @@ export class Job extends Emitter<JobEvents> {
       ];
     }
 
-    this.tracks.set(post.id, { updated: post.updatedDatetime, left: queued.length, failed: false });
-    this.state.files.total += queued.length;
-    this.log('info', t('job.postQueued', { title: post.title, count: queued.length }));
+    this.tracks.set(post.id, { updated: post.updatedDatetime, left: queued.length, failed: false, uncommitted: 0 });
+    this.state.files.total += listed ? queued.length - items.length : queued.length;
+    if (!listed) this.log('info', t('job.postQueued', { title: post.title, count: queued.length }));
     this.changed();
     this.queue.add(queued);
   }
 
-  private onFinish(item: DownloadItem, outcome: ItemOutcome, bytes: number | undefined, error: string | undefined): void {
+  private onFinish(item: DownloadItem, outcome: ItemOutcome, bytes: number | undefined, error: string | undefined, archived?: boolean): void {
     const files = this.state.files;
     if (outcome === 'done') {
       files.done++;
@@ -449,7 +589,8 @@ export class Job extends Emitter<JobEvents> {
         files.bytes += bytes;
         this.env.onBytes?.(bytes);
       }
-      if (this.env.recordHistory && item.key) recordFile(item.key);
+      // Archived files are recorded once their archive is on disk (onCommit)
+      if (this.env.recordHistory && item.key && !archived) recordFile(item.key);
     } else if (outcome === 'skipped') files.skipped++;
     else if (outcome === 'failed') {
       files.failed++;
@@ -460,10 +601,9 @@ export class Job extends Emitter<JobEvents> {
     if (track && outcome !== 'canceled') {
       track.left--;
       if (outcome === 'failed') track.failed = true;
-      if (track.left === 0) {
-        this.tracks.delete(item.postId);
-        if (!track.failed && this.env.recordHistory) recordPost(item.postId, track.updated);
-      }
+      // A part can be saved (and committed) before this event arrives, so the count may dip below 0
+      if (archived) track.uncommitted++;
+      this.settleTrack(item.postId, track);
     }
     this.changed();
     this.checkDone();
