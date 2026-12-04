@@ -1,5 +1,7 @@
 # UI kit (`src/ui/kit`)
 
+Ported from kemono-download-button (MIT, bropines). See the credits in the root README.
+
 A small shadcn/ui look-alike in vanilla TypeScript: zinc dark theme by default, light optional.
 Each primitive is a function that returns an `HTMLElement` (built with `el()`), with its CSS in a
 sibling `*.styles.ts` written with `css()`. `kitStyles` joins all of it.
@@ -7,7 +9,7 @@ sibling `*.styles.ts` written with `css()`. `kitStyles` joins all of it.
 ## Two places to render
 
 **Overlays (dialog, sheet, popover, tooltip, toast)** live in one open shadow root on
-`<div id="pfd-root">`, a child of `document.body`, so HTMX swaps of `#main` never remove them and
+`<div id="pfd-root">`, a child of `document.body`, so page re-renders never remove them and
 site CSS never reaches them. They portal themselves; you only call `open()`.
 
 ```ts
