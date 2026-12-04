@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            BetterFanbox
 // @namespace       https://github.com/bropines/BetterFanbox
-// @version         6.1.7
+// @version         6.1.8
 // @author          bropines (rework), xuejianxianzun (original)
 // @description     pixivFANBOX, better: download posts, images and files (one post, a creator, supported creators, a tag) as an archive or folders; site themes.
 // @description:ru  pixivFANBOX, только лучше: скачивание постов, картинок и файлов (пост, автор, поддерживаемые, тег) архивом или по папкам; темы сайта.
@@ -7287,7 +7287,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			el("div", {}, [
 				el("b", {}, ["BetterFanbox "]),
 				badge({
-					text: "6.1.7",
+					text: "6.1.8",
 					variant: "secondary"
 				}),
 				" ",
@@ -7730,6 +7730,14 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
   transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s; }
 .pfd-dock[data-side="left"] { right: auto; left: 24px; }
 .pfd-dock { touch-action: none; }
+.pfd-dock-gear { position: fixed; z-index: 91; width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--pfd-border); background: var(--pfd-card); color: var(--pfd-foreground); box-shadow: 0 6px 18px -6px rgba(0,0,0,.45);
+  opacity: 0; transform: scale(.6); pointer-events: none; transition: opacity .15s, transform .2s cubic-bezier(.34,1.56,.64,1), background .15s; }
+.pfd-dock-gear[data-show] { opacity: 1; transform: scale(1); pointer-events: auto; }
+.pfd-dock-gear:hover { background: var(--pfd-accent); color: var(--pfd-accent-foreground); }
+.pfd-dock-gear:hover .pfd-ui-icon { transform: rotate(60deg); }
+.pfd-dock-gear .pfd-ui-icon { width: 17px; height: 17px; transition: transform .3s; }
+.pfd-dock-gear:focus-visible { outline: 2px solid var(--pfd-ring); outline-offset: 2px; }
 .pfd-dock[data-moved] { right: auto; bottom: auto; }
 .pfd-dock[data-dragging] { cursor: grabbing; transition: box-shadow .2s; }
 .pfd-dock:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 12px 28px -6px rgba(0,0,0,.5); }
@@ -8182,6 +8190,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 	var dock = null;
 	var dockRing = null;
 	var dockBadge = null;
+	var dockGear = null;
 	var panel = null;
 	var panelOpen = false;
 	var jobView = null;
@@ -8710,6 +8719,58 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		const left = files.total - handled;
 		dockBadge.textContent = left > 0 ? left > 999 ? "999+" : String(left) : "";
 	}
+	var gearTimer = 0;
+	function placeGear() {
+		if (!dock || !dockGear) return;
+		const d = dock.getBoundingClientRect();
+		const size = dockGear.offsetWidth || 34;
+		const toLeft = d.left + d.width / 2 > window.innerWidth / 2;
+		dockGear.style.left = `${Math.round(toLeft ? d.left - size - 8 : d.right + 8)}px`;
+		dockGear.style.top = `${Math.round(d.top + (d.height - size) / 2)}px`;
+	}
+	function showGear() {
+		if (!dockGear || !dock || "dragging" in dock.dataset) return;
+		clearTimeout(gearTimer);
+		placeGear();
+		dockGear.dataset.show = "";
+	}
+	function hideGear(now = false) {
+		clearTimeout(gearTimer);
+		const hide = () => {
+			if (dockGear) delete dockGear.dataset.show;
+		};
+		if (now) hide();
+		else gearTimer = window.setTimeout(hide, 280);
+	}
+	function mountGear() {
+		if (!dock) return;
+		dockGear = el("button", {
+			type: "button",
+			className: "pfd-dock-gear",
+			title: t("panel.settings")
+		}, [kitIcon("settings")]);
+		dockGear.setAttribute("aria-label", t("panel.settings"));
+		dockGear.addEventListener("click", () => {
+			hideGear(true);
+			openSettings();
+		});
+		for (const node of [dock, dockGear]) {
+			node.addEventListener("pointerenter", (e) => {
+				if (e.pointerType !== "touch") showGear();
+			});
+			node.addEventListener("pointerleave", () => hideGear());
+		}
+		dock.addEventListener("focus", () => dock?.matches(":focus-visible") && showGear());
+		dockGear.addEventListener("focus", showGear);
+		dockGear.addEventListener("blur", () => hideGear());
+		dock.addEventListener("pointerdown", () => hideGear(true));
+		portal(dockGear);
+		onLanguageChange(() => {
+			if (!dockGear) return;
+			dockGear.title = t("panel.settings");
+			dockGear.setAttribute("aria-label", t("panel.settings"));
+		});
+	}
 	var dockFrame = 0;
 	var scheduleDock = () => {
 		if (dockFrame) return;
@@ -8741,6 +8802,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		});
 		makeDockDraggable(dock);
 		portal(dock);
+		mountGear();
 		applyDockPosition();
 		updateDock();
 		let jobOff = null;
@@ -10845,8 +10907,8 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			setup() {
 				const storage = getPlatform().storage;
 				storage.get(SEEN_KEY).then((seen) => {
-					if (seen === "6.1.7") return;
-					storage.set(SEEN_KEY, "6.1.7");
+					if (seen === "6.1.8") return;
+					storage.set(SEEN_KEY, "6.1.8");
 					if (!seen) toast({
 						title: t("welcome.title"),
 						description: t("welcome.text"),
@@ -10857,7 +10919,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 						}
 					});
 					else toast({
-						title: t("welcome.updated", { version: "6.1.7" }),
+						title: t("welcome.updated", { version: "6.1.8" }),
 						duration: 1e4,
 						link: {
 							label: t("welcome.whatsNew"),

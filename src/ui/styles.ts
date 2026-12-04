@@ -9,6 +9,14 @@ export const appStyles = String.raw`
   transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s; }
 .pfd-dock[data-side="left"] { right: auto; left: 24px; }
 .pfd-dock { touch-action: none; }
+.pfd-dock-gear { position: fixed; z-index: 91; width: 34px; height: 34px; display: grid; place-items: center; padding: 0; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--pfd-border); background: var(--pfd-card); color: var(--pfd-foreground); box-shadow: 0 6px 18px -6px rgba(0,0,0,.45);
+  opacity: 0; transform: scale(.6); pointer-events: none; transition: opacity .15s, transform .2s cubic-bezier(.34,1.56,.64,1), background .15s; }
+.pfd-dock-gear[data-show] { opacity: 1; transform: scale(1); pointer-events: auto; }
+.pfd-dock-gear:hover { background: var(--pfd-accent); color: var(--pfd-accent-foreground); }
+.pfd-dock-gear:hover .pfd-ui-icon { transform: rotate(60deg); }
+.pfd-dock-gear .pfd-ui-icon { width: 17px; height: 17px; transition: transform .3s; }
+.pfd-dock-gear:focus-visible { outline: 2px solid var(--pfd-ring); outline-offset: 2px; }
 .pfd-dock[data-moved] { right: auto; bottom: auto; }
 .pfd-dock[data-dragging] { cursor: grabbing; transition: box-shadow .2s; }
 .pfd-dock:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 12px 28px -6px rgba(0,0,0,.5); }

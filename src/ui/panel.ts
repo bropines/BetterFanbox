@@ -23,6 +23,7 @@ import { actionButton, holdButton, ring, stat, stepProgress } from './widgets';
 let dock: HTMLButtonElement | null = null;
 let dockRing: ReturnType<typeof ring> | null = null;
 let dockBadge: HTMLElement | null = null;
+let dockGear: HTMLButtonElement | null = null;
 let panel: HTMLElement | null = null;
 let panelOpen = false;
 let jobView: JobView | null = null;
@@ -555,6 +556,64 @@ function updateDock(): void {
   dockBadge.textContent = left > 0 ? (left > 999 ? '999+' : String(left)) : '';
 }
 
+// ---- settings shortcut next to the button ----------------------------------------------------
+
+let gearTimer = 0;
+
+/** Puts the settings shortcut beside the button, on the side facing the middle of the screen. */
+function placeGear(): void {
+  if (!dock || !dockGear) return;
+  const d = dock.getBoundingClientRect();
+  const size = dockGear.offsetWidth || 34;
+  const toLeft = d.left + d.width / 2 > window.innerWidth / 2;
+  dockGear.style.left = `${Math.round(toLeft ? d.left - size - 8 : d.right + 8)}px`;
+  dockGear.style.top = `${Math.round(d.top + (d.height - size) / 2)}px`;
+}
+
+function showGear(): void {
+  if (!dockGear || !dock || 'dragging' in dock.dataset) return;
+  clearTimeout(gearTimer);
+  placeGear();
+  dockGear.dataset.show = '';
+}
+
+/** Hides it after a moment, so the pointer can travel from the button to it. */
+function hideGear(now = false): void {
+  clearTimeout(gearTimer);
+  const hide = () => {
+    if (dockGear) delete dockGear.dataset.show;
+  };
+  if (now) hide();
+  else gearTimer = window.setTimeout(hide, 280);
+}
+
+function mountGear(): void {
+  if (!dock) return;
+  dockGear = el('button', { type: 'button', className: 'pfd-dock-gear', title: t('panel.settings') }, [kitIcon('settings')]);
+  dockGear.setAttribute('aria-label', t('panel.settings'));
+  dockGear.addEventListener('click', () => {
+    hideGear(true);
+    openSettings();
+  });
+  for (const node of [dock, dockGear]) {
+    node.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'touch') showGear();
+    });
+    node.addEventListener('pointerleave', () => hideGear());
+  }
+  // Keyboard: tabbing onto the button shows it too, and it is the next stop
+  dock.addEventListener('focus', () => dock?.matches(':focus-visible') && showGear());
+  dockGear.addEventListener('focus', showGear);
+  dockGear.addEventListener('blur', () => hideGear());
+  dock.addEventListener('pointerdown', () => hideGear(true));
+  portal(dockGear);
+  onLanguageChange(() => {
+    if (!dockGear) return;
+    dockGear.title = t('panel.settings');
+    dockGear.setAttribute('aria-label', t('panel.settings'));
+  });
+}
+
 let dockFrame = 0;
 const scheduleDock = () => {
   if (dockFrame) return;
@@ -582,6 +641,7 @@ export function mountUi(): void {
   });
   makeDockDraggable(dock);
   portal(dock);
+  mountGear();
   applyDockPosition();
   updateDock();
 
