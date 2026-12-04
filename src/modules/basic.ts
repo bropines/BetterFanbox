@@ -1,4 +1,5 @@
-import { getModuleSetting } from '../core/registry';
+import { getModuleSetting, isModuleEnabled, setModuleSetting } from '../core/registry';
+import { readRaw, writeRaw } from '../core/settings';
 import type { PfdModule, SettingValue } from '../core/types';
 import { LANG_SETTING, LANGUAGES, reloadLanguage } from '../i18n';
 import { FILE_TYPE_NAMES } from '../services/filters';
@@ -122,25 +123,70 @@ export const filtersModule: PfdModule = {
       ],
     },
     { key: 'fee', type: 'number', default: 500, min: 0, step: 100, unit: 'JPY', label: 'Price', visibleIf: (get) => get('feeMode') !== 'off' },
-    {
-      key: 'idMode',
-      type: 'select',
-      default: 'off',
-      label: 'Post ID',
-      options: [
-        { value: 'off', label: 'Any' },
-        { value: '>', label: 'Greater than' },
-        { value: '<', label: 'Less than' },
-      ],
-    },
-    { key: 'id', type: 'number', default: 0, min: 0, label: 'ID', visibleIf: (get) => get('idMode') !== 'off' },
-    { key: 'dateFrom', type: 'date', default: '', label: 'Published from' },
-    { key: 'dateTo', type: 'date', default: '', label: 'Published until' },
     { key: 'titleMust', type: 'list', default: [], label: 'Title contains one of', hint: 'One word per line. Empty: any title.' },
     { key: 'titleNot', type: 'list', default: [], label: 'Title contains none of' },
     { key: 'nameMust', type: 'list', default: [], label: 'File name contains one of' },
     { key: 'nameNot', type: 'list', default: [], label: 'File name contains none of' },
   ],
+};
+
+/** Which posts of a list a task takes. Set in the panel, above the actions; kept between tasks. */
+export const scopeModule: PfdModule = {
+  id: 'scope',
+  name: 'Crawl range',
+  description: 'All posts, a date range, an ID range or the newest posts. Also set in the download panel.',
+  group: 'core',
+  section: 'filters',
+  pages: 'any',
+  locked: true,
+  settings: [
+    {
+      key: 'mode',
+      type: 'select',
+      default: 'all',
+      label: 'Take',
+      options: [
+        { value: 'all', label: 'All posts' },
+        { value: 'date', label: 'By date' },
+        { value: 'id', label: 'By post ID' },
+        { value: 'count', label: 'Newest posts' },
+      ],
+    },
+    { key: 'dateFrom', type: 'date', default: '', label: 'Published from', visibleIf: (get) => get('mode') === 'date' },
+    { key: 'dateTo', type: 'date', default: '', label: 'Published until', visibleIf: (get) => get('mode') === 'date' },
+    { key: 'idFrom', type: 'number', default: 0, min: 0, label: 'From post ID', visibleIf: (get) => get('mode') === 'id' },
+    { key: 'idTo', type: 'number', default: 0, min: 0, label: 'Up to post ID', hint: '0: no bound.', visibleIf: (get) => get('mode') === 'id' },
+    {
+      key: 'count',
+      type: 'number',
+      default: 20,
+      min: 1,
+      max: 10000,
+      label: 'How many',
+      hint: 'Per creator when downloading followed creators.',
+      visibleIf: (get) => get('mode') === 'count',
+    },
+  ],
+  setup() {
+    // Before 6.x the date and ID bounds were filters: carry them over once, so no task suddenly takes everything
+    const old = (key: string) => readRaw(`mod.filters.${key}`);
+    const from = old('dateFrom');
+    const to = old('dateTo');
+    const idMode = old('idMode');
+    const id = Number(old('id') ?? 0);
+    if (from === undefined && to === undefined && idMode === undefined) return;
+    if (isModuleEnabled('filters')) {
+      if (from || to) {
+        setModuleSetting('scope', 'mode', 'date');
+        setModuleSetting('scope', 'dateFrom', String(from ?? ''));
+        setModuleSetting('scope', 'dateTo', String(to ?? ''));
+      } else if (idMode === '>' || idMode === '<') {
+        setModuleSetting('scope', 'mode', 'id');
+        setModuleSetting('scope', idMode === '>' ? 'idFrom' : 'idTo', Math.max(0, idMode === '>' ? id + 1 : id - 1));
+      }
+    }
+    for (const key of ['dateFrom', 'dateTo', 'idMode', 'id']) writeRaw(`mod.filters.${key}`, undefined);
+  },
 };
 
 export const textModule: PfdModule = {

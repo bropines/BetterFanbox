@@ -233,13 +233,6 @@
     "mod.filters.setting.feeMode.option.=": "일치",
     "mod.filters.setting.feeMode.option.<=": "이하",
     "mod.filters.setting.fee": "가격",
-    "mod.filters.setting.idMode": "게시물 ID",
-    "mod.filters.setting.idMode.option.off": "제한 없음",
-    "mod.filters.setting.idMode.option.>": "보다 큼",
-    "mod.filters.setting.idMode.option.<": "보다 작음",
-    "mod.filters.setting.id": "ID",
-    "mod.filters.setting.dateFrom": "게시 시작일",
-    "mod.filters.setting.dateTo": "게시 종료일",
     "mod.filters.setting.titleMust": "제목에 다음 중 하나 포함",
     "mod.filters.setting.titleMust.hint": "한 줄에 한 단어. 비워 두면 모든 제목 허용.",
     "mod.filters.setting.titleNot": "제목에 다음 항목 제외",
@@ -273,6 +266,8 @@
     "mod.notify.description": "작업 완료 시 데스크톱 알림을 표시하고 탭 제목에 진행률을 표시합니다.",
     "mod.notify.setting.desktop": "작업 완료 시 데스크톱 알림",
     "mod.notify.setting.onlyHidden": "탭이 백그라운드에 있을 때만",
-    "mod.notify.setting.title": "탭 제목에 진행률 표시"
+    "mod.notify.setting.title": "탭 제목에 진행률 표시",
+    "mod.scope.setting.dateFrom": "게시 시작일",
+    "mod.scope.setting.dateTo": "게시 종료일"
   }
 }

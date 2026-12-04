@@ -233,13 +233,6 @@
     "mod.filters.setting.feeMode.option.=": "一致",
     "mod.filters.setting.feeMode.option.<=": "以下",
     "mod.filters.setting.fee": "価格",
-    "mod.filters.setting.idMode": "投稿 ID",
-    "mod.filters.setting.idMode.option.off": "指定なし",
-    "mod.filters.setting.idMode.option.>": "より大きい",
-    "mod.filters.setting.idMode.option.<": "より小さい",
-    "mod.filters.setting.id": "ID",
-    "mod.filters.setting.dateFrom": "公開日（開始）",
-    "mod.filters.setting.dateTo": "公開日（終了）",
     "mod.filters.setting.titleMust": "タイトルに含める語句",
     "mod.filters.setting.titleMust.hint": "1行に1語入力。空欄の場合はすべて対象。",
     "mod.filters.setting.titleNot": "タイトルから除外する語句",
@@ -273,6 +266,8 @@
     "mod.notify.description": "タスク完了時のデスクトップ通知と、タブタイトルでの進捗表示。",
     "mod.notify.setting.desktop": "タスク完了時にデスクトップ通知を表示",
     "mod.notify.setting.onlyHidden": "タブがバックグラウンドにあるときのみ",
-    "mod.notify.setting.title": "タブタイトルに進捗を表示"
+    "mod.notify.setting.title": "タブタイトルに進捗を表示",
+    "mod.scope.setting.dateFrom": "公開日（開始）",
+    "mod.scope.setting.dateTo": "公開日（終了）"
   }
 }

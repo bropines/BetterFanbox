@@ -144,6 +144,7 @@ export const downloadCreatorModule: PfdModule = {
   setup() {
     registerAction({
       id: 'creator',
+      scoped: true,
       moduleId: 'download.creator',
       pages: ['creator', 'posts', 'post'],
       order: 20,
@@ -166,6 +167,7 @@ export const downloadTagModule: PfdModule = {
   setup() {
     registerAction({
       id: 'tag',
+      scoped: true,
       moduleId: 'download.tag',
       pages: ['tag'],
       order: 15,
@@ -189,6 +191,7 @@ export const downloadSupportingModule: PfdModule = {
   setup() {
     registerAction({
       id: 'supporting',
+      scoped: true,
       moduleId: 'download.supporting',
       pages: ['home', 'supporting'],
       order: 30,
@@ -211,6 +214,7 @@ export const downloadFollowingModule: PfdModule = {
   setup() {
     registerAction({
       id: 'following',
+      scoped: true,
       moduleId: 'download.following',
       pages: ['home', 'following', 'supporting'],
       order: 40,

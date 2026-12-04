@@ -28,7 +28,7 @@ function reconcile(): void {
   if (href !== lastHref) {
     lastHref = href;
     const page = pageFromUrl(href);
-    pageListeners.forEach((fn) => fn(page));
+    [...pageListeners].forEach((fn) => fn(page));
     syncModules(page);
   }
   updateModules();

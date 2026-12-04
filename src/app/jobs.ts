@@ -4,6 +4,7 @@ import { getPlatform, type ConflictAction } from '../platform';
 import { OPEN_FILE_FILTER, OPEN_POST_FILTER, FILE_TYPE_NAMES, splitWords, type FileFilter, type PostFilter } from '../services/filters';
 import { DEFAULT_FILE_TEMPLATE, DEFAULT_IMAGE_TEMPLATE } from '../services/naming';
 import { canStreamArchive, pickArchiveFile } from '../services/archive';
+import { scopeFromSettings, type ScopeMode, type ScopeSettings } from '../services/scope';
 import { Job, type DownloadMode, type JobEnv, type JobSource } from '../services/job';
 import { addBytes, bytesToday, loadLimits } from '../services/limits';
 import { Emitter } from '../utils/emitter';
@@ -24,12 +25,6 @@ export function isBusy(): boolean {
   return !!current && current.state.phase !== 'done' && current.state.phase !== 'stopped';
 }
 
-const date = (value: string, endOfDay = false) => {
-  if (!value) return 0;
-  const ms = Date.parse(value + (endOfDay ? 'T23:59:59' : 'T00:00:00'));
-  return Number.isFinite(ms) ? ms : 0;
-};
-
 export function postFilterFromSettings(): PostFilter {
   if (!isModuleEnabled('filters')) return OPEN_POST_FILTER;
   const s = <T>(key: string) => getModuleSetting('filters', key) as T;
@@ -38,13 +33,19 @@ export function postFilterFromSettings(): PostFilter {
     paid: s<boolean>('paid'),
     feeMode: s<PostFilter['feeMode']>('feeMode'),
     fee: s<number>('fee'),
-    idMode: s<PostFilter['idMode']>('idMode'),
-    id: s<number>('id'),
-    dateFrom: date(s<string>('dateFrom')),
-    dateTo: date(s<string>('dateTo'), true),
+    // The date and ID range moved to the crawl range (scopeFromSettings)
+    idMode: 'off',
+    id: 0,
+    dateFrom: 0,
+    dateTo: 0,
     titleMust: splitWords(s<string[]>('titleMust')),
     titleNot: splitWords(s<string[]>('titleNot')),
   };
+}
+
+export function scopeSettings(): ScopeSettings {
+  const s = <T>(key: string) => getModuleSetting('scope', key) as T;
+  return { mode: s<ScopeMode>('mode'), dateFrom: s<string>('dateFrom'), dateTo: s<string>('dateTo'), idFrom: s<number>('idFrom'), idTo: s<number>('idTo'), count: s<number>('count') };
 }
 
 export function fileFilterFromSettings(): FileFilter {
@@ -110,6 +111,7 @@ export function buildEnv(options: StartOptions = {}, label = ''): JobEnv {
   return {
     api: getApi(),
     postFilter: postFilterFromSettings(),
+    scope: scopeFromSettings(scopeSettings()),
     parse: {
       imageSize: getModuleSetting<'original' | 'thumbnail'>('download', 'imageSize'),
       cover: isModuleEnabled('content.cover'),

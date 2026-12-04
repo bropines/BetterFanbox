@@ -10,6 +10,7 @@ import { el } from '../utils/dom';
 import type { IconName } from './icons';
 import { addKitStyles, button, checkbox, getKitRoot, kitIcon, portal, progress, setProgress, tooltip } from './kit';
 import { bump, enterRow, popIn, popOut } from './motion';
+import { listedView, scopeBlock } from './crawl';
 import { openSettings } from './settings';
 import { appStyles } from './styles';
 import { actionButton, holdButton, ring, stat, stepProgress } from './widgets';
@@ -66,10 +67,13 @@ class JobView {
   private readonly controls = el('div', { className: 'pfd-row' });
   private readonly feed = el('ul', { className: 'pfd-feed', ariaLive: 'polite' });
   private readonly label = el('div', { className: 'pfd-job__label' });
+  private readonly listedSlot = el('div', {});
   private frame = 0;
   private waitTimer: ReturnType<typeof setInterval> | null = null;
   private offs: Array<() => void> = [];
   private controlsKey = '';
+  private listed: ReturnType<typeof listedView> | null = null;
+  private listedSize = -1;
 
   constructor(readonly job: Job) {
     this.label.textContent = job.label;
@@ -83,6 +87,7 @@ class JobView {
       this.controls,
       this.feed,
     ]);
+    this.root.insertBefore(this.listedSlot, this.controls);
     job.activity.slice(-30).forEach((item) => this.addActivity(item, false));
     this.offs.push(
       job.on('change', () => this.schedule()),
@@ -160,7 +165,28 @@ class JobView {
       }
     } else this.banner.hidden = true;
 
+    this.renderListed(finished);
     this.renderControls();
+  }
+
+  /** "Only list": the posts found so far, to tick before choosing how to save. */
+  private renderListed(finished: boolean): void {
+    const waiting = !finished && this.job.downloadMode === null;
+    if (!waiting) {
+      if (this.listed) {
+        this.listedSlot.replaceChildren();
+        this.listed = null;
+      }
+      return;
+    }
+    if (!this.listed) {
+      this.listed = listedView(this.job);
+      this.listedSlot.replaceChildren(this.listed);
+      this.listedSize = this.job.listed.length;
+    } else if (this.job.listed.length !== this.listedSize) {
+      this.listedSize = this.job.listed.length;
+      this.listed.refresh();
+    }
   }
 
   private countdown(until: number): string {
@@ -295,6 +321,10 @@ function renderBody(): void {
   }
 
   const actions = page ? actionsFor(page) : [];
+  if (actions.some((a) => a.scoped) && !busy) {
+    parts.push(el('div', { className: 'pfd-panel__section-title' }, [t('scope.title')]));
+    parts.push(scopeBlock());
+  }
   if (actions.length) {
     parts.push(el('div', { className: 'pfd-panel__section-title' }, [t('panel.actions')]));
     parts.push(onlyNewOption());

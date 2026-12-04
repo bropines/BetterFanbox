@@ -14,7 +14,7 @@ chrome.runtime.onMessage.addListener((message: ToContent) => {
     const { ok, bytes, canceled, serverFailed, error } = message;
     resolve({ ok, bytes, canceled, serverFailed, error });
   } else if (message?.type === 'pfd:open') {
-    openHandlers.forEach((fn) => fn());
+    [...openHandlers].forEach((fn) => fn());
   }
 });
 

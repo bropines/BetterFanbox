@@ -8,6 +8,7 @@ import type { DownloadRequest } from '../src/platform/types';
 import { OPEN_FILE_FILTER, OPEN_POST_FILTER } from '../src/services/filters';
 import { hasFile, resetHistoryForTests } from '../src/services/history';
 import { Job, type JobEnv, type JobState } from '../src/services/job';
+import { ALL_POSTS } from '../src/services/scope';
 import { DEFAULT_FILE_TEMPLATE, DEFAULT_IMAGE_TEMPLATE } from '../src/services/naming';
 
 const user = { userId: '1', name: 'Artist', iconUrl: '' };
@@ -206,5 +207,52 @@ describe('job pipeline', () => {
     const again = await runToEnd(retry);
     expect(again.files.done).toBe(first.failedItems.length);
     expect(saved).toEqual(first.failedItems.map((f) => f.item.filename));
+  });
+
+  it('a date range stops paging once the pages are older than the range', async () => {
+    const { api, calls } = fakeApi();
+    const scope = { ...ALL_POSTS, dateFrom: Date.parse('2026-03-01T00:00:00+09:00') };
+    await runToEnd(new Job({ kind: 'creator', creatorId: 'artist' }, 'test', env(api, { scope })));
+    expect(calls.lists).toEqual(['page1']);
+    expect(calls.posts).toEqual(['3']);
+  });
+
+  it('the newest-N limit stops the crawl after N posts', async () => {
+    const { api, calls } = fakeApi();
+    const state = await runToEnd(new Job({ kind: 'creator', creatorId: 'artist' }, 'test', env(api, { scope: { ...ALL_POSTS, limit: 1 } })));
+    expect(calls.lists).toEqual(['page1']);
+    expect(calls.posts).toEqual(['3']);
+    expect(state.files.done).toBe(1);
+  });
+
+  it('an ID range skips posts outside it without reading them', async () => {
+    const { api, calls } = fakeApi();
+    await runToEnd(new Job({ kind: 'creator', creatorId: 'artist' }, 'test', env(api, { scope: { ...ALL_POSTS, idFrom: 1, idTo: 2 } })));
+    expect(calls.posts).toEqual(['1']);
+  });
+
+  it('listed posts can be left out before downloading', async () => {
+    const { api } = fakeApi();
+    const job = new Job({ kind: 'creator', creatorId: 'artist' }, 'test', env(api, { mode: 'collect' }));
+    await job.run();
+    expect(job.listed.map((p) => p.id)).toEqual(['3', '2', '1']);
+    job.setIncluded(['3'], false);
+    expect(job.state.files.total).toBe(2);
+    expect(job.listed.find((p) => p.id === '3')?.included).toBe(false);
+    expect(job.listedFiles().some((f) => f.postId === '3')).toBe(false);
+    const done = new Promise<JobState>((resolve) => job.on('finish', resolve));
+    expect(await job.startDownloads('files')).toBe(true);
+    await done;
+    expect(saved).toHaveLength(2);
+    expect(saved.some((f) => f.includes('Post 3'))).toBe(false);
+  });
+
+  it('nothing picked: downloading does not start', async () => {
+    const { api } = fakeApi();
+    const job = new Job({ kind: 'creator', creatorId: 'artist' }, 'test', env(api, { mode: 'collect' }));
+    await job.run();
+    job.setIncluded(['1', '2', '3'], false);
+    expect(await job.startDownloads('files')).toBe(false);
+    expect(job.state.phase).toBe('ready');
   });
 });

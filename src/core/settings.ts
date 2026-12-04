@@ -53,8 +53,8 @@ export function writeRaw(key: string, value: SettingValue | undefined): void {
   if (JSON.stringify(before) === JSON.stringify(value)) return;
   const current = values[key];
   if (current === undefined) return;
-  listeners.get(key)?.forEach((fn) => fn(current));
-  anyListeners.forEach((fn) => fn(key, current));
+  [...(listeners.get(key) ?? [])].forEach((fn) => fn(current));
+  [...anyListeners].forEach((fn) => fn(key, current));
 }
 
 export function onRawChange(key: string, fn: (value: SettingValue) => void): () => void {
@@ -84,8 +84,8 @@ export function replaceSettings(next: Record<string, SettingValue>): void {
     if (JSON.stringify(before[key]) === JSON.stringify(values[key])) continue;
     const value = values[key];
     if (value === undefined) continue;
-    listeners.get(key)?.forEach((fn) => fn(value));
-    anyListeners.forEach((fn) => fn(key, value));
+    [...(listeners.get(key) ?? [])].forEach((fn) => fn(value));
+    [...anyListeners].forEach((fn) => fn(key, value));
   }
 }
 

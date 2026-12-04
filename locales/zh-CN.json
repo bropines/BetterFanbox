@@ -233,13 +233,6 @@
     "mod.filters.setting.feeMode.option.=": "等于",
     "mod.filters.setting.feeMode.option.<=": "不高于",
     "mod.filters.setting.fee": "价格",
-    "mod.filters.setting.idMode": "投稿 ID",
-    "mod.filters.setting.idMode.option.off": "不限",
-    "mod.filters.setting.idMode.option.>": "大于",
-    "mod.filters.setting.idMode.option.<": "小于",
-    "mod.filters.setting.id": "ID",
-    "mod.filters.setting.dateFrom": "发布时间不早于",
-    "mod.filters.setting.dateTo": "发布时间不晚于",
     "mod.filters.setting.titleMust": "标题必须包含任一词",
     "mod.filters.setting.titleMust.hint": "每行一个关键词，留空则不限制标题。",
     "mod.filters.setting.titleNot": "标题不能包含以下词",
@@ -273,6 +266,8 @@
     "mod.notify.description": "任务结束时显示桌面通知，并在标签页标题中显示进度。",
     "mod.notify.setting.desktop": "任务结束时显示桌面通知",
     "mod.notify.setting.onlyHidden": "仅在标签页处于后台时通知",
-    "mod.notify.setting.title": "在标签页标题中显示进度"
+    "mod.notify.setting.title": "在标签页标题中显示进度",
+    "mod.scope.setting.dateFrom": "发布时间不早于",
+    "mod.scope.setting.dateTo": "发布时间不晚于"
   }
 }

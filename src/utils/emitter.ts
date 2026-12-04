@@ -10,7 +10,7 @@ export class Emitter<Events extends Record<string, unknown>> {
   }
 
   emit<K extends keyof Events>(event: K, payload: Events[K]): void {
-    this.handlers.get(event)?.forEach((fn) => {
+    [...(this.handlers.get(event) ?? [])].forEach((fn) => {
       try {
         (fn as (payload: Events[K]) => void)(payload);
       } catch (error) {

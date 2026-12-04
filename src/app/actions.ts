@@ -23,6 +23,8 @@ export interface PanelAction {
   run: (page: PageInfo, mode?: DownloadMode) => void | Promise<unknown>;
   /** Offers the "into folders" and "only list" variants next to the main button. Default true. */
   modes?: boolean;
+  /** Walks a list of posts, so the crawl range in the panel applies. */
+  scoped?: boolean;
 }
 
 const actions = new Map<string, PanelAction>();

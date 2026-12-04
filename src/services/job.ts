@@ -7,6 +7,7 @@ import { getPlatform } from '../platform';
 import { Emitter } from '../utils/emitter';
 import { ArchiveWriter, pickArchiveFile, type EntryMeta } from './archive';
 import { postSkipReason, type PostFilter } from './filters';
+import { ALL_POSTS, outOfScope, pastScope, type CrawlScope } from './scope';
 import { hasFile, isPostDone, loadHistory, recordFile, recordPost, flushHistory } from './history';
 import { buildFileName, isImageExt, type NamingOptions } from './naming';
 import { parsePost, type ParseOptions, type PostResult } from './parse';
@@ -33,6 +34,8 @@ export type JobSource =
 export interface JobEnv {
   api: FanboxApi;
   postFilter: PostFilter;
+  /** Date or ID range, or the newest N posts (lists only; a post or a selection ignores it). */
+  scope?: CrawlScope;
   parse: ParseOptions;
   naming: { image: string; file: string; options: NamingOptions };
   text: null | { format: 'txt' | 'html'; labels: TextLabels };
@@ -110,6 +113,16 @@ interface PostGroup {
   items: DownloadItem[];
 }
 
+/** A listed post as the panel shows it before downloading (collect mode). */
+export interface ListedPost {
+  id: string;
+  title: string;
+  date: string;
+  creator: string;
+  files: number;
+  included: boolean;
+}
+
 let activityId = 0;
 
 export class Job extends Emitter<JobEvents> {
@@ -137,6 +150,10 @@ export class Job extends Emitter<JobEvents> {
   private writer: ArchiveWriter | null = null;
   /** Posts listed in collect mode, queued once the user picks how to save. */
   private collected: PostGroup[] = [];
+  /** Posts left out of the listed ones by the user. */
+  private readonly excluded = new Set<string>();
+  /** Posts taken from the current list (for the newest-N limit). */
+  private taken = 0;
 
   constructor(
     readonly source: JobSource,
@@ -161,6 +178,38 @@ export class Job extends Emitter<JobEvents> {
   /** How files are saved: null until the user picks (collect mode). */
   get downloadMode(): 'zip' | 'files' | null {
     return this.mode;
+  }
+
+  /** The posts listed so far (collect mode), newest first as found. */
+  get listed(): ListedPost[] {
+    return this.collected.map(({ post, items }) => ({
+      id: post.id,
+      title: post.title,
+      date: post.publishedDatetime ?? '',
+      creator: post.creatorId ?? '',
+      files: items.length,
+      included: !this.excluded.has(post.id),
+    }));
+  }
+
+  /** Includes or leaves out a listed post before downloading. */
+  setIncluded(postIds: string[], included: boolean): void {
+    if (this.mode) return;
+    for (const id of postIds) {
+      const group = this.collected.find((g) => g.post.id === id);
+      if (!group || this.excluded.has(id) === !included) continue;
+      if (included) this.excluded.delete(id);
+      else this.excluded.add(id);
+      this.state.files.total += included ? group.items.length : -group.items.length;
+    }
+    this.changed();
+  }
+
+  /** Every listed file with its address, for "save the list". */
+  listedFiles(): Array<{ postId: string; title: string; filename: string; url: string | null }> {
+    return this.collected
+      .filter((g) => !this.excluded.has(g.post.id))
+      .flatMap(({ post, items }) => items.map((i) => ({ postId: post.id, title: post.title, filename: i.filename, url: i.url ?? null })));
   }
 
   get signal(): AbortSignal {
@@ -222,9 +271,10 @@ export class Job extends Emitter<JobEvents> {
     if (this.finished || this.closing) return false;
     if (!this.mode) {
       const chosen = mode ?? 'zip';
+      const groups = this.collected.filter((g) => !this.excluded.has(g.post.id));
+      if (!groups.length) return false;
       if (chosen === 'zip' && !(await this.openArchive())) return false;
       this.mode = chosen;
-      const groups = this.collected;
       this.collected = [];
       for (const group of groups) this.queueGroup(group, true);
     }
@@ -392,9 +442,9 @@ export class Job extends Emitter<JobEvents> {
         let next: string | null = null;
         do {
           const page = await api.supporting(next, signal);
-          const allKnown = await this.handleItems(page.items);
+          const { allKnown, stop } = await this.handleItems(page.items);
           next = page.nextUrl;
-          if (this.env.onlyNew && allKnown) break;
+          if (stop || (this.env.onlyNew && allKnown)) break;
         } while (next && !signal.aborted);
         break;
       }
@@ -414,8 +464,9 @@ export class Job extends Emitter<JobEvents> {
         let next: string | null = null;
         do {
           const page = await api.tagged(user.userId, source.tag, next, signal);
-          await this.handleItems(page.items);
+          const { stop } = await this.handleItems(page.items);
           next = page.nextUrl;
+          if (stop) break;
         } while (next && !signal.aborted);
         break;
       }
@@ -432,25 +483,33 @@ export class Job extends Emitter<JobEvents> {
       this.log('error', t('job.creatorFailed', { creator: creatorId, error: String((error as Error).message) }));
       return;
     }
+    // The newest-N limit counts per creator
+    this.taken = 0;
     for (const url of urls) {
       if (this.signal.aborted) return;
       const items = await api.creatorList(url, this.signal);
-      const allKnown = await this.handleItems(items);
+      const { allKnown, stop } = await this.handleItems(items);
       // Lists are newest first: a page where everything is known means the rest is known too
-      if (this.env.onlyNew && allKnown) break;
+      if (stop || (this.env.onlyNew && allKnown)) break;
     }
   }
 
-  /** Returns true when every post on the page was already saved (for "only new"). */
-  private async handleItems(items: PostListItem[]): Promise<boolean> {
+  /**
+   * allKnown: every post on the page was already saved (for "only new"). stop: the range or the
+   * newest-N limit is used up, so the next pages are not needed.
+   */
+  private async handleItems(items: PostListItem[]): Promise<{ allKnown: boolean; stop: boolean }> {
+    const scope = this.env.scope ?? ALL_POSTS;
     let known = 0;
     for (const item of items) {
-      if (this.signal.aborted) return false;
+      if (this.signal.aborted) return { allKnown: false, stop: true };
+      if (scope.limit && this.taken >= scope.limit) return { allKnown: false, stop: true };
       this.state.posts.seen++;
-      if (postSkipReason(this.env.postFilter, item)) {
+      if (outOfScope(scope, item) || postSkipReason(this.env.postFilter, item)) {
         this.state.posts.skippedFilter++;
         continue;
       }
+      this.taken++;
       if (this.env.onlyNew && isPostDone(item.id, item.updatedDatetime)) {
         this.state.posts.skippedKnown++;
         known++;
@@ -465,7 +524,10 @@ export class Job extends Emitter<JobEvents> {
       await this.readPost(item.id, item.updatedDatetime);
     }
     this.changed();
-    return items.length > 0 && known === items.length;
+    return {
+      allKnown: items.length > 0 && known === items.length,
+      stop: (!!scope.limit && this.taken >= scope.limit) || pastScope(scope, items),
+    };
   }
 
   private async readPost(postId: string, updated: string | null): Promise<void> {

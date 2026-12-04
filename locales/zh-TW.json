@@ -233,13 +233,6 @@
     "mod.filters.setting.feeMode.option.=": "等於",
     "mod.filters.setting.feeMode.option.<=": "不高於",
     "mod.filters.setting.fee": "價格",
-    "mod.filters.setting.idMode": "投稿 ID",
-    "mod.filters.setting.idMode.option.off": "不限",
-    "mod.filters.setting.idMode.option.>": "大於",
-    "mod.filters.setting.idMode.option.<": "小於",
-    "mod.filters.setting.id": "ID",
-    "mod.filters.setting.dateFrom": "發布時間不早於",
-    "mod.filters.setting.dateTo": "發布時間不晚於",
     "mod.filters.setting.titleMust": "標題必須包含任一詞",
     "mod.filters.setting.titleMust.hint": "每行一個關鍵字，留空則不限制標題。",
     "mod.filters.setting.titleNot": "標題不能包含以下詞",
@@ -273,6 +266,8 @@
     "mod.notify.description": "任務結束時顯示桌面通知，並在分頁標題中顯示進度。",
     "mod.notify.setting.desktop": "任務結束時顯示桌面通知",
     "mod.notify.setting.onlyHidden": "僅在分頁位於背景時通知",
-    "mod.notify.setting.title": "在分頁標題中顯示進度"
+    "mod.notify.setting.title": "在分頁標題中顯示進度",
+    "mod.scope.setting.dateFrom": "發布時間不早於",
+    "mod.scope.setting.dateTo": "發布時間不晚於"
   }
 }

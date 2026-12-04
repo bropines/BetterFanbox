@@ -62,7 +62,7 @@ export function reloadLanguage(): void {
   if (next === active && (next === 'en' || pack)) return;
   active = next;
   pack = PACKS[next] ?? null;
-  listeners.forEach((fn) => fn(active));
+  [...listeners].forEach((fn) => fn(active));
 }
 
 export function onLanguageChange(fn: (code: string) => void): () => void {

@@ -37,7 +37,7 @@ export function loadHistory(): Promise<void> {
 
 function changed(): void {
   dirty = true;
-  listeners.forEach((fn) => fn());
+  [...listeners].forEach((fn) => fn());
   if (!timer) timer = setTimeout(() => void flushHistory(), FLUSH_DELAY);
 }
 

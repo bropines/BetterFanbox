@@ -17,7 +17,7 @@ let currentPage: PageInfo | null = null;
 export const settingKey = (id: string, key: string) => `mod.${id}.${key}`;
 
 function emit(event: RegistryEvent): void {
-  registryListeners.forEach((fn) => {
+  [...registryListeners].forEach((fn) => {
     try {
       fn(event);
     } catch (error) {
