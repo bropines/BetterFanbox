@@ -50,7 +50,7 @@ export default defineConfig(({ mode }) => {
             'GM_notification',
             'GM_info',
           ],
-          'run-at': 'document-idle',
+          'run-at': 'document-start',
           noframes: true,
         },
         build: {

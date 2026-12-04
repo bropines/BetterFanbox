@@ -10,11 +10,14 @@ import { ensureKit } from '../ui/kit';
 import { togglePanel } from '../ui/panel';
 import { pageStyles } from '../ui/styles';
 import { READY_ATTR } from '../services/preloadStyle';
+import { dropEarlyTheme, paintEarlyTheme } from '../services/earlyTheme';
 
 /** Shared start-up of the extension content script and the userscript. */
 export async function boot(platform: Platform): Promise<void> {
   if ((window as { __pfdBooted?: boolean }).__pfdBooted) return;
   (window as { __pfdBooted?: boolean }).__pfdBooted = true;
+  // First thing, synchronously: the last site theme, before the page is drawn
+  paintEarlyTheme();
   setPlatform(platform);
   await loadSettings();
   reloadLanguage();
@@ -28,6 +31,8 @@ export async function boot(platform: Platform): Promise<void> {
   startRouter();
   // The modules have mounted, the site theme included: the optional preload userstyle steps aside
   document.documentElement.setAttribute(READY_ATTR, '');
+  // The theme has replaced the early copy, or is off on this page
+  dropEarlyTheme();
   platform.onOpenRequest(() => togglePanel());
   const flush = () => {
     void flushSettings();

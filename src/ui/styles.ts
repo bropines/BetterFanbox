@@ -135,7 +135,7 @@ export const appStyles = String.raw`
 .pfd-selbar__count { font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* ---- settings ---- */
-.pfd-settings { display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+.pfd-settings { display: flex; flex-direction: column; gap: 12px; min-height: 0; padding-bottom: 16px; }
 .pfd-settings__search { position: relative; }
 .pfd-settings__search .pfd-ui-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 15px; height: 15px; color: var(--pfd-muted-foreground); pointer-events: none; }
 .pfd-settings__search input { padding-left: 32px; }

@@ -52,7 +52,7 @@ const manifest = {
       js: ['js/content.js'],
       matches: ['https://*.fanbox.cc/*'],
       exclude_matches: ['https://api.fanbox.cc/*', 'https://downloads.fanbox.cc/*'],
-      run_at: 'document_idle',
+      run_at: 'document_start',
     },
   ],
   background: {

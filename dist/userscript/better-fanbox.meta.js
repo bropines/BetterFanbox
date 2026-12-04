@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            BetterFanbox
 // @namespace       https://github.com/bropines/BetterFanbox
-// @version         6.1.10
+// @version         6.1.11
 // @author          bropines (rework), xuejianxianzun (original)
 // @description     pixivFANBOX, better: download posts, images and files (one post, a creator, supported creators, a tag) as an archive or folders; site themes.
 // @description:ru  pixivFANBOX, только лучше: скачивание постов, картинок и файлов (пост, автор, поддерживаемые, тег) архивом или по папкам; темы сайта.
@@ -27,6 +27,6 @@
 // @grant           GM_registerMenuCommand
 // @grant           GM_setValue
 // @grant           GM_xmlhttpRequest
-// @run-at          document-idle
+// @run-at          document-start
 // @noframes
 // ==/UserScript==

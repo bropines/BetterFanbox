@@ -22,6 +22,7 @@ import { button, toast } from '../ui/kit';
 import { el } from '../utils/dom';
 import { applyKitTheme } from './basic';
 import { setSitePalette } from '../ui/kitPalette';
+import { dropEarlyTheme, EARLY_MAX_CHARS, saveEarlyTheme } from '../services/earlyTheme';
 import { installedPreload, preloadOptionLabel, PRELOAD_STYLE_REVISION, PRELOAD_STYLE_URL, STYLUS_URL } from '../services/preloadStyle';
 import { badge } from '../ui/kit';
 import { backdropSample, colorDot, glyph, paletteSwatch, previewBlock, sitePreview } from '../ui/previews';
@@ -101,14 +102,32 @@ function apply(): void {
     styleEl.dataset.pfd = '';
     (document.head ?? document.documentElement).append(styleEl);
   }
-  styleEl.textContent = buildThemeCss();
+  const css = buildThemeCss();
+  styleEl.textContent = css;
+  dropEarlyTheme();
+  cacheEarly(css);
   const base = palette();
   document.documentElement.dataset.pfdSiteTheme = isDarkPalette(base) ? 'dark' : 'light';
   setSitePalette(base);
   applyKitTheme();
 }
 
+let cacheTimer = 0;
+
+/** Keeps the theme for the next page load (src/services/earlyTheme.ts); not on every colour drag. */
+function cacheEarly(css: string): void {
+  clearTimeout(cacheTimer);
+  cacheTimer = window.setTimeout(() => {
+    let cached = css;
+    // A picked picture can be megabytes: cache the theme without the backdrop then
+    if (cached.length > EARLY_MAX_CHARS) cached = buildThemeCss().replace(/html::before{[^}]*}/, '');
+    // "When the system is dark": the cached copy keeps the condition
+    saveEarlyTheme(get<string>('when') === 'system' ? `@media (prefers-color-scheme: dark){${cached}}` : cached);
+  }, 600);
+}
+
 function remove(): void {
+  dropEarlyTheme();
   styleEl?.remove();
   styleEl = null;
   delete document.documentElement.dataset.pfdSiteTheme;
@@ -241,7 +260,8 @@ function settingsExtra(rerender: () => void): HTMLElement {
       el('div', { className: 'pfd-set__control pfd-row pfd-row--wrap' }, buttons),
       el('div', { className: 'pfd-set__hint' }, [t('theme.stylusHint')]),
     ]),
-    preloadBlock(),
+    // The extension paints the theme before the page is drawn; userscript managers may be a moment late
+    getPlatform().kind === 'extension' ? null : preloadBlock(),
   ]);
 }
 
@@ -374,6 +394,9 @@ export const siteThemeModule: PfdModule = {
       darkQuery?.removeEventListener('change', onScheme);
       document.removeEventListener('visibilitychange', rescan);
       remove();
+      // The theme is off: the next load starts plain
+      clearTimeout(cacheTimer);
+      saveEarlyTheme(null);
     });
   },
   update() {
