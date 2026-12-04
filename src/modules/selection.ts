@@ -107,7 +107,7 @@ function onCardClick(event: MouseEvent): void {
   toggle(card, event.shiftKey);
 }
 
-function renderBar(): void {
+function renderBar(animate = true): void {
   if (!selected.size) {
     bar?.remove();
     bar = null;
@@ -132,7 +132,7 @@ function renderBar(): void {
     bar.count = count;
     bar.setAttribute('role', 'toolbar');
     portal(bar);
-    void popIn(bar, 'bottom center');
+    if (animate) void popIn(bar, 'bottom center');
   }
   if (bar.count) rollNumber(bar.count, t('select.count', { count: selected.size }));
 }
@@ -169,7 +169,7 @@ export const selectionModule: PfdModule = {
       for (const card of cards()) card.querySelector(':scope > .pfd-card-check')?.setAttribute('aria-label', t('select.card'));
       bar?.remove();
       bar = null;
-      renderBar();
+      renderBar(false);
     });
     ctx.onCleanup(() => {
       offLanguage();

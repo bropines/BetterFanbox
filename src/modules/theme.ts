@@ -21,6 +21,7 @@ import {
 import { button, toast } from '../ui/kit';
 import { el } from '../utils/dom';
 import { applyKitTheme } from './basic';
+import { setSitePalette } from '../ui/kitPalette';
 
 /**
  * Site theme: recolours fanbox.cc (dark and light palettes, accent colour, backdrop gradients,
@@ -97,7 +98,9 @@ function apply(): void {
     (document.head ?? document.documentElement).append(styleEl);
   }
   styleEl.textContent = buildThemeCss();
-  document.documentElement.dataset.pfdSiteTheme = isDarkPalette(palette()) ? 'dark' : 'light';
+  const base = palette();
+  document.documentElement.dataset.pfdSiteTheme = isDarkPalette(base) ? 'dark' : 'light';
+  setSitePalette(base);
   applyKitTheme();
 }
 
@@ -105,6 +108,7 @@ function remove(): void {
   styleEl?.remove();
   styleEl = null;
   delete document.documentElement.dataset.pfdSiteTheme;
+  setSitePalette(null);
   applyKitTheme();
 }
 

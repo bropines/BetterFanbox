@@ -141,12 +141,26 @@ class JobView {
     this.sFailed.set(formatNumber(files.failed + posts.failed), files.failed + posts.failed ? 'danger' : 'default');
 
     const total = files.total;
-    setProgress(this.bar, total ? (handled / total) * 100 : state.crawlDone ? 100 : null);
-    this.line.replaceChildren(
-      el('span', {}, [total ? t('job.filesOf', { done: formatNumber(handled), total: formatNumber(total) }) : t('job.looking')]),
-      el('span', {}, [formatBytes(files.bytes)]),
-    );
-    this.current.textContent = finished ? '' : state.current;
+    const c = state.crawl;
+    const filesText = total ? t('job.filesOf', { done: formatNumber(handled), total: formatNumber(total) }) : '';
+    if (!state.crawlDone && !finished) {
+      // Scanning: posts read of those listed, or list pages of the known total
+      const ratio = c.toRead ? c.read / c.toRead : c.pagesTotal ? c.pages / c.pagesTotal : null;
+      setProgress(this.bar, ratio === null ? null : ratio * 100);
+      const scan = c.toRead
+        ? t('job.scanPosts', { read: formatNumber(c.read), total: formatNumber(c.toRead) })
+        : c.pagesTotal
+          ? t('job.scanPages', { page: formatNumber(c.pages), total: formatNumber(c.pagesTotal) })
+          : c.pages
+            ? t('job.scanPage', { page: formatNumber(c.pages) })
+            : t('job.looking');
+      this.line.replaceChildren(el('span', {}, [scan]), el('span', {}, [filesText || formatBytes(files.bytes)]));
+    } else {
+      setProgress(this.bar, total ? (handled / total) * 100 : state.crawlDone ? 100 : null);
+      this.line.replaceChildren(el('span', {}, [filesText || t('job.looking')]), el('span', {}, [formatBytes(files.bytes)]));
+    }
+    const creator = c.creatorsTotal && !state.crawlDone ? t('job.scanCreator', { n: c.creators, total: c.creatorsTotal, name: c.creatorName }) : '';
+    this.current.textContent = finished ? '' : [creator, state.current].filter(Boolean).join(' · ');
 
     // Rate-limit pause or daily limit
     const waiting = state.waitUntil > Date.now();
@@ -355,6 +369,7 @@ function buildPanel(): HTMLElement {
   ]);
   node.setAttribute('aria-label', 'BetterFanbox');
   node.dataset.side = side();
+  makeDraggable(node, node.querySelector<HTMLElement>('.pfd-panel__head')!);
   node.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
       e.stopPropagation();
@@ -364,6 +379,57 @@ function buildPanel(): HTMLElement {
   return node;
 }
 
+/** Keeps the panel inside the window (after a drag, a resize, or a smaller window than last time). */
+function placePanel(node: HTMLElement, x: number, y: number): void {
+  const rect = node.getBoundingClientRect();
+  const maxX = Math.max(8, window.innerWidth - rect.width - 8);
+  const maxY = Math.max(8, window.innerHeight - Math.min(rect.height, 120) - 8);
+  node.style.left = `${Math.round(Math.min(Math.max(8, x), maxX))}px`;
+  node.style.top = `${Math.round(Math.min(Math.max(8, y), maxY))}px`;
+  // Room below the dragged position, so the bottom of the panel stays on screen
+  node.style.maxHeight = `min(78vh, ${Math.max(160, window.innerHeight - parseInt(node.style.top, 10) - 8)}px)`;
+  node.dataset.moved = '';
+}
+
+function savedPosition(): [number, number] | null {
+  const m = /^(-?\d+),(-?\d+)$/.exec(getModuleSetting<string>('core', 'panelPos') || '');
+  return m ? [Number(m[1]), Number(m[2])] : null;
+}
+
+/** Drag the panel by its header; double-click the header to put it back next to the button. */
+function makeDraggable(node: HTMLElement, handle: HTMLElement): void {
+  handle.title = t('panel.dragHint');
+  handle.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0 || (event.target as HTMLElement).closest('button')) return;
+    const rect = node.getBoundingClientRect();
+    const dx = event.clientX - rect.left;
+    const dy = event.clientY - rect.top;
+    handle.setPointerCapture(event.pointerId);
+    node.dataset.dragging = '';
+    const move = (e: PointerEvent) => placePanel(node, e.clientX - dx, e.clientY - dy);
+    const up = () => {
+      handle.removeEventListener('pointermove', move);
+      handle.removeEventListener('pointerup', up);
+      handle.removeEventListener('pointercancel', up);
+      delete node.dataset.dragging;
+      if ('moved' in node.dataset) setModuleSetting('core', 'panelPos', `${parseInt(node.style.left, 10)},${parseInt(node.style.top, 10)}`);
+    };
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', up);
+    handle.addEventListener('pointercancel', up);
+  });
+  handle.addEventListener('dblclick', (event) => {
+    if ((event.target as HTMLElement).closest('button')) return;
+    node.style.left = node.style.top = node.style.maxHeight = '';
+    delete node.dataset.moved;
+    setModuleSetting('core', 'panelPos', '');
+  });
+}
+
+window.addEventListener('resize', () => {
+  if (panel && 'moved' in panel.dataset) placePanel(panel, parseInt(panel.style.left, 10), parseInt(panel.style.top, 10));
+});
+
 export function togglePanel(force?: boolean): void {
   const open = force ?? !panelOpen;
   if (open === panelOpen) return;
@@ -372,6 +438,8 @@ export function togglePanel(force?: boolean): void {
     panel = buildPanel();
     portal(panel);
     renderBody();
+    const pos = savedPosition();
+    if (pos) placePanel(panel, pos[0], pos[1]);
     void popIn(panel, side() === 'left' ? 'bottom left' : 'bottom right');
     panel.querySelector<HTMLElement>('.pfd-w-act, button')?.focus({ preventScroll: true });
   } else if (panel) {

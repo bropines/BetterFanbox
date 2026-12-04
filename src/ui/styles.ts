@@ -3,30 +3,32 @@ export const appStyles = String.raw`
 :host { font-family: var(--pfd-font); }
 
 /* ---- dock ---- */
-.pfd-dock { position: fixed; bottom: 24px; right: 24px; z-index: 90; width: 52px; height: 52px; border-radius: 999px;
+.pfd-dock { position: fixed; bottom: 24px; right: 24px; z-index: 90; width: var(--pfd-dock-size, 52px); height: var(--pfd-dock-size, 52px); border-radius: 999px;
   display: grid; place-items: center; cursor: pointer; border: 1px solid var(--pfd-border);
-  background: var(--pfd-primary); color: var(--pfd-primary-foreground); box-shadow: 0 8px 24px -6px rgba(0,0,0,.45);
+  background: var(--pfd-dock-bg, var(--pfd-primary)); color: var(--pfd-dock-fg, var(--pfd-primary-foreground)); box-shadow: 0 8px 24px -6px rgba(0,0,0,.45);
   transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s; }
 .pfd-dock[data-side="left"] { right: auto; left: 24px; }
 .pfd-dock:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 12px 28px -6px rgba(0,0,0,.5); }
 .pfd-dock:active { transform: scale(.94); }
 .pfd-dock:focus-visible { outline: 2px solid var(--pfd-ring); outline-offset: 3px; }
-.pfd-dock .pfd-ui-icon { width: 22px; height: 22px; }
+.pfd-dock .pfd-ui-icon { width: calc(var(--pfd-dock-size, 52px) * .42); height: calc(var(--pfd-dock-size, 52px) * .42); }
 .pfd-dock__badge { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
   background: var(--pfd-success); color: #fff; font: 600 11px/20px var(--pfd-font); text-align: center; box-shadow: 0 0 0 2px var(--pfd-background); }
 .pfd-dock__badge:empty { display: none; }
-.pfd-w-ring { position: absolute; inset: -5px; width: 62px; height: 62px; transform: rotate(-90deg); pointer-events: none; opacity: 0; transition: opacity .2s; }
+.pfd-w-ring { position: absolute; inset: -5px; width: calc(var(--pfd-dock-size, 52px) + 10px); height: calc(var(--pfd-dock-size, 52px) + 10px); transform: rotate(-90deg); pointer-events: none; opacity: 0; transition: opacity .2s; }
 .pfd-w-ring[data-active="true"] { opacity: 1; }
 .pfd-w-ring__track { stroke: transparent; }
 .pfd-w-ring__bar { stroke: var(--pfd-success); stroke-linecap: round; transition: stroke-dashoffset .4s cubic-bezier(.22,1,.36,1); }
 
 /* ---- panel ---- */
-.pfd-panel { position: fixed; bottom: 88px; right: 24px; z-index: 95; width: min(400px, calc(100vw - 32px)); max-height: min(78vh, 720px);
+.pfd-panel { position: fixed; bottom: calc(var(--pfd-dock-size, 52px) + 36px); right: 24px; z-index: 95; width: min(400px, calc(100vw - 32px)); max-height: min(78vh, 720px);
   display: flex; flex-direction: column; overflow: hidden; border-radius: calc(var(--pfd-radius) + 6px);
   background: var(--pfd-background); color: var(--pfd-foreground); border: 1px solid var(--pfd-border);
   box-shadow: 0 24px 48px -12px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.02); }
 .pfd-panel[data-side="left"] { right: auto; left: 24px; }
-.pfd-panel__head { display: flex; align-items: center; gap: 10px; padding: 14px 14px 12px 16px; border-bottom: 1px solid var(--pfd-border); }
+.pfd-panel__head { display: flex; align-items: center; gap: 10px; padding: 14px 14px 12px 16px; border-bottom: 1px solid var(--pfd-border); cursor: grab; user-select: none; touch-action: none; }
+.pfd-panel[data-dragging] .pfd-panel__head { cursor: grabbing; }
+.pfd-panel[data-moved] { bottom: auto; right: auto; }
 .pfd-panel__logo { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--pfd-secondary); flex: none; }
 .pfd-panel__logo .pfd-ui-icon { width: 17px; height: 17px; }
 .pfd-panel__titles { flex: 1; min-width: 0; }

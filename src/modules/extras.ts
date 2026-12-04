@@ -6,6 +6,7 @@ import { getModuleSetting } from '../core/registry';
 import type { PfdModule } from '../core/types';
 import { t } from '../i18n';
 import { getPlatform } from '../platform';
+import type { PostListItem } from '../api/types';
 import type { Job, JobSource } from '../services/job';
 import { safeName } from '../services/naming';
 import { toast } from '../ui/kit';
@@ -21,17 +22,27 @@ interface ResumeRecord {
   source: JobSource;
   label: string;
   at: number;
+  /** 'collect': a list from "only list", reopened for the user to pick from again. */
+  mode?: 'collect';
+  /** Posts the user left out of that list. */
+  excluded?: string[];
+}
+
+/** List items without the excerpt (the only long field), to keep the stored list small. */
+function slim(items: PostListItem[]): PostListItem[] {
+  return items.map(({ excerpt: _excerpt, ...rest }) => rest);
 }
 
 /**
  * Remembers the running task; when a page closes in the middle of one, the next page offers to
  * continue. Continuing runs the same task again with history dedup, so saved files are skipped and
- * already read posts come from the post cache.
+ * already read posts come from the post cache. A list from "only list" is kept as it is: reopening
+ * it needs no requests, and the posts left out stay left out.
  */
 export const resumeModule: PfdModule = {
   id: 'resume',
   name: 'Resume interrupted tasks',
-  description: 'Offers to continue a task that stopped because the page was closed or reloaded.',
+  description: 'Offers to continue a task, or to reopen a collected post list, after the page was closed or reloaded.',
   group: 'tools',
   section: 'history',
   pages: 'any',
@@ -42,6 +53,12 @@ export const resumeModule: PfdModule = {
     jobEvents.on('job', (job) => {
       if (!job) return;
       void storage.set(RESUME_KEY, { source: job.source, label: job.label, at: Date.now() } satisfies ResumeRecord);
+      job.on('listed', () => {
+        const { items, excluded } = job.pendingList;
+        if (!items.length) return;
+        const record: ResumeRecord = { source: { kind: 'listed', items: slim(items) }, label: job.label, at: Date.now(), mode: 'collect', excluded };
+        void storage.set(RESUME_KEY, record);
+      });
       job.on('finish', () => void storage.remove(RESUME_KEY));
     });
     void storage.get<ResumeRecord>(RESUME_KEY).then((record) => {
@@ -49,13 +66,24 @@ export const resumeModule: PfdModule = {
       offered = true;
       // Older than a week: probably not wanted any more
       if (Date.now() - record.at > 7 * 86400_000) return void storage.remove(RESUME_KEY);
+      const isList = record.mode === 'collect' && record.source.kind === 'listed';
       toast({
-        title: t('resume.title'),
-        description: record.label,
+        title: isList ? t('resume.listTitle') : t('resume.title'),
+        description: isList && record.source.kind === 'listed' ? t('resume.listDescription', { label: record.label, count: record.source.items.length }) : record.label,
         duration: 0,
         action: {
-          label: t('resume.continue'),
-          onClick: () => void startJob(record.source, record.label, { onlyNew: false, dedup: true }),
+          label: isList ? t('resume.openList') : t('resume.continue'),
+          onClick: () =>
+            void startJob(record.source, record.label, { onlyNew: false, dedup: true, ...(isList ? { mode: 'collect' as const } : {}) }).then((job) => {
+              if (!job || job === 'cancelled' || !record.excluded?.length) return;
+              const excluded = record.excluded;
+              let applied = false;
+              job.on('listed', () => {
+                if (applied) return;
+                applied = true;
+                job.setIncluded(excluded, false);
+              });
+            }),
         },
       });
     });

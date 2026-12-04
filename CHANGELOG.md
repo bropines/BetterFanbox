@@ -19,6 +19,12 @@ export (`[{url}]`) can be imported.
 - "Which posts" in the panel: all, a date range (week / month / 3 months / year presets), an ID range or the
   newest N. A date range stops paging at the first page older than the range. "Only list" shows the found
   posts with checkboxes and search before anything downloads, and saves the list as JSON.
+- Scanning reads the list pages first (up to 300 posts per request), then the posts, with progress:
+  list page N of M, post N of M, creator N of M. "Only list" now needs no post requests at all: posts
+  are read only for what you keep. The collected list survives a page reload (reopen it from the toast).
+- Panel: drag it by the header (double-click puts it back); themes from the site theme presets or
+  "like the site theme", accent colour, corners; download button size and colour.
+- Language switch redraws in place, without reopening the settings dialog.
 - Post text as TXT or a standalone HTML page; comments into the text file (optional).
 - Resume an interrupted task; desktop notification and progress in the tab title.
 - One ZIP per post where the download method cannot make folders.

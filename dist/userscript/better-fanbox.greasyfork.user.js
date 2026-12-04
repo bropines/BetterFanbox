@@ -292,6 +292,13 @@
 		"--pfd-dash": svgUrl(DASH, "#fafafa", 3),
 		colorScheme: "light"
 	};
+	function kitIconTokens(onPrimary, muted) {
+		return {
+			"--pfd-chevron": svgUrl(CHEVRON, muted),
+			"--pfd-check": svgUrl(CHECK, onPrimary, 3),
+			"--pfd-dash": svgUrl(DASH, onPrimary, 3)
+		};
+	}
 	var tokenStyles = css({
 		":host, .pfd-scope, .pfd-tokens": {
 			...dark,
@@ -1633,7 +1640,7 @@
 	var ru_default = {
 		code: "ru",
 		name: "Русский",
-		ui: JSON.parse("{\"common.close\":\"Закрыть\",\"common.dismiss\":\"Скрыть\",\"common.notifications\":\"Уведомления\",\"dock.label\":\"BetterFanbox\",\"dock.title\":\"BetterFanbox (Alt+X)\",\"panel.context.post\":\"Пост {id} автора {creator}\",\"panel.context.creator\":\"Автор {creator}\",\"panel.context.tag\":\"Тег «{tag}» автора {creator}\",\"panel.context.home\":\"Главная\",\"panel.context.supporting\":\"Поддерживаемые авторы\",\"panel.context.following\":\"Отслеживаемые авторы\",\"panel.context.other\":\"На этой странице нечего скачать\",\"panel.actions\":\"Скачать\",\"panel.onlyNew\":\"Только новые посты\",\"panel.onlyNewHint\":\"Остановиться на первом посте, который уже есть\",\"panel.busy\":\"Уже идёт задача. Дождитесь её или остановите.\",\"panel.nothingHere\":\"Откройте автора, пост или ленту поддержки, чтобы скачать.\",\"panel.settings\":\"Настройки\",\"action.start\":\"Начать\",\"action.download\":\"Скачать\",\"action.asZip\":\"Скачать одним архивом\",\"action.asFiles\":\"Скачать файлами в папки\",\"action.collect\":\"Только собрать список постов, а как сохранить — выбрать потом\",\"action.hold\":\"Удерживайте…\",\"action.post.title\":\"Этот пост\",\"action.post.description\":\"Файлы открытого поста (Alt+Q)\",\"action.creator.title\":\"Все посты автора\",\"action.creator.titleNew\":\"Новые посты автора\",\"action.creator.description\":\"Все посты {creator}, которые вам доступны\",\"action.tag.title\":\"Посты с этим тегом\",\"action.tag.description\":\"Посты с тегом «{tag}»\",\"action.supporting.title\":\"Лента поддержки\",\"action.supporting.description\":\"Новые посты авторов, которых вы поддерживаете\",\"action.following.title\":\"Все отслеживаемые авторы\",\"action.following.description\":\"Все авторы, на которых вы подписаны, по очереди. Это долго.\",\"action.fanCard.title\":\"Карточка фаната\",\"action.fanCard.description\":\"Сохранить вашу карточку поддержки этого автора\",\"action.fanCards.title\":\"Все карточки фаната\",\"action.fanCards.description\":\"Карточки всех авторов, которых вы поддерживаете\",\"label.post\":\"Пост {id}\",\"label.creator\":\"Автор {creator}\",\"label.tag\":\"{creator}: тег {tag}\",\"label.supporting\":\"Лента поддержки\",\"label.following\":\"Отслеживаемые авторы\",\"label.selection\":\"{count, plural, one{# выбранный пост} few{# выбранных поста} many{# выбранных постов} other{# выбранного поста}}\",\"label.retry\":\"{label}: неудачные файлы ещё раз\",\"select.card\":\"Выбрать пост\",\"select.count\":\"{count, plural, one{# пост} few{# поста} many{# постов} other{# поста}}\",\"select.all\":\"Все\",\"select.clear\":\"Сбросить\",\"select.download\":\"Скачать\",\"job.step.crawl\":\"Чтение постов\",\"job.step.download\":\"Скачивание\",\"job.step.done\":\"Готово\",\"job.stat.posts\":\"Посты\",\"job.stat.files\":\"Сохранено\",\"job.stat.skipped\":\"Пропущено\",\"job.stat.failed\":\"Ошибки\",\"job.progress\":\"Прогресс\",\"job.filesOf\":\"{done} из {total} файлов\",\"job.looking\":\"Ищу файлы…\",\"job.waitBanner\":\"Fanbox просит притормозить. Следующий запрос через {time}.\",\"job.cancel\":\"Отмена\",\"job.saveZip\":\"Одним архивом\",\"job.saveFiles\":\"Файлами в папки\",\"job.resume\":\"Продолжить\",\"job.stop\":\"Стоп\",\"job.pause\":\"Пауза\",\"job.close\":\"Закрыть\",\"job.retryFailed\":\"Повторить неудачные ({count})\",\"job.saveFailedList\":\"Сохранить список неудачных файлов\",\"job.started\":\"Начато: {label}\",\"job.rateLimited\":\"Fanbox ограничивает запросы, жду {seconds} с.\",\"job.crawlFailed\":\"Не удалось прочитать посты: {error}\",\"job.crawlDone\":\"{read, plural, one{Прочитан # пост} few{Прочитано # поста} many{Прочитано # постов} other{Прочитано # поста}}, {files, plural, one{найден # файл} few{найдено # файла} many{найдено # файлов} other{найдено # файла}}, пропущено {skipped}.\",\"job.restricted\":\"{count, plural, one{# пост доступен} few{# поста доступны} many{# постов доступны} other{# поста доступны}} только на старшем плане; взяты только обложки.\",\"job.finished\":\"Готово: сохранено {done}, пропущено {skipped}, ошибок {failed}.\",\"job.stopped\":\"Остановлено.\",\"job.nothing\":\"Скачивать нечего.\",\"job.following\":\"{count, plural, one{# отслеживаемый автор} few{# отслеживаемых автора} many{# отслеживаемых авторов} other{# отслеживаемого автора}}.\",\"job.creatorFailed\":\"Не удалось прочитать {creator}: {error}\",\"job.commentsFailed\":\"Не удалось прочитать комментарии к «{title}».\",\"job.postGone\":\"Поста {id} больше нет.\",\"job.postForbidden\":\"Пост {id} вам недоступен.\",\"job.postFailed\":\"Не удалось прочитать пост {id}: {error}\",\"job.postQueued\":\"«{title}»: {count, plural, one{# файл} few{# файла} many{# файлов} other{# файла}}\",\"job.fileFailed\":\"Ошибка: {name} {error}\",\"job.postListed\":\"«{title}»: {count, plural, one{# файл} few{# файла} many{# файлов} other{# файла}} в списке\",\"job.packing\":\"Дописываю архив…\",\"job.archiveStream\":\"Архив пишется в выбранный файл.\",\"job.archiveParts\":\"Архив «{name}» собирается в памяти и сохраняется частями.\",\"job.archiveSaved\":\"Сохранено: {name}\",\"job.archiveFailed\":\"Не удалось сохранить архив: {error}\",\"job.archiveCancelled\":\"Файл для архива не выбран.\",\"text.links\":\"Ссылки\",\"text.comments\":\"Комментарии\",\"text.source\":\"Источник\",\"text.restricted\":\"Пост для старшего плана, его текст недоступен.\",\"limits.reached\":\"Дневной лимит скачивания исчерпан. Скачивание продолжится завтра, или поднимите лимит в настройках.\",\"limits.history\":\"За последние 30 дней: {total}\",\"limits.noHistory\":\"За последние 30 дней ничего не скачано.\",\"resume.title\":\"Скачивание было прервано\",\"resume.continue\":\"Продолжить\",\"notify.done\":\"Скачивание с Fanbox завершено\",\"fanCard.busy\":\"Карточки уже сохраняются.\",\"fanCard.working\":\"Сохраняю карточки фаната…\",\"fanCard.none\":\"Вы никого не поддерживаете, карточек нет.\",\"fanCard.notSupporter\":\"Вы не поддерживаете {creator}.\",\"fanCard.failed\":\"Не удалось сделать карточку {creator}.\",\"fanCard.done\":\"{count, plural, one{Сохранена # карточка} few{Сохранено # карточки} many{Сохранено # карточек} other{Сохранено # карточки}}\",\"fanCard.failedCount\":\"ошибок: {count}\",\"fanCard.listFailed\":\"Не удалось получить список поддерживаемых авторов.\",\"settings.title\":\"Настройки\",\"settings.description\":\"Изменения применяются сразу и общие для всех страниц fanbox.cc.\",\"settings.search\":\"Поиск по настройкам\",\"settings.noResults\":\"По запросу «{query}» ничего не найдено.\",\"settings.listPlaceholder\":\"По одному на строку\",\"settings.advancedBadge\":\"Расширенная\",\"settings.tab.general\":\"Общие\",\"settings.tab.download\":\"Скачивание\",\"settings.tab.content\":\"Содержимое\",\"settings.tab.naming\":\"Имена\",\"settings.tab.filters\":\"Фильтры\",\"settings.tab.history\":\"История\",\"settings.tab.interface\":\"Интерфейс\",\"settings.tab.modules\":\"Модули\",\"settings.tab.about\":\"О программе\",\"modules.group.core\":\"Основа\",\"modules.group.download\":\"Скачивание\",\"modules.group.content\":\"Содержимое\",\"modules.group.tools\":\"Инструменты\",\"modules.group.interface\":\"Интерфейс\",\"modules.always\":\"Всегда включён\",\"modules.requires\":\"Нужен: {list}\",\"naming.tokens\":\"Метки\",\"naming.tokensHint\":\"Нажмите на метку, чтобы скопировать.\",\"naming.preview\":\"Пример\",\"naming.copied\":\"Скопировано: {token}\",\"naming.sampleTitle\":\"Летняя иллюстрация\",\"naming.sampleUser\":\"Художник\",\"naming.token.user\":\"Имя автора\",\"naming.token.creator_id\":\"ID автора (поддомен)\",\"naming.token.user_id\":\"Пользовательский ID автора\",\"naming.token.postid\":\"ID поста\",\"naming.token.title\":\"Название поста\",\"naming.token.date\":\"Дата публикации\",\"naming.token.task_date\":\"Дата скачивания\",\"naming.token.index\":\"Номер файла в посте\",\"naming.token.name\":\"Исходное имя файла\",\"naming.token.ext\":\"Расширение\",\"naming.token.tags\":\"Теги поста\",\"naming.token.fee\":\"Цена плана\",\"naming.token.PVA\":\"Число картинок, видео и аудио\",\"history.data\":\"Сохранённые данные\",\"history.stats\":\"Запомнено файлов: {files}, постов: {posts}; в кэше постов: {cache}.\",\"history.export\":\"Экспорт\",\"history.import\":\"Импорт\",\"history.imported\":\"{count, plural, one{Добавлена # запись} few{Добавлено # записи} many{Добавлено # записей} other{Добавлено # записи}}\",\"history.importFailed\":\"Это не файл истории скачиваний.\",\"history.clear\":\"Очистить\",\"history.clearConfirm\":\"Забыть все скачанные файлы и посты?\",\"history.cleared\":\"История очищена.\",\"history.clearCache\":\"Очистить кэш постов\",\"about.extension\":\"Расширение\",\"about.userscript\":\"Userscript\",\"about.text\":\"Скачивает посты, файлы и карточки фаната с pixiv FANBOX бережно: по одному запросу к API, с паузами.\",\"about.credits\":\"Основано на оригинале xuejianxianzun:\",\"about.exportSettings\":\"Экспорт настроек\",\"about.importSettings\":\"Импорт настроек\",\"about.imported\":\"Настройки импортированы.\",\"about.importFailed\":\"Это не файл с настройками.\",\"about.reset\":\"Сбросить настройки\",\"about.resetConfirm\":\"Вернуть все настройки по умолчанию?\",\"about.resetDone\":\"Настройки сброшены.\",\"unit.s\":\"с\",\"unit.GiB\":\"ГиБ\",\"unit.MB\":\"МБ\",\"unit.JPY\":\"иен\",\"mod.core.name\":\"Общие\",\"mod.core.description\":\"Язык, вид и положение кнопки скачивания.\",\"mod.core.setting.lang\":\"Язык\",\"mod.core.setting.lang.option.auto\":\"Авто (язык браузера)\",\"mod.core.setting.theme\":\"Тема\",\"mod.core.setting.theme.option.auto\":\"Как в системе\",\"mod.core.setting.theme.option.light\":\"Светлая\",\"mod.core.setting.theme.option.dark\":\"Тёмная\",\"mod.core.setting.motion\":\"Анимации\",\"mod.core.setting.motion.option.auto\":\"Как в системе\",\"mod.core.setting.motion.option.on\":\"Включены\",\"mod.core.setting.motion.option.off\":\"Выключены\",\"mod.core.setting.dockSide\":\"Положение кнопки\",\"mod.core.setting.dockSide.option.right\":\"Справа внизу\",\"mod.core.setting.dockSide.option.left\":\"Слева внизу\",\"mod.core.setting.showAdvanced\":\"Показывать расширенные настройки\",\"mod.download.name\":\"Скачивание\",\"mod.download.description\":\"Как сохраняются файлы и как часто идут запросы к Fanbox.\",\"mod.download.setting.mode\":\"Сохранять\",\"mod.download.setting.mode.hint\":\"В панели есть кнопки для другого способа и для того, чтобы сначала только собрать список постов.\",\"mod.download.setting.mode.option.zip\":\"Одним архивом на задачу\",\"mod.download.setting.mode.option.files\":\"Файлами в папки\",\"mod.download.setting.archiveStream\":\"Спрашивать, куда сохранить архив\",\"mod.download.setting.archiveStream.hint\":\"Chrome и Edge пишут архив прямо на диск по ходу скачивания: любой размер, мало памяти. В других браузерах архив сохраняется частями.\",\"mod.download.setting.archivePartMB\":\"Размер части архива\",\"mod.download.setting.archivePartMB.hint\":\"Когда архив собирается в памяти, он сохраняется частями такого размера.\",\"mod.download.setting.imageSize\":\"Размер картинок\",\"mod.download.setting.imageSize.option.original\":\"Оригинал\",\"mod.download.setting.imageSize.option.thumbnail\":\"Уменьшенные (1200 px)\",\"mod.download.setting.zipPerPost\":\"Один ZIP на пост\",\"mod.download.setting.zipPerPost.hint\":\"Для режима «файлами в папки». «Авто» упаковывает посты в ZIP, только если способ скачивания не умеет создавать папки.\",\"mod.download.setting.zipPerPost.option.auto\":\"Авто\",\"mod.download.setting.zipPerPost.option.always\":\"Всегда\",\"mod.download.setting.zipPerPost.option.never\":\"Никогда\",\"mod.download.setting.conflict\":\"Если файл уже есть\",\"mod.download.setting.conflict.option.uniquify\":\"Оставить оба (добавить номер)\",\"mod.download.setting.conflict.option.overwrite\":\"Перезаписать\",\"mod.download.setting.conflict.option.prompt\":\"Спрашивать каждый раз\",\"mod.download.setting.threads\":\"Файлов одновременно\",\"mod.download.setting.threads.hint\":\"Файлы идут с CDN; не больше 3.\",\"mod.download.setting.downloadInterval\":\"Пауза между файлами\",\"mod.download.setting.crawlInterval\":\"Пауза между запросами к API Fanbox\",\"mod.download.setting.crawlInterval.hint\":\"Запросы идут по одному. На слишком частые Fanbox отвечает ошибками и может ограничить аккаунт.\",\"mod.download.setting.fastMode\":\"Ускоренные запросы к API (0,3 с)\",\"mod.download.setting.fastMode.hint\":\"Риск: частые запросы могут привести к ограничению или пометке аккаунта. Только для небольших задач.\",\"mod.naming.name\":\"Имена файлов\",\"mod.naming.description\":\"Шаблоны путей. «/» создаёт папки.\",\"mod.naming.setting.imageTemplate\":\"Картинки\",\"mod.naming.setting.fileTemplate\":\"Прочие файлы\",\"mod.naming.setting.dateFormat\":\"Формат даты\",\"mod.naming.setting.dateFormat.hint\":\"YYYY MM DD hh mm ss\",\"mod.naming.setting.zeroPadding\":\"Дополнять номера нулями\",\"mod.naming.setting.zeroPaddingLength\":\"Цифр\",\"mod.naming.setting.saved\":\"Сохранённые шаблоны\",\"mod.download.post.name\":\"Скачать этот пост\",\"mod.download.post.description\":\"Кнопка на странице поста и сочетание Alt+Q.\",\"mod.download.creator.name\":\"Скачать автора\",\"mod.download.creator.description\":\"Все посты автора или только новые. Выбранные карточки можно скачать отдельно.\",\"mod.download.selection.name\":\"Выбор постов\",\"mod.download.selection.description\":\"Галочки на карточках постов. Shift+клик выбирает диапазон, Ctrl+клик одну карточку.\",\"mod.download.tag.name\":\"Скачать тег\",\"mod.download.tag.description\":\"Посты автора с одним тегом.\",\"mod.download.supporting.name\":\"Скачать поддерживаемых авторов\",\"mod.download.supporting.description\":\"Лента авторов, которых вы поддерживаете.\",\"mod.download.following.name\":\"Скачать отслеживаемых авторов\",\"mod.download.following.description\":\"Все авторы, на которых вы подписаны, по очереди. Задача большая: чтобы начать, удерживайте кнопку.\",\"mod.filters.name\":\"Фильтры\",\"mod.filters.description\":\"Какие посты и файлы брать. Выключено: всё.\",\"mod.filters.setting.type.image\":\"Картинки\",\"mod.filters.setting.type.music\":\"Музыка\",\"mod.filters.setting.type.video\":\"Видео\",\"mod.filters.setting.type.compressed\":\"Архивы\",\"mod.filters.setting.type.ps\":\"Файлы Photoshop\",\"mod.filters.setting.type.other\":\"Прочие файлы\",\"mod.filters.setting.free\":\"Бесплатные посты\",\"mod.filters.setting.paid\":\"Платные посты\",\"mod.filters.setting.feeMode\":\"Цена плана\",\"mod.filters.setting.feeMode.option.off\":\"Любая\",\"mod.filters.setting.feeMode.option.>=\":\"Не меньше\",\"mod.filters.setting.feeMode.option.=\":\"Ровно\",\"mod.filters.setting.feeMode.option.<=\":\"Не больше\",\"mod.filters.setting.fee\":\"Цена\",\"mod.filters.setting.titleMust\":\"Название содержит одно из\",\"mod.filters.setting.titleMust.hint\":\"По одному слову на строку. Пусто: любое название.\",\"mod.filters.setting.titleNot\":\"Название не содержит\",\"mod.filters.setting.nameMust\":\"Имя файла содержит одно из\",\"mod.filters.setting.nameNot\":\"Имя файла не содержит\",\"mod.content.text.name\":\"Сохранять текст поста\",\"mod.content.text.description\":\"Текст поста рядом с файлами: обычным текстом или отдельной HTML-страницей.\",\"mod.content.text.setting.format\":\"Формат\",\"mod.content.text.setting.format.option.txt\":\"Текст (.txt)\",\"mod.content.text.setting.format.option.html\":\"Веб-страница (.html)\",\"mod.content.links.name\":\"Сохранять внешние ссылки\",\"mod.content.links.description\":\"Ссылки из поста (Google Drive, MEGA, встраивания) в текстовый файл.\",\"mod.content.comments.name\":\"Сохранять комментарии\",\"mod.content.comments.description\":\"Комментарии попадают в текстовый файл поста. Это лишние запросы к API на каждый пост.\",\"mod.content.cover.name\":\"Сохранять обложку\",\"mod.content.cover.description\":\"Обложка поста, в том числе у постов, которые вам недоступны.\",\"mod.history.name\":\"История скачиваний\",\"mod.history.description\":\"Запоминает сохранённые файлы и посты, чтобы пропускать их и брать только новые посты.\",\"mod.history.setting.dedup\":\"Пропускать уже скачанные файлы\",\"mod.history.setting.onlyNew\":\"Только новые посты\",\"mod.history.setting.onlyNew.hint\":\"Чтение автора останавливается на первом посте, который у вас уже есть.\",\"mod.resume.name\":\"Продолжение прерванных задач\",\"mod.resume.description\":\"Предлагает продолжить задачу, если страницу закрыли или перезагрузили.\",\"mod.limits.name\":\"Дневной лимит\",\"mod.limits.description\":\"Ставит скачивание на паузу после этого объёма за день, чтобы не нагружать Fanbox.\",\"mod.limits.setting.dailyGiB\":\"Лимит в день\",\"mod.fanCard.name\":\"Карточки фаната\",\"mod.fanCard.description\":\"Сохраняет карточку поддержки авторов, которых вы поддерживаете, как её рисует Fanbox.\",\"mod.fanCard.setting.showName\":\"Показывать моё имя на карточке\",\"mod.notify.name\":\"Уведомления\",\"mod.notify.description\":\"Уведомление на рабочем столе по окончании задачи и прогресс в заголовке вкладки.\",\"mod.notify.setting.desktop\":\"Уведомление, когда задача закончилась\",\"mod.notify.setting.onlyHidden\":\"Только если вкладка в фоне\",\"mod.notify.setting.title\":\"Прогресс в заголовке вкладки\",\"unit.px\":\"px\",\"unit.%\":\"%\",\"theme.pickPicture\":\"Картинка из файла…\",\"theme.pictureFailed\":\"Не удалось прочитать картинку\",\"theme.exportStylus\":\"Экспорт для Stylus\",\"theme.copyCss\":\"Скопировать CSS\",\"theme.copied\":\"CSS темы скопирован\",\"theme.copyFailed\":\"Не удалось скопировать в буфер обмена\",\"theme.exported\":\"Файл .user.css сохранён\",\"theme.exportFailed\":\"Не удалось сохранить файл\",\"theme.stylusHint\":\"Stylus установит экспортированный .user.css, если открыть файл в браузере (разрешите Stylus доступ к файлам), или вставьте скопированный CSS в новый стиль. Это снимок: Fanbox меняет имена классов при обновлениях, тогда экспортируйте заново.\",\"mod.site.theme.name\":\"Тема сайта\",\"mod.site.theme.description\":\"Перекрашивает Fanbox: тёмные и светлые палитры, цвет акцента, подложки, свой CSS. Экспорт в Stylus.\",\"mod.site.theme.setting.preset\":\"Палитра\",\"mod.site.theme.setting.preset.option.dark\":\"Тёмная\",\"mod.site.theme.setting.preset.option.midnight\":\"Полночь (чёрная для OLED)\",\"mod.site.theme.setting.preset.option.dim\":\"Приглушённая синяя\",\"mod.site.theme.setting.preset.option.nord\":\"Nord\",\"mod.site.theme.setting.preset.option.dusk\":\"Сумерки (фиолетовая)\",\"mod.site.theme.setting.preset.option.forest\":\"Лес\",\"mod.site.theme.setting.preset.option.rose\":\"Розовая\",\"mod.site.theme.setting.preset.option.coffee\":\"Кофе\",\"mod.site.theme.setting.preset.option.sepia\":\"Сепия (светлая)\",\"mod.site.theme.setting.preset.option.paper\":\"Мягкая светлая\",\"mod.site.theme.setting.preset.option.custom\":\"Свои цвета\",\"mod.site.theme.setting.when\":\"Когда\",\"mod.site.theme.setting.when.option.always\":\"Всегда\",\"mod.site.theme.setting.when.option.system\":\"Когда в системе тёмная тема\",\"mod.site.theme.setting.customBg\":\"Фон страницы\",\"mod.site.theme.setting.customSurface\":\"Карточки\",\"mod.site.theme.setting.customText\":\"Текст\",\"mod.site.theme.setting.accent\":\"Цвет акцента\",\"mod.site.theme.setting.accent.hint\":\"Заменяет синий цвет Fanbox на кнопках и ссылках.\",\"mod.site.theme.setting.accent.option.palette\":\"Из палитры\",\"mod.site.theme.setting.accent.option.keep\":\"Оставить синий Fanbox\",\"mod.site.theme.setting.accent.option.blue\":\"Синий\",\"mod.site.theme.setting.accent.option.cyan\":\"Бирюзовый\",\"mod.site.theme.setting.accent.option.green\":\"Зелёный\",\"mod.site.theme.setting.accent.option.yellow\":\"Жёлтый\",\"mod.site.theme.setting.accent.option.orange\":\"Оранжевый\",\"mod.site.theme.setting.accent.option.red\":\"Красный\",\"mod.site.theme.setting.accent.option.pink\":\"Розовый\",\"mod.site.theme.setting.accent.option.violet\":\"Фиолетовый\",\"mod.site.theme.setting.accent.option.custom\":\"Свой\",\"mod.site.theme.setting.accentColor\":\"Свой цвет акцента\",\"mod.site.theme.setting.backdrop\":\"Подложка\",\"mod.site.theme.setting.backdrop.option.none\":\"Нет\",\"mod.site.theme.setting.backdrop.option.aurora\":\"Сияние\",\"mod.site.theme.setting.backdrop.option.nebula\":\"Туманность\",\"mod.site.theme.setting.backdrop.option.sunset\":\"Закат\",\"mod.site.theme.setting.backdrop.option.ocean\":\"Океан\",\"mod.site.theme.setting.backdrop.option.dots\":\"Точки\",\"mod.site.theme.setting.backdrop.option.grid\":\"Сетка\",\"mod.site.theme.setting.backdrop.option.image\":\"Картинка\",\"mod.site.theme.setting.backdropImage\":\"Ссылка на картинку\",\"mod.site.theme.setting.backdropImage.hint\":\"Ссылка на картинку или файл (кнопка ниже).\",\"mod.site.theme.setting.backdropDim\":\"Затемнение картинки\",\"mod.site.theme.setting.backdropBlur\":\"Размытие картинки\",\"mod.site.theme.setting.surfaceOpacity\":\"Непрозрачность карточек поверх подложки\",\"mod.site.theme.setting.customCss\":\"Свой CSS\",\"mod.site.theme.setting.customCss.hint\":\"Добавляется после темы. Переменные палитры: --pfd-t-bg, --pfd-t-surface, --pfd-t-text, --pfd-t-muted, --pfd-t-border, --pfd-t-accent.\",\"mod.nav.unifiedUrl.name\":\"Один адрес для авторов\",\"mod.nav.unifiedUrl.description\":\"Открывает страницы author.fanbox.cc по адресу www.fanbox.cc/@author, чтобы настройки, история и вход были на одном сайте.\",\"mod.welcome.name\":\"Подсказки и новости\",\"mod.welcome.description\":\"Подсказка при первом запуске и заметка после обновления.\",\"naming.saved\":\"Сохранённые шаблоны\",\"naming.saveCurrent\":\"Сохранить текущие шаблоны\",\"naming.useSaved\":\"Использовать эти шаблоны\",\"naming.deleteSaved\":\"Удалить\",\"naming.noSaved\":\"Пока нет.\",\"welcome.title\":\"BetterFanbox готов\",\"welcome.text\":\"Кнопка справа внизу (Alt+X) открывает панель со скачиванием для текущей страницы. В настройках есть и палитры для самого сайта.\",\"welcome.open\":\"Открыть панель\",\"welcome.updated\":\"BetterFanbox обновлён до {version}\",\"welcome.whatsNew\":\"Что нового\",\"scope.title\":\"Какие посты\",\"scope.mode.all\":\"Все\",\"scope.mode.date\":\"По датам\",\"scope.mode.id\":\"По ID\",\"scope.mode.count\":\"Последние\",\"scope.from\":\"Опубликован с\",\"scope.to\":\"Опубликован до\",\"scope.idFrom\":\"С ID\",\"scope.idTo\":\"До ID\",\"scope.count\":\"Сколько последних постов\",\"scope.countUnit\":\"последних постов\",\"scope.preset.week\":\"Неделя\",\"scope.preset.month\":\"Месяц\",\"scope.preset.quarter\":\"3 месяца\",\"scope.preset.year\":\"Год\",\"scope.sum.all\":\"Все посты, включая старые страницы.\",\"scope.sum.dateBoth\":\"Посты с {from} по {to}. Более старые страницы не запрашиваются.\",\"scope.sum.dateFrom\":\"Посты с {from}. Более старые страницы не запрашиваются.\",\"scope.sum.dateTo\":\"Посты до {to}.\",\"scope.sum.idBoth\":\"ID постов от {from} до {to}.\",\"scope.sum.idFrom\":\"ID постов от {from}.\",\"scope.sum.idTo\":\"ID постов до {to}.\",\"scope.sum.count\":\"{count, plural, one{Последний # пост} few{Последние # поста} many{Последние # постов} other{Последние # поста}} (для подписок: у каждого автора).\",\"scope.filters\":\"{count, plural, one{+ # фильтр} few{+ # фильтра} many{+ # фильтров} other{+ # фильтра}}\",\"listed.search\":\"Найти в списке\",\"listed.all\":\"Выбрать все показанные\",\"listed.count\":\"{picked} из {total} постов · файлов: {files}\",\"listed.files\":\"{count, plural, one{# файл} few{# файла} many{# файлов} other{# файла}}\",\"listed.save\":\"Сохранить список (JSON)\",\"mod.scope.name\":\"Диапазон сбора\",\"mod.scope.description\":\"Все посты, по датам, по ID или последние. Это же выбирается в панели загрузки.\",\"mod.scope.setting.mode\":\"Брать\",\"mod.scope.setting.mode.option.all\":\"Все посты\",\"mod.scope.setting.mode.option.date\":\"По датам\",\"mod.scope.setting.mode.option.id\":\"По ID поста\",\"mod.scope.setting.mode.option.count\":\"Последние посты\",\"mod.scope.setting.dateFrom\":\"Опубликован с\",\"mod.scope.setting.dateTo\":\"Опубликован до\",\"mod.scope.setting.idFrom\":\"С ID поста\",\"mod.scope.setting.idTo\":\"До ID поста\",\"mod.scope.setting.idTo.hint\":\"0: без ограничения.\",\"mod.scope.setting.count\":\"Сколько\",\"mod.scope.setting.count.hint\":\"Для подписок считается у каждого автора.\"}")
+		ui: JSON.parse("{\"common.close\":\"Закрыть\",\"common.dismiss\":\"Скрыть\",\"common.notifications\":\"Уведомления\",\"dock.label\":\"BetterFanbox\",\"dock.title\":\"BetterFanbox (Alt+X)\",\"panel.context.post\":\"Пост {id} автора {creator}\",\"panel.context.creator\":\"Автор {creator}\",\"panel.context.tag\":\"Тег «{tag}» автора {creator}\",\"panel.context.home\":\"Главная\",\"panel.context.supporting\":\"Поддерживаемые авторы\",\"panel.context.following\":\"Отслеживаемые авторы\",\"panel.context.other\":\"На этой странице нечего скачать\",\"panel.actions\":\"Скачать\",\"panel.onlyNew\":\"Только новые посты\",\"panel.onlyNewHint\":\"Остановиться на первом посте, который уже есть\",\"panel.busy\":\"Уже идёт задача. Дождитесь её или остановите.\",\"panel.nothingHere\":\"Откройте автора, пост или ленту поддержки, чтобы скачать.\",\"panel.settings\":\"Настройки\",\"action.start\":\"Начать\",\"action.download\":\"Скачать\",\"action.asZip\":\"Скачать одним архивом\",\"action.asFiles\":\"Скачать файлами в папки\",\"action.collect\":\"Только собрать список постов, а как сохранить — выбрать потом\",\"action.hold\":\"Удерживайте…\",\"action.post.title\":\"Этот пост\",\"action.post.description\":\"Файлы открытого поста (Alt+Q)\",\"action.creator.title\":\"Все посты автора\",\"action.creator.titleNew\":\"Новые посты автора\",\"action.creator.description\":\"Все посты {creator}, которые вам доступны\",\"action.tag.title\":\"Посты с этим тегом\",\"action.tag.description\":\"Посты с тегом «{tag}»\",\"action.supporting.title\":\"Лента поддержки\",\"action.supporting.description\":\"Новые посты авторов, которых вы поддерживаете\",\"action.following.title\":\"Все отслеживаемые авторы\",\"action.following.description\":\"Все авторы, на которых вы подписаны, по очереди. Это долго.\",\"action.fanCard.title\":\"Карточка фаната\",\"action.fanCard.description\":\"Сохранить вашу карточку поддержки этого автора\",\"action.fanCards.title\":\"Все карточки фаната\",\"action.fanCards.description\":\"Карточки всех авторов, которых вы поддерживаете\",\"label.post\":\"Пост {id}\",\"label.creator\":\"Автор {creator}\",\"label.tag\":\"{creator}: тег {tag}\",\"label.supporting\":\"Лента поддержки\",\"label.following\":\"Отслеживаемые авторы\",\"label.selection\":\"{count, plural, one{# выбранный пост} few{# выбранных поста} many{# выбранных постов} other{# выбранного поста}}\",\"label.retry\":\"{label}: неудачные файлы ещё раз\",\"select.card\":\"Выбрать пост\",\"select.count\":\"{count, plural, one{# пост} few{# поста} many{# постов} other{# поста}}\",\"select.all\":\"Все\",\"select.clear\":\"Сбросить\",\"select.download\":\"Скачать\",\"job.step.crawl\":\"Чтение постов\",\"job.step.download\":\"Скачивание\",\"job.step.done\":\"Готово\",\"job.stat.posts\":\"Посты\",\"job.stat.files\":\"Сохранено\",\"job.stat.skipped\":\"Пропущено\",\"job.stat.failed\":\"Ошибки\",\"job.progress\":\"Прогресс\",\"job.filesOf\":\"{done} из {total} файлов\",\"job.looking\":\"Ищу файлы…\",\"job.waitBanner\":\"Fanbox просит притормозить. Следующий запрос через {time}.\",\"job.cancel\":\"Отмена\",\"job.saveZip\":\"Одним архивом\",\"job.saveFiles\":\"Файлами в папки\",\"job.resume\":\"Продолжить\",\"job.stop\":\"Стоп\",\"job.pause\":\"Пауза\",\"job.close\":\"Закрыть\",\"job.retryFailed\":\"Повторить неудачные ({count})\",\"job.saveFailedList\":\"Сохранить список неудачных файлов\",\"job.started\":\"Начато: {label}\",\"job.rateLimited\":\"Fanbox ограничивает запросы, жду {seconds} с.\",\"job.crawlFailed\":\"Не удалось прочитать посты: {error}\",\"job.crawlDone\":\"{read, plural, one{Прочитан # пост} few{Прочитано # поста} many{Прочитано # постов} other{Прочитано # поста}}, {files, plural, one{найден # файл} few{найдено # файла} many{найдено # файлов} other{найдено # файла}}, пропущено {skipped}.\",\"job.restricted\":\"{count, plural, one{# пост доступен} few{# поста доступны} many{# постов доступны} other{# поста доступны}} только на старшем плане; взяты только обложки.\",\"job.finished\":\"Готово: сохранено {done}, пропущено {skipped}, ошибок {failed}.\",\"job.stopped\":\"Остановлено.\",\"job.nothing\":\"Скачивать нечего.\",\"job.following\":\"{count, plural, one{# отслеживаемый автор} few{# отслеживаемых автора} many{# отслеживаемых авторов} other{# отслеживаемого автора}}.\",\"job.creatorFailed\":\"Не удалось прочитать {creator}: {error}\",\"job.commentsFailed\":\"Не удалось прочитать комментарии к «{title}».\",\"job.postGone\":\"Поста {id} больше нет.\",\"job.postForbidden\":\"Пост {id} вам недоступен.\",\"job.postFailed\":\"Не удалось прочитать пост {id}: {error}\",\"job.postQueued\":\"«{title}»: {count, plural, one{# файл} few{# файла} many{# файлов} other{# файла}}\",\"job.fileFailed\":\"Ошибка: {name} {error}\",\"job.postListed\":\"«{title}»: {count, plural, one{# файл} few{# файла} many{# файлов} other{# файла}} в списке\",\"job.packing\":\"Дописываю архив…\",\"job.archiveStream\":\"Архив пишется в выбранный файл.\",\"job.archiveParts\":\"Архив «{name}» собирается в памяти и сохраняется частями.\",\"job.archiveSaved\":\"Сохранено: {name}\",\"job.archiveFailed\":\"Не удалось сохранить архив: {error}\",\"job.archiveCancelled\":\"Файл для архива не выбран.\",\"text.links\":\"Ссылки\",\"text.comments\":\"Комментарии\",\"text.source\":\"Источник\",\"text.restricted\":\"Пост для старшего плана, его текст недоступен.\",\"limits.reached\":\"Дневной лимит скачивания исчерпан. Скачивание продолжится завтра, или поднимите лимит в настройках.\",\"limits.history\":\"За последние 30 дней: {total}\",\"limits.noHistory\":\"За последние 30 дней ничего не скачано.\",\"resume.title\":\"Скачивание было прервано\",\"resume.continue\":\"Продолжить\",\"notify.done\":\"Скачивание с Fanbox завершено\",\"fanCard.busy\":\"Карточки уже сохраняются.\",\"fanCard.working\":\"Сохраняю карточки фаната…\",\"fanCard.none\":\"Вы никого не поддерживаете, карточек нет.\",\"fanCard.notSupporter\":\"Вы не поддерживаете {creator}.\",\"fanCard.failed\":\"Не удалось сделать карточку {creator}.\",\"fanCard.done\":\"{count, plural, one{Сохранена # карточка} few{Сохранено # карточки} many{Сохранено # карточек} other{Сохранено # карточки}}\",\"fanCard.failedCount\":\"ошибок: {count}\",\"fanCard.listFailed\":\"Не удалось получить список поддерживаемых авторов.\",\"settings.title\":\"Настройки\",\"settings.description\":\"Изменения применяются сразу и общие для всех страниц fanbox.cc.\",\"settings.search\":\"Поиск по настройкам\",\"settings.noResults\":\"По запросу «{query}» ничего не найдено.\",\"settings.listPlaceholder\":\"По одному на строку\",\"settings.advancedBadge\":\"Расширенная\",\"settings.tab.general\":\"Общие\",\"settings.tab.download\":\"Скачивание\",\"settings.tab.content\":\"Содержимое\",\"settings.tab.naming\":\"Имена\",\"settings.tab.filters\":\"Фильтры\",\"settings.tab.history\":\"История\",\"settings.tab.interface\":\"Интерфейс\",\"settings.tab.modules\":\"Модули\",\"settings.tab.about\":\"О программе\",\"modules.group.core\":\"Основа\",\"modules.group.download\":\"Скачивание\",\"modules.group.content\":\"Содержимое\",\"modules.group.tools\":\"Инструменты\",\"modules.group.interface\":\"Интерфейс\",\"modules.always\":\"Всегда включён\",\"modules.requires\":\"Нужен: {list}\",\"naming.tokens\":\"Метки\",\"naming.tokensHint\":\"Нажмите на метку, чтобы скопировать.\",\"naming.preview\":\"Пример\",\"naming.copied\":\"Скопировано: {token}\",\"naming.sampleTitle\":\"Летняя иллюстрация\",\"naming.sampleUser\":\"Художник\",\"naming.token.user\":\"Имя автора\",\"naming.token.creator_id\":\"ID автора (поддомен)\",\"naming.token.user_id\":\"Пользовательский ID автора\",\"naming.token.postid\":\"ID поста\",\"naming.token.title\":\"Название поста\",\"naming.token.date\":\"Дата публикации\",\"naming.token.task_date\":\"Дата скачивания\",\"naming.token.index\":\"Номер файла в посте\",\"naming.token.name\":\"Исходное имя файла\",\"naming.token.ext\":\"Расширение\",\"naming.token.tags\":\"Теги поста\",\"naming.token.fee\":\"Цена плана\",\"naming.token.PVA\":\"Число картинок, видео и аудио\",\"history.data\":\"Сохранённые данные\",\"history.stats\":\"Запомнено файлов: {files}, постов: {posts}; в кэше постов: {cache}.\",\"history.export\":\"Экспорт\",\"history.import\":\"Импорт\",\"history.imported\":\"{count, plural, one{Добавлена # запись} few{Добавлено # записи} many{Добавлено # записей} other{Добавлено # записи}}\",\"history.importFailed\":\"Это не файл истории скачиваний.\",\"history.clear\":\"Очистить\",\"history.clearConfirm\":\"Забыть все скачанные файлы и посты?\",\"history.cleared\":\"История очищена.\",\"history.clearCache\":\"Очистить кэш постов\",\"about.extension\":\"Расширение\",\"about.userscript\":\"Userscript\",\"about.text\":\"Скачивает посты, файлы и карточки фаната с pixiv FANBOX бережно: по одному запросу к API, с паузами.\",\"about.credits\":\"Основано на оригинале xuejianxianzun:\",\"about.exportSettings\":\"Экспорт настроек\",\"about.importSettings\":\"Импорт настроек\",\"about.imported\":\"Настройки импортированы.\",\"about.importFailed\":\"Это не файл с настройками.\",\"about.reset\":\"Сбросить настройки\",\"about.resetConfirm\":\"Вернуть все настройки по умолчанию?\",\"about.resetDone\":\"Настройки сброшены.\",\"unit.s\":\"с\",\"unit.GiB\":\"ГиБ\",\"unit.MB\":\"МБ\",\"unit.JPY\":\"иен\",\"mod.core.name\":\"Общие\",\"mod.core.description\":\"Язык, оформление панели и вид кнопки скачивания.\",\"mod.core.setting.lang\":\"Язык\",\"mod.core.setting.lang.option.auto\":\"Авто (язык браузера)\",\"mod.core.setting.theme\":\"Тема панели\",\"mod.core.setting.theme.option.auto\":\"Как в системе\",\"mod.core.setting.theme.option.light\":\"Светлая\",\"mod.core.setting.theme.option.dark\":\"Тёмная\",\"mod.core.setting.motion\":\"Анимации\",\"mod.core.setting.motion.option.auto\":\"Как в системе\",\"mod.core.setting.motion.option.on\":\"Включены\",\"mod.core.setting.motion.option.off\":\"Выключены\",\"mod.core.setting.dockSide\":\"Положение кнопки\",\"mod.core.setting.dockSide.option.right\":\"Справа внизу\",\"mod.core.setting.dockSide.option.left\":\"Слева внизу\",\"mod.core.setting.showAdvanced\":\"Показывать расширенные настройки\",\"mod.download.name\":\"Скачивание\",\"mod.download.description\":\"Как сохраняются файлы и как часто идут запросы к Fanbox.\",\"mod.download.setting.mode\":\"Сохранять\",\"mod.download.setting.mode.hint\":\"В панели есть кнопки для другого способа и для того, чтобы сначала только собрать список постов.\",\"mod.download.setting.mode.option.zip\":\"Одним архивом на задачу\",\"mod.download.setting.mode.option.files\":\"Файлами в папки\",\"mod.download.setting.archiveStream\":\"Спрашивать, куда сохранить архив\",\"mod.download.setting.archiveStream.hint\":\"Chrome и Edge пишут архив прямо на диск по ходу скачивания: любой размер, мало памяти. В других браузерах архив сохраняется частями.\",\"mod.download.setting.archivePartMB\":\"Размер части архива\",\"mod.download.setting.archivePartMB.hint\":\"Когда архив собирается в памяти, он сохраняется частями такого размера.\",\"mod.download.setting.imageSize\":\"Размер картинок\",\"mod.download.setting.imageSize.option.original\":\"Оригинал\",\"mod.download.setting.imageSize.option.thumbnail\":\"Уменьшенные (1200 px)\",\"mod.download.setting.zipPerPost\":\"Один ZIP на пост\",\"mod.download.setting.zipPerPost.hint\":\"Для режима «файлами в папки». «Авто» упаковывает посты в ZIP, только если способ скачивания не умеет создавать папки.\",\"mod.download.setting.zipPerPost.option.auto\":\"Авто\",\"mod.download.setting.zipPerPost.option.always\":\"Всегда\",\"mod.download.setting.zipPerPost.option.never\":\"Никогда\",\"mod.download.setting.conflict\":\"Если файл уже есть\",\"mod.download.setting.conflict.option.uniquify\":\"Оставить оба (добавить номер)\",\"mod.download.setting.conflict.option.overwrite\":\"Перезаписать\",\"mod.download.setting.conflict.option.prompt\":\"Спрашивать каждый раз\",\"mod.download.setting.threads\":\"Файлов одновременно\",\"mod.download.setting.threads.hint\":\"Файлы идут с CDN; не больше 3.\",\"mod.download.setting.downloadInterval\":\"Пауза между файлами\",\"mod.download.setting.crawlInterval\":\"Пауза между запросами к API Fanbox\",\"mod.download.setting.crawlInterval.hint\":\"Запросы идут по одному. На слишком частые Fanbox отвечает ошибками и может ограничить аккаунт.\",\"mod.download.setting.fastMode\":\"Ускоренные запросы к API (0,3 с)\",\"mod.download.setting.fastMode.hint\":\"Риск: частые запросы могут привести к ограничению или пометке аккаунта. Только для небольших задач.\",\"mod.naming.name\":\"Имена файлов\",\"mod.naming.description\":\"Шаблоны путей. «/» создаёт папки.\",\"mod.naming.setting.imageTemplate\":\"Картинки\",\"mod.naming.setting.fileTemplate\":\"Прочие файлы\",\"mod.naming.setting.dateFormat\":\"Формат даты\",\"mod.naming.setting.dateFormat.hint\":\"YYYY MM DD hh mm ss\",\"mod.naming.setting.zeroPadding\":\"Дополнять номера нулями\",\"mod.naming.setting.zeroPaddingLength\":\"Цифр\",\"mod.naming.setting.saved\":\"Сохранённые шаблоны\",\"mod.download.post.name\":\"Скачать этот пост\",\"mod.download.post.description\":\"Кнопка на странице поста и сочетание Alt+Q.\",\"mod.download.creator.name\":\"Скачать автора\",\"mod.download.creator.description\":\"Все посты автора или только новые. Выбранные карточки можно скачать отдельно.\",\"mod.download.selection.name\":\"Выбор постов\",\"mod.download.selection.description\":\"Галочки на карточках постов. Shift+клик выбирает диапазон, Ctrl+клик одну карточку.\",\"mod.download.tag.name\":\"Скачать тег\",\"mod.download.tag.description\":\"Посты автора с одним тегом.\",\"mod.download.supporting.name\":\"Скачать поддерживаемых авторов\",\"mod.download.supporting.description\":\"Лента авторов, которых вы поддерживаете.\",\"mod.download.following.name\":\"Скачать отслеживаемых авторов\",\"mod.download.following.description\":\"Все авторы, на которых вы подписаны, по очереди. Задача большая: чтобы начать, удерживайте кнопку.\",\"mod.filters.name\":\"Фильтры\",\"mod.filters.description\":\"Какие посты и файлы брать. Выключено: всё.\",\"mod.filters.setting.type.image\":\"Картинки\",\"mod.filters.setting.type.music\":\"Музыка\",\"mod.filters.setting.type.video\":\"Видео\",\"mod.filters.setting.type.compressed\":\"Архивы\",\"mod.filters.setting.type.ps\":\"Файлы Photoshop\",\"mod.filters.setting.type.other\":\"Прочие файлы\",\"mod.filters.setting.free\":\"Бесплатные посты\",\"mod.filters.setting.paid\":\"Платные посты\",\"mod.filters.setting.feeMode\":\"Цена плана\",\"mod.filters.setting.feeMode.option.off\":\"Любая\",\"mod.filters.setting.feeMode.option.>=\":\"Не меньше\",\"mod.filters.setting.feeMode.option.=\":\"Ровно\",\"mod.filters.setting.feeMode.option.<=\":\"Не больше\",\"mod.filters.setting.fee\":\"Цена\",\"mod.filters.setting.titleMust\":\"Название содержит одно из\",\"mod.filters.setting.titleMust.hint\":\"По одному слову на строку. Пусто: любое название.\",\"mod.filters.setting.titleNot\":\"Название не содержит\",\"mod.filters.setting.nameMust\":\"Имя файла содержит одно из\",\"mod.filters.setting.nameNot\":\"Имя файла не содержит\",\"mod.content.text.name\":\"Сохранять текст поста\",\"mod.content.text.description\":\"Текст поста рядом с файлами: обычным текстом или отдельной HTML-страницей.\",\"mod.content.text.setting.format\":\"Формат\",\"mod.content.text.setting.format.option.txt\":\"Текст (.txt)\",\"mod.content.text.setting.format.option.html\":\"Веб-страница (.html)\",\"mod.content.links.name\":\"Сохранять внешние ссылки\",\"mod.content.links.description\":\"Ссылки из поста (Google Drive, MEGA, встраивания) в текстовый файл.\",\"mod.content.comments.name\":\"Сохранять комментарии\",\"mod.content.comments.description\":\"Комментарии попадают в текстовый файл поста. Это лишние запросы к API на каждый пост.\",\"mod.content.cover.name\":\"Сохранять обложку\",\"mod.content.cover.description\":\"Обложка поста, в том числе у постов, которые вам недоступны.\",\"mod.history.name\":\"История скачиваний\",\"mod.history.description\":\"Запоминает сохранённые файлы и посты, чтобы пропускать их и брать только новые посты.\",\"mod.history.setting.dedup\":\"Пропускать уже скачанные файлы\",\"mod.history.setting.onlyNew\":\"Только новые посты\",\"mod.history.setting.onlyNew.hint\":\"Чтение автора останавливается на первом посте, который у вас уже есть.\",\"mod.resume.name\":\"Продолжение прерванных задач\",\"mod.resume.description\":\"Предлагает продолжить задачу или снова открыть собранный список постов, если страницу закрыли или перезагрузили.\",\"mod.limits.name\":\"Дневной лимит\",\"mod.limits.description\":\"Ставит скачивание на паузу после этого объёма за день, чтобы не нагружать Fanbox.\",\"mod.limits.setting.dailyGiB\":\"Лимит в день\",\"mod.fanCard.name\":\"Карточки фаната\",\"mod.fanCard.description\":\"Сохраняет карточку поддержки авторов, которых вы поддерживаете, как её рисует Fanbox.\",\"mod.fanCard.setting.showName\":\"Показывать моё имя на карточке\",\"mod.notify.name\":\"Уведомления\",\"mod.notify.description\":\"Уведомление на рабочем столе по окончании задачи и прогресс в заголовке вкладки.\",\"mod.notify.setting.desktop\":\"Уведомление, когда задача закончилась\",\"mod.notify.setting.onlyHidden\":\"Только если вкладка в фоне\",\"mod.notify.setting.title\":\"Прогресс в заголовке вкладки\",\"unit.px\":\"px\",\"unit.%\":\"%\",\"theme.pickPicture\":\"Картинка из файла…\",\"theme.pictureFailed\":\"Не удалось прочитать картинку\",\"theme.exportStylus\":\"Экспорт для Stylus\",\"theme.copyCss\":\"Скопировать CSS\",\"theme.copied\":\"CSS темы скопирован\",\"theme.copyFailed\":\"Не удалось скопировать в буфер обмена\",\"theme.exported\":\"Файл .user.css сохранён\",\"theme.exportFailed\":\"Не удалось сохранить файл\",\"theme.stylusHint\":\"Stylus установит экспортированный .user.css, если открыть файл в браузере (разрешите Stylus доступ к файлам), или вставьте скопированный CSS в новый стиль. Это снимок: Fanbox меняет имена классов при обновлениях, тогда экспортируйте заново.\",\"mod.site.theme.name\":\"Тема сайта\",\"mod.site.theme.description\":\"Перекрашивает Fanbox: тёмные и светлые палитры, цвет акцента, подложки, свой CSS. Экспорт в Stylus.\",\"mod.site.theme.setting.preset\":\"Палитра\",\"mod.site.theme.setting.preset.option.dark\":\"Тёмная\",\"mod.site.theme.setting.preset.option.midnight\":\"Полночь (чёрная для OLED)\",\"mod.site.theme.setting.preset.option.dim\":\"Приглушённая синяя\",\"mod.site.theme.setting.preset.option.nord\":\"Nord\",\"mod.site.theme.setting.preset.option.dusk\":\"Сумерки (фиолетовая)\",\"mod.site.theme.setting.preset.option.forest\":\"Лес\",\"mod.site.theme.setting.preset.option.rose\":\"Розовая\",\"mod.site.theme.setting.preset.option.coffee\":\"Кофе\",\"mod.site.theme.setting.preset.option.sepia\":\"Сепия (светлая)\",\"mod.site.theme.setting.preset.option.paper\":\"Мягкая светлая\",\"mod.site.theme.setting.preset.option.custom\":\"Свои цвета\",\"mod.site.theme.setting.when\":\"Когда\",\"mod.site.theme.setting.when.option.always\":\"Всегда\",\"mod.site.theme.setting.when.option.system\":\"Когда в системе тёмная тема\",\"mod.site.theme.setting.customBg\":\"Фон страницы\",\"mod.site.theme.setting.customSurface\":\"Карточки\",\"mod.site.theme.setting.customText\":\"Текст\",\"mod.site.theme.setting.accent\":\"Цвет акцента\",\"mod.site.theme.setting.accent.hint\":\"Заменяет синий цвет Fanbox на кнопках и ссылках.\",\"mod.site.theme.setting.accent.option.palette\":\"Из палитры\",\"mod.site.theme.setting.accent.option.keep\":\"Оставить синий Fanbox\",\"mod.site.theme.setting.accent.option.blue\":\"Синий\",\"mod.site.theme.setting.accent.option.cyan\":\"Бирюзовый\",\"mod.site.theme.setting.accent.option.green\":\"Зелёный\",\"mod.site.theme.setting.accent.option.yellow\":\"Жёлтый\",\"mod.site.theme.setting.accent.option.orange\":\"Оранжевый\",\"mod.site.theme.setting.accent.option.red\":\"Красный\",\"mod.site.theme.setting.accent.option.pink\":\"Розовый\",\"mod.site.theme.setting.accent.option.violet\":\"Фиолетовый\",\"mod.site.theme.setting.accent.option.custom\":\"Свой\",\"mod.site.theme.setting.accentColor\":\"Свой цвет акцента\",\"mod.site.theme.setting.backdrop\":\"Подложка\",\"mod.site.theme.setting.backdrop.option.none\":\"Нет\",\"mod.site.theme.setting.backdrop.option.aurora\":\"Сияние\",\"mod.site.theme.setting.backdrop.option.nebula\":\"Туманность\",\"mod.site.theme.setting.backdrop.option.sunset\":\"Закат\",\"mod.site.theme.setting.backdrop.option.ocean\":\"Океан\",\"mod.site.theme.setting.backdrop.option.dots\":\"Точки\",\"mod.site.theme.setting.backdrop.option.grid\":\"Сетка\",\"mod.site.theme.setting.backdrop.option.image\":\"Картинка\",\"mod.site.theme.setting.backdropImage\":\"Ссылка на картинку\",\"mod.site.theme.setting.backdropImage.hint\":\"Ссылка на картинку или файл (кнопка ниже).\",\"mod.site.theme.setting.backdropDim\":\"Затемнение картинки\",\"mod.site.theme.setting.backdropBlur\":\"Размытие картинки\",\"mod.site.theme.setting.surfaceOpacity\":\"Непрозрачность карточек поверх подложки\",\"mod.site.theme.setting.customCss\":\"Свой CSS\",\"mod.site.theme.setting.customCss.hint\":\"Добавляется после темы. Переменные палитры: --pfd-t-bg, --pfd-t-surface, --pfd-t-text, --pfd-t-muted, --pfd-t-border, --pfd-t-accent.\",\"mod.nav.unifiedUrl.name\":\"Один адрес для авторов\",\"mod.nav.unifiedUrl.description\":\"Открывает страницы author.fanbox.cc по адресу www.fanbox.cc/@author, чтобы настройки, история и вход были на одном сайте.\",\"mod.welcome.name\":\"Подсказки и новости\",\"mod.welcome.description\":\"Подсказка при первом запуске и заметка после обновления.\",\"naming.saved\":\"Сохранённые шаблоны\",\"naming.saveCurrent\":\"Сохранить текущие шаблоны\",\"naming.useSaved\":\"Использовать эти шаблоны\",\"naming.deleteSaved\":\"Удалить\",\"naming.noSaved\":\"Пока нет.\",\"welcome.title\":\"BetterFanbox готов\",\"welcome.text\":\"Кнопка справа внизу (Alt+X) открывает панель со скачиванием для текущей страницы. В настройках есть и палитры для самого сайта.\",\"welcome.open\":\"Открыть панель\",\"welcome.updated\":\"BetterFanbox обновлён до {version}\",\"welcome.whatsNew\":\"Что нового\",\"scope.title\":\"Какие посты\",\"scope.mode.all\":\"Все\",\"scope.mode.date\":\"По датам\",\"scope.mode.id\":\"По ID\",\"scope.mode.count\":\"Последние\",\"scope.from\":\"Опубликован с\",\"scope.to\":\"Опубликован до\",\"scope.idFrom\":\"С ID\",\"scope.idTo\":\"До ID\",\"scope.count\":\"Сколько последних постов\",\"scope.countUnit\":\"последних постов\",\"scope.preset.week\":\"Неделя\",\"scope.preset.month\":\"Месяц\",\"scope.preset.quarter\":\"3 месяца\",\"scope.preset.year\":\"Год\",\"scope.sum.all\":\"Все посты, включая старые страницы.\",\"scope.sum.dateBoth\":\"Посты с {from} по {to}. Более старые страницы не запрашиваются.\",\"scope.sum.dateFrom\":\"Посты с {from}. Более старые страницы не запрашиваются.\",\"scope.sum.dateTo\":\"Посты до {to}.\",\"scope.sum.idBoth\":\"ID постов от {from} до {to}.\",\"scope.sum.idFrom\":\"ID постов от {from}.\",\"scope.sum.idTo\":\"ID постов до {to}.\",\"scope.sum.count\":\"{count, plural, one{Последний # пост} few{Последние # поста} many{Последние # постов} other{Последние # поста}} (для подписок: у каждого автора).\",\"scope.filters\":\"{count, plural, one{+ # фильтр} few{+ # фильтра} many{+ # фильтров} other{+ # фильтра}}\",\"listed.search\":\"Найти в списке\",\"listed.all\":\"Выбрать все показанные\",\"listed.count\":\"{picked} из {total} постов · файлов: {files}\",\"listed.files\":\"{count, plural, one{# файл} few{# файла} many{# файлов} other{# файла}}\",\"listed.save\":\"Сохранить список (JSON)\",\"mod.scope.name\":\"Диапазон сбора\",\"mod.scope.description\":\"Все посты, по датам, по ID или последние. Это же выбирается в панели загрузки.\",\"mod.scope.setting.mode\":\"Брать\",\"mod.scope.setting.mode.option.all\":\"Все посты\",\"mod.scope.setting.mode.option.date\":\"По датам\",\"mod.scope.setting.mode.option.id\":\"По ID поста\",\"mod.scope.setting.mode.option.count\":\"Последние посты\",\"mod.scope.setting.dateFrom\":\"Опубликован с\",\"mod.scope.setting.dateTo\":\"Опубликован до\",\"mod.scope.setting.idFrom\":\"С ID поста\",\"mod.scope.setting.idTo\":\"До ID поста\",\"mod.scope.setting.idTo.hint\":\"0: без ограничения.\",\"mod.scope.setting.count\":\"Сколько\",\"mod.scope.setting.count.hint\":\"Для подписок считается у каждого автора.\",\"panel.dragHint\":\"Перетащите, чтобы сдвинуть панель; двойной щелчок вернёт её на место\",\"job.listedPosts\":\"{count, plural, one{В списке # пост} few{В списке # поста} many{В списке # постов} other{В списке # поста}}\",\"job.scanPosts\":\"Чтение постов: {read} из {total}\",\"job.scanPages\":\"Чтение списка: страница {page} из {total}\",\"job.scanPage\":\"Чтение списка: страница {page}\",\"job.scanCreator\":\"Автор {n} из {total}: {name}\",\"listed.countPosts\":\"{picked} из {total} постов · файлы посчитаются при чтении\",\"listed.free\":\"бесплатно\",\"listed.locked\":\"не входит в ваш план (только обложка)\",\"resume.listTitle\":\"Собранный список ждёт\",\"resume.listDescription\":\"{label}: {count, plural, one{# пост} few{# поста} many{# постов} other{# поста}}\",\"resume.openList\":\"Открыть список\",\"mod.core.setting.theme.option.site\":\"Как тема сайта\",\"mod.core.setting.theme.option.preset.dark\":\"Тёмная (графит)\",\"mod.core.setting.theme.option.preset.midnight\":\"Полночь (чёрная для OLED)\",\"mod.core.setting.theme.option.preset.dim\":\"Приглушённая синяя\",\"mod.core.setting.theme.option.preset.nord\":\"Nord\",\"mod.core.setting.theme.option.preset.dusk\":\"Сумерки (фиолетовая)\",\"mod.core.setting.theme.option.preset.forest\":\"Лес\",\"mod.core.setting.theme.option.preset.rose\":\"Розовая\",\"mod.core.setting.theme.option.preset.coffee\":\"Кофе\",\"mod.core.setting.theme.option.preset.sepia\":\"Сепия (светлая)\",\"mod.core.setting.theme.option.preset.paper\":\"Мягкая светлая\",\"mod.core.setting.accent\":\"Акцентный цвет\",\"mod.core.setting.accent.option.auto\":\"Из темы\",\"mod.core.setting.accent.option.site\":\"Как тема сайта\",\"mod.core.setting.accent.option.fanbox\":\"Синий Fanbox\",\"mod.core.setting.accent.option.blue\":\"Синий\",\"mod.core.setting.accent.option.cyan\":\"Бирюзовый\",\"mod.core.setting.accent.option.green\":\"Зелёный\",\"mod.core.setting.accent.option.yellow\":\"Жёлтый\",\"mod.core.setting.accent.option.orange\":\"Оранжевый\",\"mod.core.setting.accent.option.red\":\"Красный\",\"mod.core.setting.accent.option.pink\":\"Розовый\",\"mod.core.setting.accent.option.violet\":\"Фиолетовый\",\"mod.core.setting.radius\":\"Углы\",\"mod.core.setting.radius.option.square\":\"Острые\",\"mod.core.setting.radius.option.default\":\"Скруглённые\",\"mod.core.setting.radius.option.round\":\"Очень круглые\",\"mod.core.setting.dockSize\":\"Размер кнопки скачивания\",\"mod.core.setting.dockSize.option.small\":\"Маленькая\",\"mod.core.setting.dockSize.option.medium\":\"Средняя\",\"mod.core.setting.dockSize.option.large\":\"Большая\",\"mod.core.setting.dockColor\":\"Цвет кнопки скачивания\",\"mod.core.setting.dockColor.option.theme\":\"Как панель\",\"mod.core.setting.dockColor.option.accent\":\"Акцентный цвет\",\"mod.core.setting.dockColor.option.fanbox\":\"Синий Fanbox\",\"mod.core.setting.dockColor.option.custom\":\"Свой\",\"mod.core.setting.dockCustom\":\"Цвет кнопки\",\"mod.core.setting.panelPos\":\"Положение панели\"}")
 	};
 	var zh_CN_default = {
 		code: "zh-CN",
@@ -1873,7 +1880,19 @@
 		"listed.all": "Select all shown",
 		"listed.count": "{picked} of {total} posts · {files} files",
 		"listed.files": "{count, plural, one{# file} other{# files}}",
-		"listed.save": "Save the list (JSON)"
+		"listed.save": "Save the list (JSON)",
+		"panel.dragHint": "Drag to move the panel; double-click to put it back",
+		"job.listedPosts": "{count, plural, one{# post listed} other{# posts listed}}",
+		"job.scanPosts": "Reading posts: {read} of {total}",
+		"job.scanPages": "Reading the list: page {page} of {total}",
+		"job.scanPage": "Reading the list: page {page}",
+		"job.scanCreator": "Creator {n} of {total}: {name}",
+		"listed.countPosts": "{picked} of {total} posts · files are counted when reading",
+		"listed.free": "free",
+		"listed.locked": "not in your plan (cover only)",
+		"resume.listTitle": "A collected list is waiting",
+		"resume.listDescription": "{label}: {count, plural, one{# post} other{# posts}}",
+		"resume.openList": "Open the list"
 	};
 	var pluralRules = new Map();
 	function pluralCategory(locale, n) {
@@ -3090,6 +3109,469 @@
 			(document.head ?? document.documentElement).prepend(style);
 		}
 		return getKitRoot();
+	}
+	var PRESETS = [
+		{
+			id: "dark",
+			label: "Dark",
+			bg: "#111113",
+			surface: "#1b1b1f",
+			text: "#e6e6ea",
+			accent: "#3ea6ff"
+		},
+		{
+			id: "midnight",
+			label: "Midnight (OLED black)",
+			bg: "#000000",
+			surface: "#0d0d0f",
+			text: "#e4e4e7",
+			accent: "#4cc2ff"
+		},
+		{
+			id: "dim",
+			label: "Dim blue",
+			bg: "#15202b",
+			surface: "#1c2a38",
+			text: "#e1e8ed",
+			accent: "#1d9bf0"
+		},
+		{
+			id: "nord",
+			label: "Nord",
+			bg: "#2e3440",
+			surface: "#3b4252",
+			text: "#eceff4",
+			accent: "#88c0d0"
+		},
+		{
+			id: "dusk",
+			label: "Dusk (violet)",
+			bg: "#17141f",
+			surface: "#221d2d",
+			text: "#ece6f5",
+			accent: "#c084fc"
+		},
+		{
+			id: "forest",
+			label: "Forest",
+			bg: "#0f1712",
+			surface: "#17221b",
+			text: "#e3efe6",
+			accent: "#4ade80"
+		},
+		{
+			id: "rose",
+			label: "Rose",
+			bg: "#1a1215",
+			surface: "#251a1e",
+			text: "#f3e6ea",
+			accent: "#fb7185"
+		},
+		{
+			id: "coffee",
+			label: "Coffee",
+			bg: "#1c1714",
+			surface: "#27201b",
+			text: "#efe5da",
+			accent: "#f0a35e"
+		},
+		{
+			id: "sepia",
+			label: "Sepia (light)",
+			bg: "#efe6d6",
+			surface: "#faf5eb",
+			text: "#3d3326",
+			accent: "#b5651d"
+		},
+		{
+			id: "paper",
+			label: "Soft light",
+			bg: "#e9ecf0",
+			surface: "#f6f7f9",
+			text: "#1f2328",
+			accent: "#0a7fd0"
+		}
+	];
+	var ACCENTS = {
+		fanbox: "#0096fa",
+		blue: "#3b82f6",
+		cyan: "#06b6d4",
+		green: "#22c55e",
+		yellow: "#eab308",
+		orange: "#f97316",
+		red: "#ef4444",
+		pink: "#ec4899",
+		violet: "#8b5cf6"
+	};
+	function parseHex(hex) {
+		const m = /^#?([0-9a-f]{3,8})$/i.exec(hex.trim());
+		if (!m) return null;
+		let h = m[1];
+		if (h.length === 3 || h.length === 4) h = [...h].map((c) => c + c).join("");
+		if (h.length !== 6 && h.length !== 8) return null;
+		const n = (i) => parseInt(h.slice(i, i + 2), 16);
+		return {
+			r: n(0),
+			g: n(2),
+			b: n(4),
+			a: h.length === 8 ? n(6) / 255 : 1
+		};
+	}
+	function luminance({ r, g, b }) {
+		const lin = (c) => {
+			const v = c / 255;
+			return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
+		};
+		return .2126 * lin(r) + .7152 * lin(g) + .0722 * lin(b);
+	}
+	function isDarkPalette(base) {
+		const bg = parseHex(base.bg);
+		return bg ? luminance(bg) < .3 : true;
+	}
+	function paletteVars(base, opts = {}) {
+		const dark = isDarkPalette(base);
+		const mix = (a, pa, b) => `color-mix(in srgb, ${a} ${pa}%, ${b})`;
+		const t = "var(--pfd-t-text)";
+		const s = "var(--pfd-t-surface-solid)";
+		const op = Math.min(100, Math.max(30, opts.surfaceOpacity ?? 100));
+		const glass = (v) => opts.backdrop && op < 100 ? mix(v, op, "transparent") : v;
+		const vars = {
+			"--pfd-t-bg": base.bg,
+			"--pfd-t-surface-solid": base.surface,
+			"--pfd-t-text": base.text,
+			"--pfd-t-accent": base.accent,
+			"--pfd-t-accent-text": luminance(parseHex(base.accent) ?? {
+				r: 0,
+				g: 150,
+				b: 250,
+				a: 1
+			}) > .45 ? "#111" : "#fff",
+			"--pfd-t-page": opts.backdrop ? "transparent" : "var(--pfd-t-bg)",
+			"--pfd-t-surface": glass(s),
+			"--pfd-t-surface2": glass(mix(s, dark ? 90 : 94, t)),
+			"--pfd-t-surface3": glass(mix(s, dark ? 82 : 88, t)),
+			"--pfd-t-border": mix(s, dark ? 84 : 86, t),
+			"--pfd-t-border-strong": mix(s, dark ? 70 : 72, t),
+			"--pfd-t-muted": mix(t, dark ? 68 : 72, s),
+			"--pfd-t-subtle": mix(t, dark ? 48 : 52, s),
+			"--pfd-t-hover": mix(t, dark ? 7 : 5, "transparent")
+		};
+		return `:root{${Object.entries(vars).map(([k, v]) => `${k}:${v};`).join("")}color-scheme:${dark ? "dark" : "light"};}`;
+	}
+	var NAMED = {
+		white: {
+			r: 255,
+			g: 255,
+			b: 255,
+			a: 1
+		},
+		black: {
+			r: 0,
+			g: 0,
+			b: 0,
+			a: 1
+		}
+	};
+	var TOKEN = /#[0-9a-f]{3,8}\b|rgba?\(\s*[\d.]+%?\s*[,\s]\s*[\d.]+%?\s*[,\s]\s*[\d.]+%?\s*(?:[,/]\s*(?:[^()]|\([^()]*\))*)?\)|\b(?:white|black)\b/gi;
+	function parseColor(token) {
+		const lower = token.toLowerCase();
+		if (NAMED[lower]) return { ...NAMED[lower] };
+		if (lower.startsWith("#")) return parseHex(lower);
+		const m = /^rgba?\(\s*([\d.]+)(%?)\s*[,\s]\s*([\d.]+)(%?)\s*[,\s]\s*([\d.]+)(%?)\s*(?:[,/]\s*((?:[^()]|\([^()]*\))*))?\)$/.exec(lower);
+		if (!m) return null;
+		const ch = (v, pct) => Math.round(pct ? parseFloat(v) * 255 / 100 : parseFloat(v));
+		let a = 1;
+		const alpha = m[7]?.trim();
+		if (alpha && !alpha.startsWith("var(")) a = alpha.endsWith("%") ? parseFloat(alpha) / 100 : parseFloat(alpha);
+		if (!Number.isFinite(a)) a = 1;
+		return {
+			r: ch(m[1], m[2]),
+			g: ch(m[3], m[4]),
+			b: ch(m[5], m[6]),
+			a
+		};
+	}
+	function hsl({ r, g, b }) {
+		const R = r / 255;
+		const G = g / 255;
+		const B = b / 255;
+		const max = Math.max(R, G, B);
+		const min = Math.min(R, G, B);
+		const l = (max + min) / 2;
+		const d = max - min;
+		let h = 0;
+		if (d) {
+			if (max === R) h = (G - B) / d % 6;
+			else if (max === G) h = (B - R) / d + 2;
+			else h = (R - G) / d + 4;
+			h *= 60;
+			if (h < 0) h += 360;
+		}
+		const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+		return {
+			h,
+			s,
+			l,
+			chroma: d
+		};
+	}
+	var PROPS = {
+		color: "text",
+		fill: "text",
+		stroke: "text",
+		"caret-color": "text",
+		"text-decoration-color": "text",
+		"-webkit-text-fill-color": "text",
+		"background-color": "bg",
+		"background-image": "bg",
+		"border-top-color": "border",
+		"border-right-color": "border",
+		"border-bottom-color": "border",
+		"border-left-color": "border",
+		"outline-color": "border",
+		"column-rule-color": "border",
+		"box-shadow": "shadow"
+	};
+	var v = (name, alpha = 1) => alpha >= .995 ? `var(--pfd-t-${name})` : `color-mix(in srgb, var(--pfd-t-${name}) ${Math.round(alpha * 100)}%, transparent)`;
+	function isFanboxBlue(h, s, l) {
+		return h >= 192 && h <= 216 && s > .6 && l > .3 && l < .72;
+	}
+	function mapColor(c, role, opts) {
+		if (c.a === 0) return null;
+		const { h, s, l, chroma } = hsl(c);
+		if (!(chroma < .1 || s < .12)) {
+			if (opts.accent && isFanboxBlue(h, s, l)) return role === "text" && l > .9 ? null : v("accent", c.a);
+			if (!opts.dark) return null;
+			if (role === "bg" && l > .85) return `color-mix(in srgb, hsl(${Math.round(h)} 70% 50%) ${Math.round(14 * c.a)}%, var(--pfd-t-surface-solid))`;
+			if (role === "text" && l < .4) return `hsl(${Math.round(h)} ${Math.round(Math.min(s, .8) * 100)}% 70%${c.a < 1 ? ` / ${c.a}` : ""})`;
+			return null;
+		}
+		if (c.a < 1) {
+			if (l < .25) {
+				if (role === "bg") return c.a >= .35 ? null : opts.dark ? v("text", Math.min(1, c.a * 1.6)) : null;
+				if (role === "shadow") return opts.dark ? `rgba(0,0,0,${Math.min(1, c.a * 2).toFixed(2)})` : null;
+				if (role === "border") return opts.dark ? v("text", Math.min(1, c.a * 1.4)) : null;
+				return v(l < .15 ? "text" : "muted", Math.max(c.a, .5));
+			}
+			if (l > .85) {
+				if (role === "bg") return v("surface", c.a);
+				if (role === "text") return null;
+				return opts.dark ? v("border", c.a) : null;
+			}
+		}
+		switch (role) {
+			case "bg":
+				if (l >= .985) return v("surface");
+				if (l >= .94) return v("page");
+				if (l >= .86) return v("surface2");
+				if (l >= .6) return v("surface3");
+				return null;
+			case "text":
+				if (l <= .3) return v("text", c.a);
+				if (l <= .55) return v("muted", c.a);
+				if (l <= .8) return v("subtle", c.a);
+				return null;
+			case "border":
+				if (l >= .8) return v("border", c.a);
+				if (l >= .55) return v("border-strong", c.a);
+				return null;
+			case "shadow":
+				if (l >= .8) return v("border", c.a);
+				return opts.dark && l < .25 ? `rgba(0,0,0,${Math.min(1, c.a * 2).toFixed(2)})` : null;
+		}
+	}
+	function mapValue(value, role, opts) {
+		let changed = false;
+		const out = value.replace(TOKEN, (token) => {
+			const color = parseColor(token);
+			const next = color ? mapColor(color, role, opts) : null;
+			if (next === null) return token;
+			changed = true;
+			return next;
+		});
+		return changed ? out : null;
+	}
+	var CSS_STYLE_RULE = 1;
+	var CSS_MEDIA_RULE = 4;
+	var CSS_SUPPORTS_RULE = 12;
+	function themeRule(rule, opts, cache) {
+		const cached = cache?.get(rule);
+		if (cached !== void 0) return cached;
+		let out = "";
+		if (rule.type === CSS_STYLE_RULE && rule.style && rule.selectorText) {
+			const style = rule.style;
+			let body = "";
+			for (let i = 0; i < style.length; i++) {
+				const prop = style[i];
+				const role = PROPS[prop];
+				if (!role) continue;
+				const mapped = mapValue(style.getPropertyValue(prop), role, opts);
+				if (mapped) body += `${prop}:${mapped} !important;`;
+			}
+			if (body) out = `${rule.selectorText}{${body}}`;
+		} else if ((rule.type === CSS_MEDIA_RULE || rule.type === CSS_SUPPORTS_RULE) && rule.cssRules) {
+			let inner = "";
+			for (const child of Array.from(rule.cssRules)) inner += themeRule(child, opts, cache);
+			if (inner) out = `${rule.type === CSS_MEDIA_RULE ? "@media" : "@supports"} ${rule.conditionText ?? ""}{${inner}}`;
+		}
+		cache?.set(rule, out);
+		return out;
+	}
+	function pageSheets(doc) {
+		const sheets = [];
+		for (const sheet of Array.from(doc.styleSheets)) {
+			const owner = sheet.ownerNode;
+			if (owner?.id?.startsWith("pfd-") || owner?.hasAttribute?.("data-pfd")) continue;
+			try {
+				sheet.cssRules;
+				sheets.push(sheet);
+			} catch {}
+		}
+		return sheets;
+	}
+	function sheetSignature(sheets) {
+		let total = 0;
+		for (const sheet of sheets) try {
+			total += sheet.cssRules.length;
+		} catch {}
+		return `${sheets.length}:${total}`;
+	}
+	function themeSheets(sheets, opts, cache) {
+		let out = "";
+		for (const sheet of sheets) {
+			let rules;
+			try {
+				rules = sheet.cssRules;
+			} catch {
+				continue;
+			}
+			for (const rule of Array.from(rules)) out += themeRule(rule, opts, cache);
+		}
+		return out;
+	}
+	var BASE_CSS = `
+html{background-color:var(--pfd-t-bg)!important;scrollbar-color:var(--pfd-t-border-strong) var(--pfd-t-bg);}
+body{background-color:var(--pfd-t-page)!important;color:var(--pfd-t-text);}
+::selection{background:color-mix(in srgb,var(--pfd-t-accent) 40%,transparent);}
+input,textarea,select{background-color:var(--pfd-t-surface2);color:var(--pfd-t-text);border-color:var(--pfd-t-border);}
+input::placeholder,textarea::placeholder{color:var(--pfd-t-subtle)!important;}
+a{caret-color:var(--pfd-t-accent);}
+`;
+	var DARK_EXTRA_CSS = `
+[class*="FanboxBrand-sc-"]{filter:invert(1) hue-rotate(180deg) brightness(1.15);}
+`;
+	var tint = (color, pct) => `color-mix(in srgb, ${color} ${pct}%, transparent)`;
+	function safeImageUrl(url) {
+		const u = url.trim();
+		if (!/^(https?:\/\/|data:image\/(png|jpe?g|gif|webp|avif);base64,)/i.test(u)) return null;
+		return `url("${u.replace(/["\\\n\r]/g, (ch) => encodeURIComponent(ch))}")`;
+	}
+	function backdropLayers(b) {
+		switch (b.kind) {
+			case "aurora": return [
+				`radial-gradient(60% 50% at 12% 8%, ${tint("var(--pfd-t-accent)", 32)}, transparent 70%)`,
+				`radial-gradient(45% 40% at 88% 18%, ${tint("#a855f7", 26)}, transparent 70%)`,
+				`radial-gradient(60% 55% at 50% 105%, ${tint("#14b8a6", 22)}, transparent 70%)`
+			].join(",");
+			case "sunset": return `linear-gradient(165deg, ${tint("#f97316", 22)}, ${tint("#db2777", 16)} 45%, ${tint("#7c3aed", 18)})`;
+			case "ocean": return `linear-gradient(180deg, ${tint("#0ea5e9", 18)}, ${tint("#1e3a8a", 24)})`;
+			case "nebula": return [
+				`radial-gradient(40% 35% at 75% 25%, ${tint("#ec4899", 24)}, transparent 70%)`,
+				`radial-gradient(45% 40% at 20% 70%, ${tint("#6366f1", 26)}, transparent 70%)`,
+				`radial-gradient(30% 30% at 55% 55%, ${tint("var(--pfd-t-accent)", 14)}, transparent 70%)`
+			].join(",");
+			case "dots": return `radial-gradient(${tint("var(--pfd-t-text)", 16)} 1px, transparent 1.6px) 0 0/22px 22px`;
+			case "grid": return [`linear-gradient(${tint("var(--pfd-t-text)", 7)} 1px, transparent 1px) 0 0/32px 32px`, `linear-gradient(90deg, ${tint("var(--pfd-t-text)", 7)} 1px, transparent 1px) 0 0/32px 32px`].join(",");
+			case "image": {
+				const url = b.image ? safeImageUrl(b.image) : null;
+				if (!url) return null;
+				const veil = tint("var(--pfd-t-bg)", Math.min(90, Math.max(0, b.dim ?? 40)));
+				return `linear-gradient(${veil}, ${veil}), ${url} center/cover no-repeat`;
+			}
+			default: return null;
+		}
+	}
+	function backdropCss(b) {
+		const layers = backdropLayers(b);
+		if (!layers) return "";
+		const blur = b.kind === "image" ? Math.min(40, Math.max(0, b.blur ?? 0)) : 0;
+		return `html::before{content:"";position:fixed;inset:${blur ? `${-blur * 2}px` : "0"};z-index:-1;pointer-events:none;background:${layers};background-color:var(--pfd-t-bg);${blur ? `filter:blur(${blur}px);` : ""}}`;
+	}
+	function userCss(css, name, version) {
+		return `/* ==UserStyle==
+@name         Fanbox: ${name}
+@namespace    github.com/bropines/BetterFanbox
+@version      ${version}
+@description  Site theme exported from BetterFanbox. Fanbox renames its classes on updates; export again then.
+@license      GPL-3.0-or-later
+==/UserStyle== */
+
+@-moz-document domain("fanbox.cc") {
+${css}
+}
+`;
+	}
+	var hex = (n) => Math.round(Math.max(0, Math.min(255, n))).toString(16).padStart(2, "0");
+	function mixHex(a, b, t) {
+		const x = parseColor(a) ?? {
+			r: 0,
+			g: 0,
+			b: 0
+		};
+		const y = parseColor(b) ?? {
+			r: 0,
+			g: 0,
+			b: 0
+		};
+		return `#${hex(x.r + (y.r - x.r) * t)}${hex(x.g + (y.g - x.g) * t)}${hex(x.b + (y.b - x.b) * t)}`;
+	}
+	function readableOn(color) {
+		const c = parseColor(color);
+		if (!c) return "#ffffff";
+		const lin = (v) => {
+			const s = v / 255;
+			return s <= .03928 ? s / 12.92 : ((s + .055) / 1.055) ** 2.4;
+		};
+		return .2126 * lin(c.r) + .7152 * lin(c.g) + .0722 * lin(c.b) > .4 ? "#111111" : "#ffffff";
+	}
+	function accentTokens(accent, muted) {
+		const on = readableOn(accent);
+		return {
+			"--pfd-primary": accent,
+			"--pfd-primary-foreground": on,
+			"--pfd-ring": accent,
+			...kitIconTokens(on, muted)
+		};
+	}
+	function paletteTokens(p) {
+		const dark = isDarkPalette(p);
+		const soft = mixHex(p.surface, p.text, dark ? .1 : .07);
+		const border = mixHex(p.surface, p.text, dark ? .16 : .13);
+		const muted = mixHex(p.text, p.bg, .38);
+		return {
+			"--pfd-background": p.bg,
+			"--pfd-foreground": p.text,
+			"--pfd-card": p.surface,
+			"--pfd-card-foreground": p.text,
+			"--pfd-popover": p.surface,
+			"--pfd-popover-foreground": p.text,
+			"--pfd-secondary": soft,
+			"--pfd-secondary-foreground": p.text,
+			"--pfd-muted": soft,
+			"--pfd-muted-foreground": muted,
+			"--pfd-accent": soft,
+			"--pfd-accent-foreground": p.text,
+			"--pfd-border": border,
+			"--pfd-input": border,
+			...accentTokens(p.accent, muted)
+		};
+	}
+	var sitePalette = null;
+	function setSitePalette(palette) {
+		sitePalette = palette;
+	}
+	function getSitePalette() {
+		return sitePalette;
 	}
 	var forced = "auto";
 	function setMotionPreference(value) {
@@ -4991,6 +5473,15 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				skippedKnown: 0,
 				failed: 0
 			},
+			crawl: {
+				pages: 0,
+				pagesTotal: 0,
+				read: 0,
+				toRead: 0,
+				creators: 0,
+				creatorsTotal: 0,
+				creatorName: ""
+			},
 			files: {
 				total: 0,
 				done: 0,
@@ -5015,6 +5506,8 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		mode;
 		writer = null;
 		collected = [];
+		pending = [];
+		listOnly;
 		excluded = new Set();
 		taken = 0;
 		constructor(source, label, env) {
@@ -5023,6 +5516,13 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			this.label = label;
 			this.env = env;
 			this.mode = env.mode === "collect" ? null : env.mode;
+			this.listOnly = !this.mode && [
+				"creator",
+				"tag",
+				"supporting",
+				"following",
+				"listed"
+			].includes(source.kind);
 			this.queue = new DownloadQueue({
 				...env.queue,
 				skip: (item) => !!(env.dedup && item.key && hasFile(item.key)),
@@ -5039,33 +5539,68 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			return this.mode;
 		}
 		get listed() {
-			return this.collected.map(({ post, items }) => ({
+			const fromList = this.pending.map((item) => ({
+				id: item.id,
+				title: item.title,
+				date: item.publishedDatetime,
+				creator: item.creatorId,
+				files: null,
+				fee: item.feeRequired,
+				restricted: item.isRestricted,
+				included: !this.excluded.has(item.id)
+			}));
+			const read = this.collected.map(({ post, items }) => ({
 				id: post.id,
 				title: post.title,
 				date: post.publishedDatetime ?? "",
 				creator: post.creatorId ?? "",
 				files: items.length,
+				fee: post.feeRequired ?? 0,
+				restricted: false,
 				included: !this.excluded.has(post.id)
 			}));
+			return [...fromList, ...read];
+		}
+		get pendingList() {
+			return {
+				items: this.pending,
+				excluded: [...this.excluded]
+			};
 		}
 		setIncluded(postIds, included) {
 			if (this.mode) return;
 			for (const id of postIds) {
+				if (this.excluded.has(id) === !included) continue;
 				const group = this.collected.find((g) => g.post.id === id);
-				if (!group || this.excluded.has(id) === !included) continue;
+				if (!group && !this.pending.some((i) => i.id === id)) continue;
 				if (included) this.excluded.delete(id);
 				else this.excluded.add(id);
-				this.state.files.total += included ? group.items.length : -group.items.length;
+				if (group) this.state.files.total += included ? group.items.length : -group.items.length;
 			}
 			this.changed();
+			this.emit("listed", this.listed);
 		}
-		listedFiles() {
-			return this.collected.filter((g) => !this.excluded.has(g.post.id)).flatMap(({ post, items }) => items.map((i) => ({
-				postId: post.id,
+		listedExport() {
+			const link = (creator, id) => `https://www.fanbox.cc/@${creator}/posts/${id}`;
+			const fromList = this.pending.filter((i) => !this.excluded.has(i.id)).map((i) => ({
+				id: i.id,
+				title: i.title,
+				date: i.publishedDatetime,
+				fee: i.feeRequired,
+				url: link(i.creatorId, i.id)
+			}));
+			const read = this.collected.filter((g) => !this.excluded.has(g.post.id)).map(({ post, items }) => ({
+				id: post.id,
 				title: post.title,
-				filename: i.filename,
-				url: i.url ?? null
-			})));
+				date: post.publishedDatetime ?? "",
+				fee: post.feeRequired ?? 0,
+				url: link(post.creatorId ?? "", post.id),
+				files: items.map((i) => ({
+					filename: i.filename,
+					url: i.url ?? null
+				}))
+			}));
+			return [...fromList, ...read];
 		}
 		get signal() {
 			return this.controller.signal;
@@ -5113,8 +5648,9 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				skipped: posts.skippedFilter + posts.skippedKnown + posts.skippedRestricted
 			}));
 			if (posts.skippedRestricted) this.log("warn", t("job.restricted", { count: posts.skippedRestricted }));
-			if (!this.mode && this.state.files.total > 0) this.state.phase = "ready";
+			if (!this.mode && (this.state.files.total > 0 || this.pending.length > 0)) this.state.phase = "ready";
 			this.changed();
+			if (this.listOnly && this.pending.length) this.emit("listed", this.listed);
 			this.checkDone();
 		}
 		async startDownloads(mode) {
@@ -5122,11 +5658,21 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			if (!this.mode) {
 				const chosen = mode ?? "zip";
 				const groups = this.collected.filter((g) => !this.excluded.has(g.post.id));
-				if (!groups.length) return false;
+				const toRead = this.pending.filter((i) => !this.excluded.has(i.id));
+				if (!groups.length && !toRead.length) return false;
 				if (chosen === "zip" && !await this.openArchive()) return false;
 				this.mode = chosen;
 				this.collected = [];
+				this.pending = [];
 				for (const group of groups) this.queueGroup(group, true);
+				if (toRead.length) {
+					this.state.crawlDone = false;
+					this.state.phase = "crawling";
+					this.queue.start();
+					this.changed();
+					this.readPicked(toRead);
+					return true;
+				}
 			}
 			this.state.phase = this.state.crawlDone ? "downloading" : "crawling";
 			this.state.holdReason = null;
@@ -5134,6 +5680,19 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			this.changed();
 			this.checkDone();
 			return true;
+		}
+		async readPicked(items) {
+			try {
+				await this.readItems(items);
+			} catch (error) {
+				if (!this.signal.aborted) this.log("error", t("job.crawlFailed", { error: String(error?.message ?? error) }));
+			}
+			this.state.crawlDone = true;
+			this.state.current = "";
+			if (this.signal.aborted) return;
+			if (this.state.posts.skippedRestricted) this.log("warn", t("job.restricted", { count: this.state.posts.skippedRestricted }));
+			this.changed();
+			this.checkDone();
 		}
 		async openArchive() {
 			const env = this.env.archive;
@@ -5260,13 +5819,18 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 					await this.readPost(source.postId, null);
 					break;
 				case "posts":
+					this.state.crawl.toRead += source.postIds.length;
 					for (const id of source.postIds) {
 						if (signal.aborted) return;
 						await this.readPost(id, null);
+						this.state.crawl.read++;
 					}
 					break;
 				case "creator":
 					await this.crawlCreator(source.creatorId);
+					break;
+				case "listed":
+					await this.takeListed(source.items);
 					break;
 				case "items": {
 					const byPost = new Map();
@@ -5292,21 +5856,27 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 					break;
 				}
 				case "supporting": {
+					const found = [];
 					let next = null;
 					do {
 						const page = await api.supporting(next, signal);
-						const { allKnown, stop } = await this.handleItems(page.items);
+						this.state.crawl.pages++;
+						const { accepted, allKnown, stop } = this.listItems(page.items);
+						found.push(...accepted);
 						next = page.nextUrl;
 						if (stop || this.env.onlyNew && allKnown) break;
 					} while (next && !signal.aborted);
+					await this.takeListed(found);
 					break;
 				}
 				case "following": {
 					const creators = await api.following(signal);
 					this.log("info", t("job.following", { count: creators.length }));
+					this.state.crawl.creatorsTotal = creators.length;
 					for (const creator of creators) {
 						if (signal.aborted) return;
-						this.state.current = creator.user?.name ?? creator.creatorId;
+						this.state.crawl.creators++;
+						this.state.crawl.creatorName = creator.user?.name ?? creator.creatorId;
 						this.changed();
 						await this.crawlCreator(creator.creatorId);
 					}
@@ -5314,13 +5884,17 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				}
 				case "tag": {
 					const { user } = await api.creator(source.creatorId, signal);
+					const found = [];
 					let next = null;
 					do {
 						const page = await api.tagged(user.userId, source.tag, next, signal);
-						const { stop } = await this.handleItems(page.items);
+						this.state.crawl.pages++;
+						const { accepted, stop } = this.listItems(page.items);
+						found.push(...accepted);
 						next = page.nextUrl;
 						if (stop) break;
 					} while (next && !signal.aborted);
+					await this.takeListed(found);
 					break;
 				}
 			}
@@ -5339,22 +5913,49 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				return;
 			}
 			this.taken = 0;
+			this.state.crawl.pagesTotal += urls.length;
+			this.changed();
+			const found = [];
 			for (const url of urls) {
 				if (this.signal.aborted) return;
 				const items = await api.creatorList(url, this.signal);
-				const { allKnown, stop } = await this.handleItems(items);
+				this.state.crawl.pages++;
+				const { accepted, allKnown, stop } = this.listItems(items);
+				found.push(...accepted);
+				this.changed();
 				if (stop || this.env.onlyNew && allKnown) break;
 			}
+			await this.takeListed(found);
 		}
-		async handleItems(items) {
+		async takeListed(items) {
+			if (this.listOnly) {
+				this.pending.push(...items);
+				if (items.length) this.log("info", t("job.listedPosts", { count: items.length }));
+				this.changed();
+				return;
+			}
+			await this.readItems(items);
+		}
+		async readItems(items) {
+			this.state.crawl.toRead += items.length;
+			this.changed();
+			for (const item of items) {
+				if (this.signal.aborted) return;
+				if (item.isRestricted) {
+					this.state.posts.skippedRestricted++;
+					if (this.env.parse.cover && item.cover?.url) this.enqueuePost(restrictedStub(item), void 0);
+				} else await this.readPost(item.id, item.updatedDatetime);
+				this.state.crawl.read++;
+				this.changed();
+			}
+		}
+		listItems(items) {
 			const scope = this.env.scope ?? ALL_POSTS;
+			const accepted = [];
 			let known = 0;
 			for (const item of items) {
-				if (this.signal.aborted) return {
-					allKnown: false,
-					stop: true
-				};
 				if (scope.limit && this.taken >= scope.limit) return {
+					accepted,
 					allKnown: false,
 					stop: true
 				};
@@ -5369,15 +5970,10 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 					known++;
 					continue;
 				}
-				if (item.isRestricted) {
-					this.state.posts.skippedRestricted++;
-					if (this.env.parse.cover && item.cover?.url) this.enqueuePost(restrictedStub(item), void 0);
-					continue;
-				}
-				await this.readPost(item.id, item.updatedDatetime);
+				accepted.push(item);
 			}
-			this.changed();
 			return {
+				accepted,
 				allKnown: items.length > 0 && known === items.length,
 				stop: !!scope.limit && this.taken >= scope.limit || pastScope(scope, items)
 			};
@@ -6408,7 +7004,17 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				openDialog = null;
 			}
 		});
-		const offLanguage = onLanguageChange(() => openSettings(currentTab));
+		const dialogEl = openDialog.element;
+		const offLanguage = onLanguageChange(() => {
+			const title = dialogEl.querySelector(".pfd-ui-dialog__title");
+			const desc = dialogEl.querySelector(".pfd-ui-dialog__description");
+			if (title) title.textContent = t("settings.title");
+			if (desc) desc.textContent = t("settings.description");
+			dialogEl.querySelector(".pfd-ui-dialog__close")?.setAttribute("aria-label", t("common.close"));
+			search.placeholder = t("settings.search");
+			search.setAttribute("aria-label", t("settings.search"));
+			render();
+		});
 		openDialog.open();
 	}
 	var MODES = [
@@ -6557,6 +7163,13 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		return root;
 	}
 	var shortDate = (value) => value ? isoDay(new Date(value)) : "";
+	function meta(p) {
+		const parts = [shortDate(p.date)];
+		if (p.files !== null) parts.push(t("listed.files", { count: p.files }));
+		else parts.push(p.fee ? `${formatNumber(p.fee)} ¥` : t("listed.free"));
+		if (p.restricted) parts.push(t("listed.locked"));
+		return parts.join(" · ");
+	}
 	function listedView(job) {
 		const root = el("div", { className: "pfd-listed" });
 		let filter = "";
@@ -6591,10 +7204,13 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				ariaLabel: t("listed.save"),
 				onClick: () => saveList(job)
 			});
-			head.replaceChildren(all, el("span", { className: "pfd-listed__count" }, [t("listed.count", {
+			head.replaceChildren(all, el("span", { className: "pfd-listed__count" }, [picked.every((p) => p.files !== null) ? t("listed.count", {
 				picked: formatNumber(picked.length),
 				total: formatNumber(posts.length),
-				files: formatNumber(picked.reduce((n, p) => n + p.files, 0))
+				files: formatNumber(picked.reduce((n, p) => n + (p.files ?? 0), 0))
+			}) : t("listed.countPosts", {
+				picked: formatNumber(picked.length),
+				total: formatNumber(posts.length)
 			})]), tooltip(save, { text: t("listed.save") }));
 		};
 		const renderList = () => {
@@ -6613,7 +7229,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				const row = el("li", { className: "pfd-listed__row" }, [el("label", {}, [
 					box,
 					el("span", { className: "pfd-listed__title" }, [p.title || p.id]),
-					el("span", { className: "pfd-listed__meta" }, [`${shortDate(p.date)} · ${t("listed.files", { count: p.files })}`])
+					el("span", { className: "pfd-listed__meta" }, [meta(p)])
 				])]);
 				if (!p.included) row.dataset.off = "true";
 				return row;
@@ -6629,7 +7245,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		const data = {
 			label: job.label,
 			savedAt: new Date().toISOString(),
-			files: job.listedFiles()
+			posts: job.listedExport()
 		};
 		const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
 		const stamp = new Date().toISOString().slice(0, 16).replace(/[T:]/g, "-");
@@ -6643,30 +7259,32 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 :host { font-family: var(--pfd-font); }
 
 /* ---- dock ---- */
-.pfd-dock { position: fixed; bottom: 24px; right: 24px; z-index: 90; width: 52px; height: 52px; border-radius: 999px;
+.pfd-dock { position: fixed; bottom: 24px; right: 24px; z-index: 90; width: var(--pfd-dock-size, 52px); height: var(--pfd-dock-size, 52px); border-radius: 999px;
   display: grid; place-items: center; cursor: pointer; border: 1px solid var(--pfd-border);
-  background: var(--pfd-primary); color: var(--pfd-primary-foreground); box-shadow: 0 8px 24px -6px rgba(0,0,0,.45);
+  background: var(--pfd-dock-bg, var(--pfd-primary)); color: var(--pfd-dock-fg, var(--pfd-primary-foreground)); box-shadow: 0 8px 24px -6px rgba(0,0,0,.45);
   transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s; }
 .pfd-dock[data-side="left"] { right: auto; left: 24px; }
 .pfd-dock:hover { transform: translateY(-2px) scale(1.04); box-shadow: 0 12px 28px -6px rgba(0,0,0,.5); }
 .pfd-dock:active { transform: scale(.94); }
 .pfd-dock:focus-visible { outline: 2px solid var(--pfd-ring); outline-offset: 3px; }
-.pfd-dock .pfd-ui-icon { width: 22px; height: 22px; }
+.pfd-dock .pfd-ui-icon { width: calc(var(--pfd-dock-size, 52px) * .42); height: calc(var(--pfd-dock-size, 52px) * .42); }
 .pfd-dock__badge { position: absolute; top: -4px; right: -4px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
   background: var(--pfd-success); color: #fff; font: 600 11px/20px var(--pfd-font); text-align: center; box-shadow: 0 0 0 2px var(--pfd-background); }
 .pfd-dock__badge:empty { display: none; }
-.pfd-w-ring { position: absolute; inset: -5px; width: 62px; height: 62px; transform: rotate(-90deg); pointer-events: none; opacity: 0; transition: opacity .2s; }
+.pfd-w-ring { position: absolute; inset: -5px; width: calc(var(--pfd-dock-size, 52px) + 10px); height: calc(var(--pfd-dock-size, 52px) + 10px); transform: rotate(-90deg); pointer-events: none; opacity: 0; transition: opacity .2s; }
 .pfd-w-ring[data-active="true"] { opacity: 1; }
 .pfd-w-ring__track { stroke: transparent; }
 .pfd-w-ring__bar { stroke: var(--pfd-success); stroke-linecap: round; transition: stroke-dashoffset .4s cubic-bezier(.22,1,.36,1); }
 
 /* ---- panel ---- */
-.pfd-panel { position: fixed; bottom: 88px; right: 24px; z-index: 95; width: min(400px, calc(100vw - 32px)); max-height: min(78vh, 720px);
+.pfd-panel { position: fixed; bottom: calc(var(--pfd-dock-size, 52px) + 36px); right: 24px; z-index: 95; width: min(400px, calc(100vw - 32px)); max-height: min(78vh, 720px);
   display: flex; flex-direction: column; overflow: hidden; border-radius: calc(var(--pfd-radius) + 6px);
   background: var(--pfd-background); color: var(--pfd-foreground); border: 1px solid var(--pfd-border);
   box-shadow: 0 24px 48px -12px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.02); }
 .pfd-panel[data-side="left"] { right: auto; left: 24px; }
-.pfd-panel__head { display: flex; align-items: center; gap: 10px; padding: 14px 14px 12px 16px; border-bottom: 1px solid var(--pfd-border); }
+.pfd-panel__head { display: flex; align-items: center; gap: 10px; padding: 14px 14px 12px 16px; border-bottom: 1px solid var(--pfd-border); cursor: grab; user-select: none; touch-action: none; }
+.pfd-panel[data-dragging] .pfd-panel__head { cursor: grabbing; }
+.pfd-panel[data-moved] { bottom: auto; right: auto; }
 .pfd-panel__logo { width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; background: var(--pfd-secondary); flex: none; }
 .pfd-panel__logo .pfd-ui-icon { width: 17px; height: 17px; }
 .pfd-panel__titles { flex: 1; min-width: 0; }
@@ -7141,12 +7759,32 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			this.sSkipped.set(formatNumber(files.skipped + posts.skippedFilter + posts.skippedKnown + posts.skippedRestricted));
 			this.sFailed.set(formatNumber(files.failed + posts.failed), files.failed + posts.failed ? "danger" : "default");
 			const total = files.total;
-			setProgress(this.bar, total ? handled / total * 100 : state.crawlDone ? 100 : null);
-			this.line.replaceChildren(el("span", {}, [total ? t("job.filesOf", {
+			const c = state.crawl;
+			const filesText = total ? t("job.filesOf", {
 				done: formatNumber(handled),
 				total: formatNumber(total)
-			}) : t("job.looking")]), el("span", {}, [formatBytes(files.bytes)]));
-			this.current.textContent = finished ? "" : state.current;
+			}) : "";
+			if (!state.crawlDone && !finished) {
+				const ratio = c.toRead ? c.read / c.toRead : c.pagesTotal ? c.pages / c.pagesTotal : null;
+				setProgress(this.bar, ratio === null ? null : ratio * 100);
+				const scan = c.toRead ? t("job.scanPosts", {
+					read: formatNumber(c.read),
+					total: formatNumber(c.toRead)
+				}) : c.pagesTotal ? t("job.scanPages", {
+					page: formatNumber(c.pages),
+					total: formatNumber(c.pagesTotal)
+				}) : c.pages ? t("job.scanPage", { page: formatNumber(c.pages) }) : t("job.looking");
+				this.line.replaceChildren(el("span", {}, [scan]), el("span", {}, [filesText || formatBytes(files.bytes)]));
+			} else {
+				setProgress(this.bar, total ? handled / total * 100 : state.crawlDone ? 100 : null);
+				this.line.replaceChildren(el("span", {}, [filesText || t("job.looking")]), el("span", {}, [formatBytes(files.bytes)]));
+			}
+			const creator = c.creatorsTotal && !state.crawlDone ? t("job.scanCreator", {
+				n: c.creators,
+				total: c.creatorsTotal,
+				name: c.creatorName
+			}) : "";
+			this.current.textContent = finished ? "" : [creator, state.current].filter(Boolean).join(" · ");
 			const waiting = state.waitUntil > Date.now();
 			if (state.phase === "held" && state.holdReason) this.showBanner(state.holdReason);
 			else if (waiting && !finished) {
@@ -7371,6 +8009,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		]), el("div", { className: "pfd-panel__body" })]);
 		node.setAttribute("aria-label", "BetterFanbox");
 		node.dataset.side = side();
+		makeDraggable(node, node.querySelector(".pfd-panel__head"));
 		node.addEventListener("keydown", (e) => {
 			if (e.key === "Escape") {
 				e.stopPropagation();
@@ -7379,6 +8018,50 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		});
 		return node;
 	}
+	function placePanel(node, x, y) {
+		const rect = node.getBoundingClientRect();
+		const maxX = Math.max(8, window.innerWidth - rect.width - 8);
+		const maxY = Math.max(8, window.innerHeight - Math.min(rect.height, 120) - 8);
+		node.style.left = `${Math.round(Math.min(Math.max(8, x), maxX))}px`;
+		node.style.top = `${Math.round(Math.min(Math.max(8, y), maxY))}px`;
+		node.style.maxHeight = `min(78vh, ${Math.max(160, window.innerHeight - parseInt(node.style.top, 10) - 8)}px)`;
+		node.dataset.moved = "";
+	}
+	function savedPosition() {
+		const m = /^(-?\d+),(-?\d+)$/.exec(getModuleSetting("core", "panelPos") || "");
+		return m ? [Number(m[1]), Number(m[2])] : null;
+	}
+	function makeDraggable(node, handle) {
+		handle.title = t("panel.dragHint");
+		handle.addEventListener("pointerdown", (event) => {
+			if (event.button !== 0 || event.target.closest("button")) return;
+			const rect = node.getBoundingClientRect();
+			const dx = event.clientX - rect.left;
+			const dy = event.clientY - rect.top;
+			handle.setPointerCapture(event.pointerId);
+			node.dataset.dragging = "";
+			const move = (e) => placePanel(node, e.clientX - dx, e.clientY - dy);
+			const up = () => {
+				handle.removeEventListener("pointermove", move);
+				handle.removeEventListener("pointerup", up);
+				handle.removeEventListener("pointercancel", up);
+				delete node.dataset.dragging;
+				if ("moved" in node.dataset) setModuleSetting("core", "panelPos", `${parseInt(node.style.left, 10)},${parseInt(node.style.top, 10)}`);
+			};
+			handle.addEventListener("pointermove", move);
+			handle.addEventListener("pointerup", up);
+			handle.addEventListener("pointercancel", up);
+		});
+		handle.addEventListener("dblclick", (event) => {
+			if (event.target.closest("button")) return;
+			node.style.left = node.style.top = node.style.maxHeight = "";
+			delete node.dataset.moved;
+			setModuleSetting("core", "panelPos", "");
+		});
+	}
+	window.addEventListener("resize", () => {
+		if (panel && "moved" in panel.dataset) placePanel(panel, parseInt(panel.style.left, 10), parseInt(panel.style.top, 10));
+	});
 	function togglePanel(force) {
 		const open = force ?? !panelOpen;
 		if (open === panelOpen) return;
@@ -7387,6 +8070,8 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			panel = buildPanel();
 			portal(panel);
 			renderBody();
+			const pos = savedPosition();
+			if (pos) placePanel(panel, pos[0], pos[1]);
 			popIn(panel, side() === "left" ? "bottom left" : "bottom right");
 			panel.querySelector(".pfd-w-act, button")?.focus({ preventScroll: true });
 		} else if (panel) {
@@ -7481,14 +8166,65 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		updateDock();
 		renderBody();
 	}
-	function applyTheme(value) {
-		const theme = value === "light" || value === "dark" ? value : null;
+	var ACCENT_LABELS = {
+		fanbox: "Fanbox blue",
+		blue: "Blue",
+		cyan: "Cyan",
+		green: "Green",
+		yellow: "Yellow",
+		orange: "Orange",
+		red: "Red",
+		pink: "Pink",
+		violet: "Violet"
+	};
+	var DOCK_SIZES = {
+		small: 42,
+		medium: 52,
+		large: 64
+	};
+	var RADII = {
+		square: "0.25rem",
+		default: "0.5rem",
+		round: "0.9rem"
+	};
+	var appliedVars = [];
+	function applyAppearance() {
+		const g = (key) => getModuleSetting("core", key);
+		const theme = g("theme");
+		let palette = null;
+		if (theme === "site") palette = getSitePalette();
+		else if (theme.startsWith("preset.")) palette = PRESETS.find((p) => `preset.${p.id}` === theme) ?? null;
 		const site = document.documentElement.dataset.pfdSiteTheme;
-		setKitTheme((theme ? theme === "dark" : site ? site === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light");
+		const dark = palette ? isDarkPalette(palette) : theme === "light" || theme === "dark" ? theme === "dark" : site ? site === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+		setKitTheme(dark ? "dark" : "light");
+		const vars = palette ? paletteTokens(palette) : {};
+		const accentKey = g("accent");
+		const accent = accentKey === "site" ? getSitePalette()?.accent : ACCENTS[accentKey];
+		if (accent) Object.assign(vars, accentTokens(accent, vars["--pfd-muted-foreground"] ?? (dark ? "#a1a1aa" : "#71717a")));
+		vars["--pfd-radius"] = RADII[g("radius")] ?? RADII.default;
+		vars["--pfd-dock-size"] = `${DOCK_SIZES[g("dockSize")] ?? DOCK_SIZES.medium}px`;
+		const dockColor = g("dockColor");
+		const dockBg = dockColor === "custom" ? g("dockCustom") : dockColor === "fanbox" ? ACCENTS.fanbox : dockColor === "accent" ? accent ?? palette?.accent ?? getSitePalette()?.accent ?? ACCENTS.fanbox : null;
+		if (dockBg) {
+			vars["--pfd-dock-bg"] = dockBg;
+			vars["--pfd-dock-fg"] = readableOn(dockBg);
+		}
+		const host = getKitRoot().host;
+		for (const name of appliedVars) if (!(name in vars)) host.style.removeProperty(name);
+		for (const [name, value] of Object.entries(vars)) host.style.setProperty(name, value);
+		appliedVars = Object.keys(vars);
 	}
 	function applyKitTheme() {
-		applyTheme(getModuleSetting("core", "theme"));
+		applyAppearance();
 	}
+	var APPEARANCE_KEYS = [
+		"theme",
+		"accent",
+		"radius",
+		"dockSize",
+		"dockColor",
+		"dockCustom"
+	];
 	var coreModule = {
 		id: "core",
 		name: "General",
@@ -7528,6 +8264,54 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 					{
 						value: "dark",
 						label: "Dark"
+					},
+					{
+						value: "site",
+						label: "Like the site theme"
+					},
+					...PRESETS.map((p) => ({
+						value: `preset.${p.id}`,
+						label: p.label
+					}))
+				]
+			},
+			{
+				key: "accent",
+				type: "select",
+				default: "auto",
+				label: "Accent colour",
+				options: [
+					{
+						value: "auto",
+						label: "From the theme"
+					},
+					{
+						value: "site",
+						label: "Like the site theme"
+					},
+					...Object.keys(ACCENTS).map((id) => ({
+						value: id,
+						label: ACCENT_LABELS[id] ?? id
+					}))
+				]
+			},
+			{
+				key: "radius",
+				type: "select",
+				default: "default",
+				label: "Corners",
+				options: [
+					{
+						value: "square",
+						label: "Sharp"
+					},
+					{
+						value: "default",
+						label: "Rounded"
+					},
+					{
+						value: "round",
+						label: "Very round"
 					}
 				]
 			},
@@ -7565,6 +8349,64 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				}]
 			},
 			{
+				key: "dockSize",
+				type: "select",
+				default: "medium",
+				label: "Download button size",
+				options: [
+					{
+						value: "small",
+						label: "Small"
+					},
+					{
+						value: "medium",
+						label: "Medium"
+					},
+					{
+						value: "large",
+						label: "Large"
+					}
+				]
+			},
+			{
+				key: "dockColor",
+				type: "select",
+				default: "theme",
+				label: "Download button colour",
+				options: [
+					{
+						value: "theme",
+						label: "Like the panel"
+					},
+					{
+						value: "accent",
+						label: "Accent colour"
+					},
+					{
+						value: "fanbox",
+						label: "Fanbox blue"
+					},
+					{
+						value: "custom",
+						label: "Custom"
+					}
+				]
+			},
+			{
+				key: "dockCustom",
+				type: "color",
+				default: "#ff6f91",
+				label: "Button colour",
+				visibleIf: (get) => get("dockColor") === "custom"
+			},
+			{
+				key: "panelPos",
+				type: "text",
+				default: "",
+				label: "Panel position",
+				visibleIf: () => false
+			},
+			{
 				key: "showAdvanced",
 				type: "boolean",
 				default: false,
@@ -7572,10 +8414,10 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			}
 		],
 		setup(ctx) {
-			applyTheme(ctx.settings.get("theme"));
+			applyAppearance();
 			setMotionPreference(ctx.settings.get("motion"));
-			window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => applyTheme(ctx.settings.get("theme")));
-			ctx.settings.onChange("theme", applyTheme);
+			window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => applyAppearance());
+			for (const key of APPEARANCE_KEYS) ctx.settings.onChange(key, () => applyAppearance());
 			ctx.settings.onChange("motion", (v) => setMotionPreference(v));
 			ctx.settings.onChange("lang", () => reloadLanguage());
 			ctx.settings.onChange("dockSide", () => refreshPanel());
@@ -8248,10 +9090,13 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 	var LOGO_DARK = "data:image/png;base64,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";
 	var LOGO_LIGHT = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAASQAAAAoCAYAAABXTIcjAAAOXUlEQVR4Xu1d7bEltRGVIsBEYIgAiMBLBIYIYCPAROAlAkMEZiMAR2CIAIjASwRABHKdKWlqrkbd5+hj7nuX2qna2h9v7ow+uo9OH7V6Ynh7vR2BtyPwpxmBlNJfQgh/DyG8F0J4UXXs5xDCmxDCf2KM+P/ZXTGllAZahc7g3w+5c+iodAnv+yrG+Or4sJTStyGEv5IXvGSDnFL6d54o61G/xBj/Ub0bffyb9+4YYyx/Tyl9HUL4gg3G8TfevSkl+v4QwusY4+fsnVW/Pgwh/KvnN9a9McaPSR8wf5+J78I84n7pSinB6f4r3PxxjBFj2byE55x+L/zGeh3a8Xv2nx9jjLL/OO0HAP0zhKDaAdoAXzPHBO9KKcEfAHDeteo5L0cBqW4cBvRL1rncQQaALUDCIANMvAvvBxhYBgcH/Ik84+QMCiBUgPRJCOG7WQcpvxcAHLd2OXGeB9WRaVcYuKaU/kcWguM7usC1AxTc56aU4NBop3WtBKT6HRI4OLaNBRCLONhR7wWfgc8BIE+XMC74DRgX7N68Ukq/kfYBmF+sAqTSkK9jjF+ShnUDUnYgDNg7zrPfxBjfdyaNrdK/xhhhlDfXACDBKDD47KIgIhoD3vM+Y4eNft0FkDr6UJrozuNEP2A/GKem42Ub82zzSkAq3XoVY/yKGc7x75n1q6zIejQIBfpngdL3AksybTClpBCKbXxXAxI6/G2M8aUDDKOAhBUAlNS7mrQ8x9VY/bwVpAkQvYCUDRsT/AFp6zd1eDjobE0gZUbdwSzYo4LHkERjrN8hA2xnP9xFgLDRewASxuEUITi+hKhhFozK401QEsfYbHdKCSF1rWcdu7Xb8BWA5A6qEII0O5ZBBbqVx5KatFxwCtOpBwFJ0ZE2iup5e0pJAeGuEKe8TzQyCka4gQASY6atd1D2ONiPHzy965kAErr2EdOVRNuQ5u9wkzk+gh80ma3IkPf5vgqQ0MfmKjcKSJl5KA76bk09BQ3DdABhIk4OmVKSdCRBe1Gosuy8FdW/V8gG3Q76Xc8lg+wAsHqhxVOHbGWMGHAqemjPeB/vtSIFxV4+jTHCZvcrb0h5Gxo3ZOBKQGoKXZOAhJCLsaQbcVsw2D9ijGYoNwhIqo7khiYpJcWZ5fDm3oCUWa2ip9XOI+tIwvzWz/ZCi+cCSOaCnhdmFgKNghF+B/8CQzvpSYIv3Pj8iFSiANJr6EKHHgIpEbeybfjmoM4AksiSboxZQGg3ZhcmoRmypJQwsWyMTitKBRpMbxvSj/I4KiueZNgW01OZovESCWgHAMkEuwtCtpuwPIcvGHcwfWYblh7aM2+/ZIDBAokNG/bOMhXNHWtxrPd5G5FKFEBqbcOjg6Bmbn5OCKFF4ZiTMYBg27MY1G0yhfj1D0wU2XmheUAthxSAEO30VmvF8OTQpnZ60bjc3B2GViQnC84CO7KcxAXr8m6xH3VTLWdfzZCaOmFmDhCRPYCwQEHR5GDXnxzTcPI7kVPENoY2lmTtWAsL7W7TglRy6uMQIOUVVgGGFphNAVJ+N5uUzVEF4Y/uaEwwJGWr0xS2hdUFQzGkH3UwpFlA8kJOMO+SVdzCNroL2dGP+vnW5sddACm3m9mHtbnD8nnweFMUF3yijFXzGYJdbmAmLBRNMjAMSHlQGXu4CpAUMHw3J0KecovyiFN2JPbRCtmUNnorkbJTJ4U1LW8XDGZnmowJGc9nOhry1XCPtWL/HGP8iL1b7Ef9mGZO0tUhWxWOMwbc8h1ls4QlgCo6LJpqLggCS/oUDI1k5zcBdxaQ2C7QJYAksiSApbetTtnRDCDl3yo60mlXUHzvsH7UwSyGGZKgH5XjJt6xj+bYdDq2hWmtrPx7MiQGSK28J2WXWUkZUBa7GfbOfM8kA48MSAoD8RZYiV2MhmwiaJosREi1H9aP7gRIrtFDdxM0PqojDTIkDMFpa/3ODImFbCdgSSkxAiAtUiklKW2A5Jcpi63lfyYZmAUkFrKdRKvZXbZqdWRakjUgsjNPAhIzOrSvxSIVsB3Wj+4ESJ5t4BDzlpuUUvKOBFEdaQKQ8PqbRenOgORt3VvHmNiZwB67Zlou06IU2275nyuVDAOSmGPSop1sIKRQqsOpWoMisSMxdDIzlQUGgFecjEh0MrkPhsbDQgaTvTFdJ4+bN897nwngUx1JGCs4gJXdf2Nr9wCkzE5QZcGTE6wdNuY77gHzajFnZMKdf/HkRMtUXNCcASTlHE0ra5oNqgxIKmBUoyKvIurzCbVlh4JPTifshEjU3AMOwZHxczBQVjcH43lzj/Ds3XGEci2ujqS8yymzUuesrdaQMPfH0iJghexE/s4eB7QyWfMTwr8me6/apGhatRm6C2k3IGVkBMKzQ31WDsZqQFJW+uOgdDGLmZAtAxqL+1tHT1go2gWqEwxJIUMj4uv+G2EbebaOESpAeGVFdp3qAoakjN/xHuRmvTCypBU77wEkBUxYTqC6Y1f6SO1WAaRSjK081D0Qehhd60zMUkBSWUxuF63bUlvQAkBCMhorhHZjSMKRkSn9aDLcrYeoBUgsHNhZjyCwMqdwHTWL596icAwfVzOkHkD6MSczWiVAKCCxs5ED7IZGKwKb7yIDCiD1DGq51zs9fwUgMUZR2kVF0gsASdnRuAEYQfjvYnlPwJC8OT7ZBumvWxWBhWwZkFj+zgaQT8iQAEJgLADHRwMkVdz+PcaI3ED3ugqQTOooOBtF5QrpWQLe8XZapGs1IGU2wnSkHSgFxjCtH13JkBhAtKoLppTc+lFEo6MMSZiDbUF4QkAqZgc7QVtuTsyr8/VEDEk5AF76R5n9FYA0UwQLDe8FJCUWPuKMvBOhhoPMEAQBcWcBgqZC43C2CqkGrjynnBss9woU3qqZ7pWo8BY4FZC8vKhtY+EZAJLpuALQu3WpGgut4jdT4XLDfmgVh9WARBFwJUMSyxvU40IHpWJgTA+hhpALpbs6UgE1waHpGCtAohi48pwGIDERf0QEnzmEXA5as9CZid8jFSORclAX8GcH0suw3yRGivN1b1F7pAyKa7+rAAm7A5+zKnd5ZV6mIQnOa/mU7NSzonbuM3MG3LbpQsL7pvWjixkSO/zZSgVhgq13jIH99rij54WG35CvxYwA0qndeRGF7sI2Om4yyS8AJLZwwEzMTHmxPS3/cwnBDCABhMAevle+NnKg9EsAaZAdlWbILEkACMqQRCDeJp8cGXGLyYmMZrtNNCh5xRWB18pApjqgU3OpB5C8HU/sJlsHsdG9JYB08ANl97VmScx3ZDlCsWtSNWCEHZXum3alAFJdoA3OzJLlTN9YFbIJWgvzT4klKRPHNCRRi8LXJqBzeBUWu9MWrEG4CJCYk8FurG+u3XyLr9FuqxxGDyBR4HOMZikgZZtg58HqTHJ2v6wvCn44ewLB8z+zRK8CSF0iM0MBYSCk9wnFn34lBbDcusWHlWxaQ8rGx0RE5KHgHu/0u7wCCvPAHLnJCrznCuI9a5b399EqhnWOl5oiUrflCkCiNnH8EIQwvhLzF3Zy0fdmxni2ZTaGzPdM23pIQBLYEQYEuSfsw5A0JFnIkBgAYPWDjuFpC7S0hOrxFzEkph+pzWvdZ9VoZ+NaAxLLSbLaeAUgMUZZl8BlAIa2UxsRjuvgOc2cPfF8JjYIoNd5XwhqEoJHBSR26nljWQKYUJYkPEPSkPLKwjQACI3WF0CX6UdXaEjiqjsDSM3EOgFYW0DCQp9WO68AJAYwNSApYKoUaGPfKET/m4K2UJp5a7O44XTaoHk4QBLYEQaz7FgpWaTuirIYkGj453jsMv3oIkBiq/0MGJXftmoEdTGk3HelQNk9Qja2sLYqQbBFzWVJIlDgGa3dULksjsikTv17REBimaE3nST1djDwbEWhIKKI2qKO1K2hjHq5wCy6NCRh5Rxt6vF3rfpaI4CkONalgCQCw0gSKdqNjG8wHNjufqWUUC6YbR7gfis8ZkB+s4sqaF47eSiNfChAGnEiMV72Ph64EpCY83hOS7WBHo8fGUvv+cImQ0/zrHtPjiL0w/rCiPK582M7loRsKSUkRoJNWqH58Z0jjPD4e9huASVEC15aA+srdihZqFfvCnaHmI8GSCz3oXVwU1kNTZa0OGQb3XZeqh+tDtlEek7TLNiZNqz89QHNCUBSwnnmpDMLDAPoqc+7s4c7f7fKBjG968R2sp0pet0eHj4MIAmGh/5bJU+UrFTr09/LGFKeoN6V2aTQE0a3NDGyR9cjLIuFBCejF+zCYki9tXxGGNLMFJkpHkKfZ97b6qfCjqxPSyna4s6sHgmQGDsya/UKX8DABFrfwVoNSIrT1Qa1LP+oPFg0apoWkUGW5aVIDE+cp7pUC2Mp3sFc1u6nYkhmDtBh/kbsiAGVpR0p7MgDfvY59b0Kx0MAkhgSMHGaUUfrW12rAUmJq2vDWaofXRCysd0iaYdwZJ4FYB2uFFBNwr0YEhZWVI2sD+WewEQIcRkAHf+O3L0PjWqVbH7dkjjihsdGCB4FkJSVjG3fd1HHw0q0GpB6dSSJXfRY3kpAEkFEyr4XNYe6DvYwQxLfV4b2HoAkg1FuO2wJ9vlB7/xX95vvFcNxl8ELiwaas+mDzx6QRIN3qwoeJk+mjlcB0oCOJLGLXoMUjYSGbGKYRZ9zGO8uvU/oh/tucfsdzbsakHBm9NXIOVFxJ9kyEVY6l7Ej9QvQinb68hEASWFHdAdH1DpwW61RLGVIuR098f9y/WgxQ6J9UfO0crsUJrvP0QJAUnZhrwAkAAFkhFIxo1m6Vl1o8jhgLlS2hGodAMBTdcrD4qDsREoHekWm9SaqHf4z3JfZFsvFAHWk8fujj0cu37J9rNG5UElxylEefZwerf35CA+ABHOLf+U8WSkWBwDCkam72rhob+H/WrvKYRGXdawAAAAASUVORK5CYII=";
 	var RESUME_KEY = "pfd.resume";
+	function slim(items) {
+		return items.map(({ excerpt: _excerpt, ...rest }) => rest);
+	}
 	var resumeModule = {
 		id: "resume",
 		name: "Resume interrupted tasks",
-		description: "Offers to continue a task that stopped because the page was closed or reloaded.",
+		description: "Offers to continue a task, or to reopen a collected post list, after the page was closed or reloaded.",
 		group: "tools",
 		section: "history",
 		pages: "any",
@@ -8266,21 +9111,50 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 					label: job.label,
 					at: Date.now()
 				});
+				job.on("listed", () => {
+					const { items, excluded } = job.pendingList;
+					if (!items.length) return;
+					const record = {
+						source: {
+							kind: "listed",
+							items: slim(items)
+						},
+						label: job.label,
+						at: Date.now(),
+						mode: "collect",
+						excluded
+					};
+					storage.set(RESUME_KEY, record);
+				});
 				job.on("finish", () => void storage.remove(RESUME_KEY));
 			});
 			storage.get(RESUME_KEY).then((record) => {
 				if (!record || offered || isBusy()) return;
 				offered = true;
 				if (Date.now() - record.at > 6048e5) return void storage.remove(RESUME_KEY);
+				const isList = record.mode === "collect" && record.source.kind === "listed";
 				toast({
-					title: t("resume.title"),
-					description: record.label,
+					title: isList ? t("resume.listTitle") : t("resume.title"),
+					description: isList && record.source.kind === "listed" ? t("resume.listDescription", {
+						label: record.label,
+						count: record.source.items.length
+					}) : record.label,
 					duration: 0,
 					action: {
-						label: t("resume.continue"),
+						label: isList ? t("resume.openList") : t("resume.continue"),
 						onClick: () => void startJob(record.source, record.label, {
 							onlyNew: false,
-							dedup: true
+							dedup: true,
+							...isList ? { mode: "collect" } : {}
+						}).then((job) => {
+							if (!job || job === "cancelled" || !record.excluded?.length) return;
+							const excluded = record.excluded;
+							let applied = false;
+							job.on("listed", () => {
+								if (applied) return;
+								applied = true;
+								job.setIncluded(excluded, false);
+							});
 						})
 					}
 				});
@@ -8675,7 +9549,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 		event.stopPropagation();
 		toggle(card, event.shiftKey);
 	}
-	function renderBar() {
+	function renderBar(animate = true) {
 		if (!selected.size) {
 			bar?.remove();
 			bar = null;
@@ -8739,7 +9613,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			bar.count = count;
 			bar.setAttribute("role", "toolbar");
 			portal(bar);
-			popIn(bar, "bottom center");
+			if (animate) popIn(bar, "bottom center");
 		}
 		if (bar.count) rollNumber(bar.count, t("select.count", { count: selected.size }));
 	}
@@ -8776,7 +9650,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 				for (const card of cards()) card.querySelector(":scope > .pfd-card-check")?.setAttribute("aria-label", t("select.card"));
 				bar?.remove();
 				bar = null;
-				renderBar();
+				renderBar(false);
 			});
 			ctx.onCleanup(() => {
 				offLanguage();
@@ -8795,407 +9669,6 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			decorate();
 		}
 	};
-	var PRESETS = [
-		{
-			id: "dark",
-			label: "Dark",
-			bg: "#111113",
-			surface: "#1b1b1f",
-			text: "#e6e6ea",
-			accent: "#3ea6ff"
-		},
-		{
-			id: "midnight",
-			label: "Midnight (OLED black)",
-			bg: "#000000",
-			surface: "#0d0d0f",
-			text: "#e4e4e7",
-			accent: "#4cc2ff"
-		},
-		{
-			id: "dim",
-			label: "Dim blue",
-			bg: "#15202b",
-			surface: "#1c2a38",
-			text: "#e1e8ed",
-			accent: "#1d9bf0"
-		},
-		{
-			id: "nord",
-			label: "Nord",
-			bg: "#2e3440",
-			surface: "#3b4252",
-			text: "#eceff4",
-			accent: "#88c0d0"
-		},
-		{
-			id: "dusk",
-			label: "Dusk (violet)",
-			bg: "#17141f",
-			surface: "#221d2d",
-			text: "#ece6f5",
-			accent: "#c084fc"
-		},
-		{
-			id: "forest",
-			label: "Forest",
-			bg: "#0f1712",
-			surface: "#17221b",
-			text: "#e3efe6",
-			accent: "#4ade80"
-		},
-		{
-			id: "rose",
-			label: "Rose",
-			bg: "#1a1215",
-			surface: "#251a1e",
-			text: "#f3e6ea",
-			accent: "#fb7185"
-		},
-		{
-			id: "coffee",
-			label: "Coffee",
-			bg: "#1c1714",
-			surface: "#27201b",
-			text: "#efe5da",
-			accent: "#f0a35e"
-		},
-		{
-			id: "sepia",
-			label: "Sepia (light)",
-			bg: "#efe6d6",
-			surface: "#faf5eb",
-			text: "#3d3326",
-			accent: "#b5651d"
-		},
-		{
-			id: "paper",
-			label: "Soft light",
-			bg: "#e9ecf0",
-			surface: "#f6f7f9",
-			text: "#1f2328",
-			accent: "#0a7fd0"
-		}
-	];
-	var ACCENTS = {
-		fanbox: "#0096fa",
-		blue: "#3b82f6",
-		cyan: "#06b6d4",
-		green: "#22c55e",
-		yellow: "#eab308",
-		orange: "#f97316",
-		red: "#ef4444",
-		pink: "#ec4899",
-		violet: "#8b5cf6"
-	};
-	function parseHex(hex) {
-		const m = /^#?([0-9a-f]{3,8})$/i.exec(hex.trim());
-		if (!m) return null;
-		let h = m[1];
-		if (h.length === 3 || h.length === 4) h = [...h].map((c) => c + c).join("");
-		if (h.length !== 6 && h.length !== 8) return null;
-		const n = (i) => parseInt(h.slice(i, i + 2), 16);
-		return {
-			r: n(0),
-			g: n(2),
-			b: n(4),
-			a: h.length === 8 ? n(6) / 255 : 1
-		};
-	}
-	function luminance({ r, g, b }) {
-		const lin = (c) => {
-			const v = c / 255;
-			return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4;
-		};
-		return .2126 * lin(r) + .7152 * lin(g) + .0722 * lin(b);
-	}
-	function isDarkPalette(base) {
-		const bg = parseHex(base.bg);
-		return bg ? luminance(bg) < .3 : true;
-	}
-	function paletteVars(base, opts = {}) {
-		const dark = isDarkPalette(base);
-		const mix = (a, pa, b) => `color-mix(in srgb, ${a} ${pa}%, ${b})`;
-		const t = "var(--pfd-t-text)";
-		const s = "var(--pfd-t-surface-solid)";
-		const op = Math.min(100, Math.max(30, opts.surfaceOpacity ?? 100));
-		const glass = (v) => opts.backdrop && op < 100 ? mix(v, op, "transparent") : v;
-		const vars = {
-			"--pfd-t-bg": base.bg,
-			"--pfd-t-surface-solid": base.surface,
-			"--pfd-t-text": base.text,
-			"--pfd-t-accent": base.accent,
-			"--pfd-t-accent-text": luminance(parseHex(base.accent) ?? {
-				r: 0,
-				g: 150,
-				b: 250,
-				a: 1
-			}) > .45 ? "#111" : "#fff",
-			"--pfd-t-page": opts.backdrop ? "transparent" : "var(--pfd-t-bg)",
-			"--pfd-t-surface": glass(s),
-			"--pfd-t-surface2": glass(mix(s, dark ? 90 : 94, t)),
-			"--pfd-t-surface3": glass(mix(s, dark ? 82 : 88, t)),
-			"--pfd-t-border": mix(s, dark ? 84 : 86, t),
-			"--pfd-t-border-strong": mix(s, dark ? 70 : 72, t),
-			"--pfd-t-muted": mix(t, dark ? 68 : 72, s),
-			"--pfd-t-subtle": mix(t, dark ? 48 : 52, s),
-			"--pfd-t-hover": mix(t, dark ? 7 : 5, "transparent")
-		};
-		return `:root{${Object.entries(vars).map(([k, v]) => `${k}:${v};`).join("")}color-scheme:${dark ? "dark" : "light"};}`;
-	}
-	var NAMED = {
-		white: {
-			r: 255,
-			g: 255,
-			b: 255,
-			a: 1
-		},
-		black: {
-			r: 0,
-			g: 0,
-			b: 0,
-			a: 1
-		}
-	};
-	var TOKEN = /#[0-9a-f]{3,8}\b|rgba?\(\s*[\d.]+%?\s*[,\s]\s*[\d.]+%?\s*[,\s]\s*[\d.]+%?\s*(?:[,/]\s*(?:[^()]|\([^()]*\))*)?\)|\b(?:white|black)\b/gi;
-	function parseColor(token) {
-		const lower = token.toLowerCase();
-		if (NAMED[lower]) return { ...NAMED[lower] };
-		if (lower.startsWith("#")) return parseHex(lower);
-		const m = /^rgba?\(\s*([\d.]+)(%?)\s*[,\s]\s*([\d.]+)(%?)\s*[,\s]\s*([\d.]+)(%?)\s*(?:[,/]\s*((?:[^()]|\([^()]*\))*))?\)$/.exec(lower);
-		if (!m) return null;
-		const ch = (v, pct) => Math.round(pct ? parseFloat(v) * 255 / 100 : parseFloat(v));
-		let a = 1;
-		const alpha = m[7]?.trim();
-		if (alpha && !alpha.startsWith("var(")) a = alpha.endsWith("%") ? parseFloat(alpha) / 100 : parseFloat(alpha);
-		if (!Number.isFinite(a)) a = 1;
-		return {
-			r: ch(m[1], m[2]),
-			g: ch(m[3], m[4]),
-			b: ch(m[5], m[6]),
-			a
-		};
-	}
-	function hsl({ r, g, b }) {
-		const R = r / 255;
-		const G = g / 255;
-		const B = b / 255;
-		const max = Math.max(R, G, B);
-		const min = Math.min(R, G, B);
-		const l = (max + min) / 2;
-		const d = max - min;
-		let h = 0;
-		if (d) {
-			if (max === R) h = (G - B) / d % 6;
-			else if (max === G) h = (B - R) / d + 2;
-			else h = (R - G) / d + 4;
-			h *= 60;
-			if (h < 0) h += 360;
-		}
-		const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
-		return {
-			h,
-			s,
-			l,
-			chroma: d
-		};
-	}
-	var PROPS = {
-		color: "text",
-		fill: "text",
-		stroke: "text",
-		"caret-color": "text",
-		"text-decoration-color": "text",
-		"-webkit-text-fill-color": "text",
-		"background-color": "bg",
-		"background-image": "bg",
-		"border-top-color": "border",
-		"border-right-color": "border",
-		"border-bottom-color": "border",
-		"border-left-color": "border",
-		"outline-color": "border",
-		"column-rule-color": "border",
-		"box-shadow": "shadow"
-	};
-	var v = (name, alpha = 1) => alpha >= .995 ? `var(--pfd-t-${name})` : `color-mix(in srgb, var(--pfd-t-${name}) ${Math.round(alpha * 100)}%, transparent)`;
-	function isFanboxBlue(h, s, l) {
-		return h >= 192 && h <= 216 && s > .6 && l > .3 && l < .72;
-	}
-	function mapColor(c, role, opts) {
-		if (c.a === 0) return null;
-		const { h, s, l, chroma } = hsl(c);
-		if (!(chroma < .1 || s < .12)) {
-			if (opts.accent && isFanboxBlue(h, s, l)) return role === "text" && l > .9 ? null : v("accent", c.a);
-			if (!opts.dark) return null;
-			if (role === "bg" && l > .85) return `color-mix(in srgb, hsl(${Math.round(h)} 70% 50%) ${Math.round(14 * c.a)}%, var(--pfd-t-surface-solid))`;
-			if (role === "text" && l < .4) return `hsl(${Math.round(h)} ${Math.round(Math.min(s, .8) * 100)}% 70%${c.a < 1 ? ` / ${c.a}` : ""})`;
-			return null;
-		}
-		if (c.a < 1) {
-			if (l < .25) {
-				if (role === "bg") return c.a >= .35 ? null : opts.dark ? v("text", Math.min(1, c.a * 1.6)) : null;
-				if (role === "shadow") return opts.dark ? `rgba(0,0,0,${Math.min(1, c.a * 2).toFixed(2)})` : null;
-				if (role === "border") return opts.dark ? v("text", Math.min(1, c.a * 1.4)) : null;
-				return v(l < .15 ? "text" : "muted", Math.max(c.a, .5));
-			}
-			if (l > .85) {
-				if (role === "bg") return v("surface", c.a);
-				if (role === "text") return null;
-				return opts.dark ? v("border", c.a) : null;
-			}
-		}
-		switch (role) {
-			case "bg":
-				if (l >= .985) return v("surface");
-				if (l >= .94) return v("page");
-				if (l >= .86) return v("surface2");
-				if (l >= .6) return v("surface3");
-				return null;
-			case "text":
-				if (l <= .3) return v("text", c.a);
-				if (l <= .55) return v("muted", c.a);
-				if (l <= .8) return v("subtle", c.a);
-				return null;
-			case "border":
-				if (l >= .8) return v("border", c.a);
-				if (l >= .55) return v("border-strong", c.a);
-				return null;
-			case "shadow":
-				if (l >= .8) return v("border", c.a);
-				return opts.dark && l < .25 ? `rgba(0,0,0,${Math.min(1, c.a * 2).toFixed(2)})` : null;
-		}
-	}
-	function mapValue(value, role, opts) {
-		let changed = false;
-		const out = value.replace(TOKEN, (token) => {
-			const color = parseColor(token);
-			const next = color ? mapColor(color, role, opts) : null;
-			if (next === null) return token;
-			changed = true;
-			return next;
-		});
-		return changed ? out : null;
-	}
-	var CSS_STYLE_RULE = 1;
-	var CSS_MEDIA_RULE = 4;
-	var CSS_SUPPORTS_RULE = 12;
-	function themeRule(rule, opts, cache) {
-		const cached = cache?.get(rule);
-		if (cached !== void 0) return cached;
-		let out = "";
-		if (rule.type === CSS_STYLE_RULE && rule.style && rule.selectorText) {
-			const style = rule.style;
-			let body = "";
-			for (let i = 0; i < style.length; i++) {
-				const prop = style[i];
-				const role = PROPS[prop];
-				if (!role) continue;
-				const mapped = mapValue(style.getPropertyValue(prop), role, opts);
-				if (mapped) body += `${prop}:${mapped} !important;`;
-			}
-			if (body) out = `${rule.selectorText}{${body}}`;
-		} else if ((rule.type === CSS_MEDIA_RULE || rule.type === CSS_SUPPORTS_RULE) && rule.cssRules) {
-			let inner = "";
-			for (const child of Array.from(rule.cssRules)) inner += themeRule(child, opts, cache);
-			if (inner) out = `${rule.type === CSS_MEDIA_RULE ? "@media" : "@supports"} ${rule.conditionText ?? ""}{${inner}}`;
-		}
-		cache?.set(rule, out);
-		return out;
-	}
-	function pageSheets(doc) {
-		const sheets = [];
-		for (const sheet of Array.from(doc.styleSheets)) {
-			const owner = sheet.ownerNode;
-			if (owner?.id?.startsWith("pfd-") || owner?.hasAttribute?.("data-pfd")) continue;
-			try {
-				sheet.cssRules;
-				sheets.push(sheet);
-			} catch {}
-		}
-		return sheets;
-	}
-	function sheetSignature(sheets) {
-		let total = 0;
-		for (const sheet of sheets) try {
-			total += sheet.cssRules.length;
-		} catch {}
-		return `${sheets.length}:${total}`;
-	}
-	function themeSheets(sheets, opts, cache) {
-		let out = "";
-		for (const sheet of sheets) {
-			let rules;
-			try {
-				rules = sheet.cssRules;
-			} catch {
-				continue;
-			}
-			for (const rule of Array.from(rules)) out += themeRule(rule, opts, cache);
-		}
-		return out;
-	}
-	var BASE_CSS = `
-html{background-color:var(--pfd-t-bg)!important;scrollbar-color:var(--pfd-t-border-strong) var(--pfd-t-bg);}
-body{background-color:var(--pfd-t-page)!important;color:var(--pfd-t-text);}
-::selection{background:color-mix(in srgb,var(--pfd-t-accent) 40%,transparent);}
-input,textarea,select{background-color:var(--pfd-t-surface2);color:var(--pfd-t-text);border-color:var(--pfd-t-border);}
-input::placeholder,textarea::placeholder{color:var(--pfd-t-subtle)!important;}
-a{caret-color:var(--pfd-t-accent);}
-`;
-	var DARK_EXTRA_CSS = `
-[class*="FanboxBrand-sc-"]{filter:invert(1) hue-rotate(180deg) brightness(1.15);}
-`;
-	var tint = (color, pct) => `color-mix(in srgb, ${color} ${pct}%, transparent)`;
-	function safeImageUrl(url) {
-		const u = url.trim();
-		if (!/^(https?:\/\/|data:image\/(png|jpe?g|gif|webp|avif);base64,)/i.test(u)) return null;
-		return `url("${u.replace(/["\\\n\r]/g, (ch) => encodeURIComponent(ch))}")`;
-	}
-	function backdropLayers(b) {
-		switch (b.kind) {
-			case "aurora": return [
-				`radial-gradient(60% 50% at 12% 8%, ${tint("var(--pfd-t-accent)", 32)}, transparent 70%)`,
-				`radial-gradient(45% 40% at 88% 18%, ${tint("#a855f7", 26)}, transparent 70%)`,
-				`radial-gradient(60% 55% at 50% 105%, ${tint("#14b8a6", 22)}, transparent 70%)`
-			].join(",");
-			case "sunset": return `linear-gradient(165deg, ${tint("#f97316", 22)}, ${tint("#db2777", 16)} 45%, ${tint("#7c3aed", 18)})`;
-			case "ocean": return `linear-gradient(180deg, ${tint("#0ea5e9", 18)}, ${tint("#1e3a8a", 24)})`;
-			case "nebula": return [
-				`radial-gradient(40% 35% at 75% 25%, ${tint("#ec4899", 24)}, transparent 70%)`,
-				`radial-gradient(45% 40% at 20% 70%, ${tint("#6366f1", 26)}, transparent 70%)`,
-				`radial-gradient(30% 30% at 55% 55%, ${tint("var(--pfd-t-accent)", 14)}, transparent 70%)`
-			].join(",");
-			case "dots": return `radial-gradient(${tint("var(--pfd-t-text)", 16)} 1px, transparent 1.6px) 0 0/22px 22px`;
-			case "grid": return [`linear-gradient(${tint("var(--pfd-t-text)", 7)} 1px, transparent 1px) 0 0/32px 32px`, `linear-gradient(90deg, ${tint("var(--pfd-t-text)", 7)} 1px, transparent 1px) 0 0/32px 32px`].join(",");
-			case "image": {
-				const url = b.image ? safeImageUrl(b.image) : null;
-				if (!url) return null;
-				const veil = tint("var(--pfd-t-bg)", Math.min(90, Math.max(0, b.dim ?? 40)));
-				return `linear-gradient(${veil}, ${veil}), ${url} center/cover no-repeat`;
-			}
-			default: return null;
-		}
-	}
-	function backdropCss(b) {
-		const layers = backdropLayers(b);
-		if (!layers) return "";
-		const blur = b.kind === "image" ? Math.min(40, Math.max(0, b.blur ?? 0)) : 0;
-		return `html::before{content:"";position:fixed;inset:${blur ? `${-blur * 2}px` : "0"};z-index:-1;pointer-events:none;background:${layers};background-color:var(--pfd-t-bg);${blur ? `filter:blur(${blur}px);` : ""}}`;
-	}
-	function userCss(css, name, version) {
-		return `/* ==UserStyle==
-@name         Fanbox: ${name}
-@namespace    github.com/bropines/BetterFanbox
-@version      ${version}
-@description  Site theme exported from BetterFanbox. Fanbox renames its classes on updates; export again then.
-@license      GPL-3.0-or-later
-==/UserStyle== */
-
-@-moz-document domain("fanbox.cc") {
-${css}
-}
-`;
-	}
 	var ID = "site.theme";
 	var STYLE_ID = "pfd-site-theme";
 	var IMAGE_KEY = "pfd.themeImage";
@@ -9276,13 +9749,16 @@ ${css}
 			(document.head ?? document.documentElement).append(styleEl);
 		}
 		styleEl.textContent = buildThemeCss();
-		document.documentElement.dataset.pfdSiteTheme = isDarkPalette(palette()) ? "dark" : "light";
+		const base = palette();
+		document.documentElement.dataset.pfdSiteTheme = isDarkPalette(base) ? "dark" : "light";
+		setSitePalette(base);
 		applyKitTheme();
 	}
 	function remove() {
 		styleEl?.remove();
 		styleEl = null;
 		delete document.documentElement.dataset.pfdSiteTheme;
+		setSitePalette(null);
 		applyKitTheme();
 	}
 	function rescan() {

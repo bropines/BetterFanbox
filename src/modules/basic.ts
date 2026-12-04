@@ -1,6 +1,6 @@
 import { getModuleSetting, isModuleEnabled, setModuleSetting } from '../core/registry';
 import { readRaw, writeRaw } from '../core/settings';
-import type { PfdModule, SettingValue } from '../core/types';
+import type { PfdModule } from '../core/types';
 import { LANG_SETTING, LANGUAGES, reloadLanguage } from '../i18n';
 import { FILE_TYPE_NAMES } from '../services/filters';
 import { DEFAULT_FILE_TEMPLATE, DEFAULT_IMAGE_TEMPLATE } from '../services/naming';
@@ -8,24 +8,80 @@ import { loadHistory } from '../services/history';
 import { dailyHistory, loadLimits } from '../services/limits';
 import { formatBytes, t } from '../i18n';
 import { el } from '../utils/dom';
-import { setKitTheme, type KitTheme } from '../ui/kit';
+import { getKitRoot, setKitTheme, type KitTheme } from '../ui/kit';
+import { accentTokens, getSitePalette, paletteTokens, readableOn } from '../ui/kitPalette';
+import { ACCENTS, isDarkPalette, PRESETS, type PaletteBase } from '../services/siteTheme';
+
+const ACCENT_LABELS: Record<string, string> = {
+  fanbox: 'Fanbox blue',
+  blue: 'Blue',
+  cyan: 'Cyan',
+  green: 'Green',
+  yellow: 'Yellow',
+  orange: 'Orange',
+  red: 'Red',
+  pink: 'Pink',
+  violet: 'Violet',
+};
 import { setMotionPreference } from '../ui/motion';
 import { mountUi, refreshPanel } from '../ui/panel';
 
 /** Modules that are mostly settings read elsewhere (jobs.ts builds a task from them). */
 
-function applyTheme(value: SettingValue): void {
-  const theme = value === 'light' || value === 'dark' ? value : null;
-  // "Like the system" follows the site theme when one is on
+const DOCK_SIZES: Record<string, number> = { small: 42, medium: 52, large: 64 };
+const RADII: Record<string, string> = { square: '0.25rem', default: '0.5rem', round: '0.9rem' };
+let appliedVars: string[] = [];
+
+/**
+ * Panel look: light or dark, a palette (one of the site theme presets, or the site theme itself),
+ * accent, corners, and the dock button's colour and size. Palettes go on the kit host as inline
+ * variables, which win over the built-in light and dark tokens.
+ */
+function applyAppearance(): void {
+  const g = <T>(key: string) => getModuleSetting('core', key) as T;
+  const theme = g<string>('theme');
+  let palette: PaletteBase | null = null;
+  if (theme === 'site') palette = getSitePalette();
+  else if (theme.startsWith('preset.')) palette = PRESETS.find((p) => `preset.${p.id}` === theme) ?? null;
+  // "Like the system" follows the site theme's brightness when one is on
   const site = document.documentElement.dataset.pfdSiteTheme;
-  const dark = theme ? theme === 'dark' : site ? site === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+  const dark = palette
+    ? isDarkPalette(palette)
+    : theme === 'light' || theme === 'dark'
+      ? theme === 'dark'
+      : site
+        ? site === 'dark'
+        : window.matchMedia('(prefers-color-scheme: dark)').matches;
   setKitTheme((dark ? 'dark' : 'light') as KitTheme);
+
+  const vars: Record<string, string> = palette ? paletteTokens(palette) : {};
+  const accentKey = g<string>('accent');
+  const accent = accentKey === 'site' ? getSitePalette()?.accent : ACCENTS[accentKey];
+  if (accent) Object.assign(vars, accentTokens(accent, vars['--pfd-muted-foreground'] ?? (dark ? '#a1a1aa' : '#71717a')));
+  vars['--pfd-radius'] = RADII[g<string>('radius')] ?? RADII.default!;
+
+  const size = DOCK_SIZES[g<string>('dockSize')] ?? DOCK_SIZES.medium!;
+  vars['--pfd-dock-size'] = `${size}px`;
+  const dockColor = g<string>('dockColor');
+  const dockBg =
+    dockColor === 'custom' ? g<string>('dockCustom') : dockColor === 'fanbox' ? ACCENTS.fanbox : dockColor === 'accent' ? (accent ?? palette?.accent ?? getSitePalette()?.accent ?? ACCENTS.fanbox) : null;
+  if (dockBg) {
+    vars['--pfd-dock-bg'] = dockBg;
+    vars['--pfd-dock-fg'] = readableOn(dockBg);
+  }
+
+  const host = getKitRoot().host as HTMLElement;
+  for (const name of appliedVars) if (!(name in vars)) host.style.removeProperty(name);
+  for (const [name, value] of Object.entries(vars)) host.style.setProperty(name, value);
+  appliedVars = Object.keys(vars);
 }
 
-/** Re-applies the panel theme (the site theme module calls it when it switches). */
+/** Re-applies the panel look (the site theme module calls it when it switches). */
 export function applyKitTheme(): void {
-  applyTheme(getModuleSetting('core', 'theme'));
+  applyAppearance();
 }
+
+const APPEARANCE_KEYS = ['theme', 'accent', 'radius', 'dockSize', 'dockColor', 'dockCustom'];
 
 export const coreModule: PfdModule = {
   id: 'core',
@@ -52,6 +108,30 @@ export const coreModule: PfdModule = {
         { value: 'auto', label: 'Like the system' },
         { value: 'light', label: 'Light' },
         { value: 'dark', label: 'Dark' },
+        { value: 'site', label: 'Like the site theme' },
+        ...PRESETS.map((p) => ({ value: `preset.${p.id}`, label: p.label })),
+      ],
+    },
+    {
+      key: 'accent',
+      type: 'select',
+      default: 'auto',
+      label: 'Accent colour',
+      options: [
+        { value: 'auto', label: 'From the theme' },
+        { value: 'site', label: 'Like the site theme' },
+        ...Object.keys(ACCENTS).map((id) => ({ value: id, label: ACCENT_LABELS[id] ?? id })),
+      ],
+    },
+    {
+      key: 'radius',
+      type: 'select',
+      default: 'default',
+      label: 'Corners',
+      options: [
+        { value: 'square', label: 'Sharp' },
+        { value: 'default', label: 'Rounded' },
+        { value: 'round', label: 'Very round' },
       ],
     },
     {
@@ -75,14 +155,40 @@ export const coreModule: PfdModule = {
         { value: 'left', label: 'Bottom left' },
       ],
     },
+    {
+      key: 'dockSize',
+      type: 'select',
+      default: 'medium',
+      label: 'Download button size',
+      options: [
+        { value: 'small', label: 'Small' },
+        { value: 'medium', label: 'Medium' },
+        { value: 'large', label: 'Large' },
+      ],
+    },
+    {
+      key: 'dockColor',
+      type: 'select',
+      default: 'theme',
+      label: 'Download button colour',
+      options: [
+        { value: 'theme', label: 'Like the panel' },
+        { value: 'accent', label: 'Accent colour' },
+        { value: 'fanbox', label: 'Fanbox blue' },
+        { value: 'custom', label: 'Custom' },
+      ],
+    },
+    { key: 'dockCustom', type: 'color', default: '#ff6f91', label: 'Button colour', visibleIf: (get) => get('dockColor') === 'custom' },
+    // Where the panel was dragged to, "x,y" in px; empty: next to the button
+    { key: 'panelPos', type: 'text', default: '', label: 'Panel position', visibleIf: () => false },
     { key: 'showAdvanced', type: 'boolean', default: false, label: 'Show advanced settings' },
   ],
   setup(ctx) {
     void LANG_SETTING; // the language lives at mod.core.lang, read by i18n before modules start
-    applyTheme(ctx.settings.get('theme'));
+    applyAppearance();
     setMotionPreference(ctx.settings.get<'auto' | 'on' | 'off'>('motion'));
-    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(ctx.settings.get('theme')));
-    ctx.settings.onChange('theme', applyTheme);
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyAppearance());
+    for (const key of APPEARANCE_KEYS) ctx.settings.onChange(key, () => applyAppearance());
     ctx.settings.onChange('motion', (v) => setMotionPreference(v as 'auto' | 'on' | 'off'));
     ctx.settings.onChange('lang', () => reloadLanguage());
     ctx.settings.onChange('dockSide', () => refreshPanel());

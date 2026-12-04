@@ -159,12 +159,15 @@ describe('job pipeline', () => {
     expect(hasFile('images/post/3/img3.png')).toBe(true);
   });
 
-  it('collect mode lists files and downloads nothing until a mode is picked', async () => {
-    const { api } = fakeApi();
+  it('collect mode reads only the list pages, then the picked posts', async () => {
+    const { api, calls } = fakeApi();
     const job = new Job({ kind: 'creator', creatorId: 'artist' }, 'test', env(api, { mode: 'collect' }));
     await job.run();
     expect(job.state.phase).toBe('ready');
-    expect(job.state.files.total).toBe(3);
+    expect(calls.lists).toEqual(['page1', 'page2']);
+    expect(calls.posts).toEqual([]);
+    expect(job.state.crawl).toMatchObject({ pages: 2, pagesTotal: 2 });
+    expect(job.listed.map((p) => [p.id, p.files, p.restricted])).toEqual([['3', null, false], ['2', null, true], ['1', null, false]]);
     expect(saved).toEqual([]);
     const done = new Promise<JobState>((resolve) => job.on('finish', resolve));
     expect(await job.startDownloads('files')).toBe(true);
@@ -237,14 +240,30 @@ describe('job pipeline', () => {
     await job.run();
     expect(job.listed.map((p) => p.id)).toEqual(['3', '2', '1']);
     job.setIncluded(['3'], false);
-    expect(job.state.files.total).toBe(2);
     expect(job.listed.find((p) => p.id === '3')?.included).toBe(false);
-    expect(job.listedFiles().some((f) => f.postId === '3')).toBe(false);
+    expect(job.listedExport().some((p) => p.id === '3')).toBe(false);
     const done = new Promise<JobState>((resolve) => job.on('finish', resolve));
     expect(await job.startDownloads('files')).toBe(true);
     await done;
     expect(saved).toHaveLength(2);
     expect(saved.some((f) => f.includes('Post 3'))).toBe(false);
+  });
+
+  it('a kept list opens again without list requests, and progress counts the posts read', async () => {
+    const first = fakeApi();
+    const job = new Job({ kind: 'creator', creatorId: 'artist' }, 'test', env(first.api, { mode: 'collect' }));
+    await job.run();
+    const { items } = job.pendingList;
+    const again = fakeApi();
+    const restored = new Job({ kind: 'listed', items }, 'test', env(again.api, { mode: 'collect' }));
+    await restored.run();
+    expect(again.calls.lists).toEqual([]);
+    expect(restored.listed).toHaveLength(3);
+    const done = new Promise<JobState>((resolve) => restored.on('finish', resolve));
+    await restored.startDownloads('files');
+    const state = await done;
+    expect(state.crawl).toMatchObject({ read: 3, toRead: 3 });
+    expect(again.calls.posts.sort()).toEqual(['1', '3']);
   });
 
   it('nothing picked: downloading does not start', async () => {

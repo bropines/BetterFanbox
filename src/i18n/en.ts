@@ -251,6 +251,18 @@ export const en = {
   'listed.count': '{picked} of {total} posts · {files} files',
   'listed.files': '{count, plural, one{# file} other{# files}}',
   'listed.save': 'Save the list (JSON)',
+  'panel.dragHint': "Drag to move the panel; double-click to put it back",
+  'job.listedPosts': "{count, plural, one{# post listed} other{# posts listed}}",
+  'job.scanPosts': "Reading posts: {read} of {total}",
+  'job.scanPages': "Reading the list: page {page} of {total}",
+  'job.scanPage': "Reading the list: page {page}",
+  'job.scanCreator': "Creator {n} of {total}: {name}",
+  'listed.countPosts': "{picked} of {total} posts · files are counted when reading",
+  'listed.free': "free",
+  'listed.locked': "not in your plan (cover only)",
+  'resume.listTitle': "A collected list is waiting",
+  'resume.listDescription': "{label}: {count, plural, one{# post} other{# posts}}",
+  'resume.openList': "Open the list",
 } as const;
 
 export type UiKey = keyof typeof en;

@@ -29,7 +29,9 @@ export type JobSource =
   | { kind: 'following' }
   | { kind: 'tag'; creatorId: string; tag: string }
   /** Files left over from another task (retrying failed ones): no crawl. */
-  | { kind: 'items'; items: DownloadItem[] };
+  | { kind: 'items'; items: DownloadItem[] }
+  /** Posts listed earlier (a list kept across a page reload): no list requests. */
+  | { kind: 'listed'; items: PostListItem[] };
 
 export interface JobEnv {
   api: FanboxApi;
@@ -85,6 +87,8 @@ export interface JobState {
   phase: JobPhase;
   crawlDone: boolean;
   posts: { seen: number; read: number; fromCache: number; skippedFilter: number; skippedRestricted: number; skippedKnown: number; failed: number };
+  /** Crawl progress: list pages read (of the known total), posts read of those listed, creators. */
+  crawl: { pages: number; pagesTotal: number; read: number; toRead: number; creators: number; creatorsTotal: number; creatorName: string };
   files: { total: number; done: number; skipped: number; failed: number; bytes: number };
   /** Rate-limit pause: when the next API request may go. */
   waitUntil: number;
@@ -98,6 +102,8 @@ export interface JobEvents extends Record<string, unknown> {
   change: JobState;
   activity: ActivityItem;
   finish: JobState;
+  /** The posts of "only list" are known, or the user changed which ones to take. */
+  listed: ListedPost[];
 }
 
 interface PostTrack {
@@ -119,7 +125,10 @@ export interface ListedPost {
   title: string;
   date: string;
   creator: string;
-  files: number;
+  /** null: not read yet (only the list was fetched). */
+  files: number | null;
+  fee: number;
+  restricted: boolean;
   included: boolean;
 }
 
@@ -130,6 +139,7 @@ export class Job extends Emitter<JobEvents> {
     phase: 'crawling',
     crawlDone: false,
     posts: { seen: 0, read: 0, fromCache: 0, skippedFilter: 0, skippedRestricted: 0, skippedKnown: 0, failed: 0 },
+    crawl: { pages: 0, pagesTotal: 0, read: 0, toRead: 0, creators: 0, creatorsTotal: 0, creatorName: '' },
     files: { total: 0, done: 0, skipped: 0, failed: 0, bytes: 0 },
     waitUntil: 0,
     holdReason: null,
@@ -150,6 +160,9 @@ export class Job extends Emitter<JobEvents> {
   private writer: ArchiveWriter | null = null;
   /** Posts listed in collect mode, queued once the user picks how to save. */
   private collected: PostGroup[] = [];
+  /** "Only list" on a list source: list items waiting for the user, posts not read yet. */
+  private pending: PostListItem[] = [];
+  private readonly listOnly: boolean;
   /** Posts left out of the listed ones by the user. */
   private readonly excluded = new Set<string>();
   /** Posts taken from the current list (for the newest-N limit). */
@@ -162,6 +175,7 @@ export class Job extends Emitter<JobEvents> {
   ) {
     super();
     this.mode = env.mode === 'collect' ? null : env.mode;
+    this.listOnly = !this.mode && ['creator', 'tag', 'supporting', 'following', 'listed'].includes(source.kind);
     this.queue = new DownloadQueue({
       ...env.queue,
       skip: (item) => !!(env.dedup && item.key && hasFile(item.key)),
@@ -182,34 +196,66 @@ export class Job extends Emitter<JobEvents> {
 
   /** The posts listed so far (collect mode), newest first as found. */
   get listed(): ListedPost[] {
-    return this.collected.map(({ post, items }) => ({
+    const fromList = this.pending.map((item) => ({
+      id: item.id,
+      title: item.title,
+      date: item.publishedDatetime,
+      creator: item.creatorId,
+      files: null,
+      fee: item.feeRequired,
+      restricted: item.isRestricted,
+      included: !this.excluded.has(item.id),
+    }));
+    const read = this.collected.map(({ post, items }) => ({
       id: post.id,
       title: post.title,
       date: post.publishedDatetime ?? '',
       creator: post.creatorId ?? '',
       files: items.length,
+      fee: post.feeRequired ?? 0,
+      restricted: false,
       included: !this.excluded.has(post.id),
     }));
+    return [...fromList, ...read];
+  }
+
+  /** The list items waiting for the user and the ones left out (to keep the list across a reload). */
+  get pendingList(): { items: PostListItem[]; excluded: string[] } {
+    return { items: this.pending, excluded: [...this.excluded] };
   }
 
   /** Includes or leaves out a listed post before downloading. */
   setIncluded(postIds: string[], included: boolean): void {
     if (this.mode) return;
     for (const id of postIds) {
+      if (this.excluded.has(id) === !included) continue;
       const group = this.collected.find((g) => g.post.id === id);
-      if (!group || this.excluded.has(id) === !included) continue;
+      if (!group && !this.pending.some((i) => i.id === id)) continue;
       if (included) this.excluded.delete(id);
       else this.excluded.add(id);
-      this.state.files.total += included ? group.items.length : -group.items.length;
+      if (group) this.state.files.total += included ? group.items.length : -group.items.length;
     }
     this.changed();
+    this.emit('listed', this.listed);
   }
 
-  /** Every listed file with its address, for "save the list". */
-  listedFiles(): Array<{ postId: string; title: string; filename: string; url: string | null }> {
-    return this.collected
+  /** The picked posts for "save the list": address, and the files when the post was read. */
+  listedExport(): Array<{ id: string; title: string; date: string; fee: number; url: string; files?: Array<{ filename: string; url: string | null }> }> {
+    const link = (creator: string, id: string) => `https://www.fanbox.cc/@${creator}/posts/${id}`;
+    const fromList = this.pending
+      .filter((i) => !this.excluded.has(i.id))
+      .map((i) => ({ id: i.id, title: i.title, date: i.publishedDatetime, fee: i.feeRequired, url: link(i.creatorId, i.id) }));
+    const read = this.collected
       .filter((g) => !this.excluded.has(g.post.id))
-      .flatMap(({ post, items }) => items.map((i) => ({ postId: post.id, title: post.title, filename: i.filename, url: i.url ?? null })));
+      .map(({ post, items }) => ({
+        id: post.id,
+        title: post.title,
+        date: post.publishedDatetime ?? '',
+        fee: post.feeRequired ?? 0,
+        url: link(post.creatorId ?? '', post.id),
+        files: items.map((i) => ({ filename: i.filename, url: i.url ?? null })),
+      }));
+    return [...fromList, ...read];
   }
 
   get signal(): AbortSignal {
@@ -257,8 +303,9 @@ export class Job extends Emitter<JobEvents> {
       t('job.crawlDone', { read: posts.read, files: this.state.files.total, skipped: posts.skippedFilter + posts.skippedKnown + posts.skippedRestricted }),
     );
     if (posts.skippedRestricted) this.log('warn', t('job.restricted', { count: posts.skippedRestricted }));
-    if (!this.mode && this.state.files.total > 0) this.state.phase = 'ready';
+    if (!this.mode && (this.state.files.total > 0 || this.pending.length > 0)) this.state.phase = 'ready';
     this.changed();
+    if (this.listOnly && this.pending.length) this.emit('listed', this.listed);
     this.checkDone();
   }
 
@@ -272,11 +319,22 @@ export class Job extends Emitter<JobEvents> {
     if (!this.mode) {
       const chosen = mode ?? 'zip';
       const groups = this.collected.filter((g) => !this.excluded.has(g.post.id));
-      if (!groups.length) return false;
+      const toRead = this.pending.filter((i) => !this.excluded.has(i.id));
+      if (!groups.length && !toRead.length) return false;
       if (chosen === 'zip' && !(await this.openArchive())) return false;
       this.mode = chosen;
       this.collected = [];
+      this.pending = [];
       for (const group of groups) this.queueGroup(group, true);
+      if (toRead.length) {
+        // The posts were only listed: read them now, downloading as they come
+        this.state.crawlDone = false;
+        this.state.phase = 'crawling';
+        this.queue.start();
+        this.changed();
+        void this.readPicked(toRead);
+        return true;
+      }
     }
     this.state.phase = this.state.crawlDone ? 'downloading' : 'crawling';
     this.state.holdReason = null;
@@ -284,6 +342,20 @@ export class Job extends Emitter<JobEvents> {
     this.changed();
     this.checkDone();
     return true;
+  }
+
+  private async readPicked(items: PostListItem[]): Promise<void> {
+    try {
+      await this.readItems(items);
+    } catch (error) {
+      if (!this.signal.aborted) this.log('error', t('job.crawlFailed', { error: String((error as Error)?.message ?? error) }));
+    }
+    this.state.crawlDone = true;
+    this.state.current = '';
+    if (this.signal.aborted) return;
+    if (this.state.posts.skippedRestricted) this.log('warn', t('job.restricted', { count: this.state.posts.skippedRestricted }));
+    this.changed();
+    this.checkDone();
   }
 
   /** Opens the task archive: asks where to save when streaming is on. False: the user cancelled. */
@@ -416,13 +488,19 @@ export class Job extends Emitter<JobEvents> {
         await this.readPost(source.postId, null);
         break;
       case 'posts':
+        this.state.crawl.toRead += source.postIds.length;
         for (const id of source.postIds) {
           if (signal.aborted) return;
           await this.readPost(id, null);
+          this.state.crawl.read++;
         }
         break;
       case 'creator':
         await this.crawlCreator(source.creatorId);
+        break;
+      case 'listed':
+        // A list kept from an earlier page: no list requests at all
+        await this.takeListed(source.items);
         break;
       case 'items': {
         const byPost = new Map<string, DownloadItem[]>();
@@ -439,21 +517,27 @@ export class Job extends Emitter<JobEvents> {
         break;
       }
       case 'supporting': {
+        const found: PostListItem[] = [];
         let next: string | null = null;
         do {
           const page = await api.supporting(next, signal);
-          const { allKnown, stop } = await this.handleItems(page.items);
+          this.state.crawl.pages++;
+          const { accepted, allKnown, stop } = this.listItems(page.items);
+          found.push(...accepted);
           next = page.nextUrl;
           if (stop || (this.env.onlyNew && allKnown)) break;
         } while (next && !signal.aborted);
+        await this.takeListed(found);
         break;
       }
       case 'following': {
         const creators = await api.following(signal);
         this.log('info', t('job.following', { count: creators.length }));
+        this.state.crawl.creatorsTotal = creators.length;
         for (const creator of creators) {
           if (signal.aborted) return;
-          this.state.current = creator.user?.name ?? creator.creatorId;
+          this.state.crawl.creators++;
+          this.state.crawl.creatorName = creator.user?.name ?? creator.creatorId;
           this.changed();
           await this.crawlCreator(creator.creatorId);
         }
@@ -461,18 +545,23 @@ export class Job extends Emitter<JobEvents> {
       }
       case 'tag': {
         const { user } = await api.creator(source.creatorId, signal);
+        const found: PostListItem[] = [];
         let next: string | null = null;
         do {
           const page = await api.tagged(user.userId, source.tag, next, signal);
-          const { stop } = await this.handleItems(page.items);
+          this.state.crawl.pages++;
+          const { accepted, stop } = this.listItems(page.items);
+          found.push(...accepted);
           next = page.nextUrl;
           if (stop) break;
         } while (next && !signal.aborted);
+        await this.takeListed(found);
         break;
       }
     }
   }
 
+  /** Reads a creator's list pages first (up to 300 posts each), then the posts in it. */
   private async crawlCreator(creatorId: string): Promise<void> {
     const { api } = this.env;
     let urls: string[];
@@ -485,25 +574,61 @@ export class Job extends Emitter<JobEvents> {
     }
     // The newest-N limit counts per creator
     this.taken = 0;
+    this.state.crawl.pagesTotal += urls.length;
+    this.changed();
+    const found: PostListItem[] = [];
     for (const url of urls) {
       if (this.signal.aborted) return;
       const items = await api.creatorList(url, this.signal);
-      const { allKnown, stop } = await this.handleItems(items);
+      this.state.crawl.pages++;
+      const { accepted, allKnown, stop } = this.listItems(items);
+      found.push(...accepted);
+      this.changed();
       // Lists are newest first: a page where everything is known means the rest is known too
       if (stop || (this.env.onlyNew && allKnown)) break;
+    }
+    await this.takeListed(found);
+  }
+
+  /** Listed posts: kept for the user to pick from ("only list"), or read right away. */
+  private async takeListed(items: PostListItem[]): Promise<void> {
+    if (this.listOnly) {
+      this.pending.push(...items);
+      if (items.length) this.log('info', t('job.listedPosts', { count: items.length }));
+      this.changed();
+      return;
+    }
+    await this.readItems(items);
+  }
+
+  /** Reads list items one post at a time (restricted ones only give their cover). */
+  private async readItems(items: PostListItem[]): Promise<void> {
+    this.state.crawl.toRead += items.length;
+    this.changed();
+    for (const item of items) {
+      if (this.signal.aborted) return;
+      if (item.isRestricted) {
+        // post.info would return no body: do not spend a request on it
+        this.state.posts.skippedRestricted++;
+        if (this.env.parse.cover && item.cover?.url) this.enqueuePost(restrictedStub(item), undefined);
+      } else {
+        await this.readPost(item.id, item.updatedDatetime);
+      }
+      this.state.crawl.read++;
+      this.changed();
     }
   }
 
   /**
-   * allKnown: every post on the page was already saved (for "only new"). stop: the range or the
-   * newest-N limit is used up, so the next pages are not needed.
+   * Filters one list page. allKnown: every post on it was already saved (for "only new"). stop: the
+   * range or the newest-N limit is used up, so the next pages are not needed.
    */
-  private async handleItems(items: PostListItem[]): Promise<{ allKnown: boolean; stop: boolean }> {
+  private listItems(items: PostListItem[]): { accepted: PostListItem[]; allKnown: boolean; stop: boolean } {
     const scope = this.env.scope ?? ALL_POSTS;
+    const accepted: PostListItem[] = [];
     let known = 0;
     for (const item of items) {
-      if (this.signal.aborted) return { allKnown: false, stop: true };
-      if (scope.limit && this.taken >= scope.limit) return { allKnown: false, stop: true };
+      if (scope.limit && this.taken >= scope.limit) return { accepted, allKnown: false, stop: true };
       this.state.posts.seen++;
       if (outOfScope(scope, item) || postSkipReason(this.env.postFilter, item)) {
         this.state.posts.skippedFilter++;
@@ -515,16 +640,10 @@ export class Job extends Emitter<JobEvents> {
         known++;
         continue;
       }
-      if (item.isRestricted) {
-        // post.info would return no body: do not spend a request on it
-        this.state.posts.skippedRestricted++;
-        if (this.env.parse.cover && item.cover?.url) this.enqueuePost(restrictedStub(item), undefined);
-        continue;
-      }
-      await this.readPost(item.id, item.updatedDatetime);
+      accepted.push(item);
     }
-    this.changed();
     return {
+      accepted,
       allKnown: items.length > 0 && known === items.length,
       stop: (!!scope.limit && this.taken >= scope.limit) || pastScope(scope, items),
     };

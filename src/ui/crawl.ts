@@ -2,7 +2,7 @@ import { scopeSettings } from '../app/jobs';
 import { getModuleSetting, isModuleEnabled, setModuleSetting } from '../core/registry';
 import { formatNumber, t } from '../i18n';
 import { getPlatform } from '../platform';
-import type { Job } from '../services/job';
+import type { Job, ListedPost } from '../services/job';
 import { daysAgo, isoDay, type ScopeMode } from '../services/scope';
 import { el } from '../utils/dom';
 import { button, checkbox, input, tooltip } from './kit';
@@ -122,6 +122,15 @@ export function scopeBlock(): HTMLElement {
 
 const shortDate = (value: string) => (value ? isoDay(new Date(value)) : '');
 
+/** Date, then the file count once read, or the plan price (and a lock when your plan does not open it). */
+function meta(p: ListedPost): string {
+  const parts = [shortDate(p.date)];
+  if (p.files !== null) parts.push(t('listed.files', { count: p.files }));
+  else parts.push(p.fee ? `${formatNumber(p.fee)} ¥` : t('listed.free'));
+  if (p.restricted) parts.push(t('listed.locked'));
+  return parts.join(' · ');
+}
+
 /** Posts found by "only list": tick which to download. Lives inside the task card while it waits. */
 export function listedView(job: Job): HTMLElement & { refresh(): void } {
   const root = el('div', { className: 'pfd-listed' }) as unknown as HTMLElement & { refresh(): void };
@@ -156,7 +165,9 @@ export function listedView(job: Job): HTMLElement & { refresh(): void } {
     head.replaceChildren(
       all,
       el('span', { className: 'pfd-listed__count' }, [
-        t('listed.count', { picked: formatNumber(picked.length), total: formatNumber(posts.length), files: formatNumber(picked.reduce((n, p) => n + p.files, 0)) }),
+        picked.every((p) => p.files !== null)
+          ? t('listed.count', { picked: formatNumber(picked.length), total: formatNumber(posts.length), files: formatNumber(picked.reduce((n, p) => n + (p.files ?? 0), 0)) })
+          : t('listed.countPosts', { picked: formatNumber(picked.length), total: formatNumber(posts.length) }),
       ]),
       tooltip(save, { text: t('listed.save') }),
     );
@@ -179,7 +190,7 @@ export function listedView(job: Job): HTMLElement & { refresh(): void } {
         el('label', {}, [
           box,
           el('span', { className: 'pfd-listed__title' }, [p.title || p.id]),
-          el('span', { className: 'pfd-listed__meta' }, [`${shortDate(p.date)} · ${t('listed.files', { count: p.files })}`]),
+          el('span', { className: 'pfd-listed__meta' }, [meta(p)]),
         ]),
       ]);
       if (!p.included) row.dataset.off = 'true';
@@ -194,9 +205,9 @@ export function listedView(job: Job): HTMLElement & { refresh(): void } {
   return root;
 }
 
-/** The listed files as JSON: post, title, file name, address. */
+/** The picked posts as JSON: address, date, price, and the files of posts already read. */
 function saveList(job: Job): void {
-  const data = { label: job.label, savedAt: new Date().toISOString(), files: job.listedFiles() };
+  const data = { label: job.label, savedAt: new Date().toISOString(), posts: job.listedExport() };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
   const stamp = new Date().toISOString().slice(0, 16).replace(/[T:]/g, '-');
   void getPlatform().download({ blob, filename: `fanbox/list ${stamp}.json`, conflict: 'uniquify' });

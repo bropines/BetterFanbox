@@ -515,7 +515,17 @@ export function openSettings(tab: string = 'general'): void {
       openDialog = null;
     },
   });
-  // A new language: open the dialog again, on the same tab, in that language
-  const offLanguage = onLanguageChange(() => openSettings(currentTab));
+  // A new language: redraw in place (reopening the dialog would flash its overlay)
+  const dialogEl = openDialog.element;
+  const offLanguage = onLanguageChange(() => {
+    const title = dialogEl.querySelector('.pfd-ui-dialog__title');
+    const desc = dialogEl.querySelector('.pfd-ui-dialog__description');
+    if (title) title.textContent = t('settings.title');
+    if (desc) desc.textContent = t('settings.description');
+    dialogEl.querySelector('.pfd-ui-dialog__close')?.setAttribute('aria-label', t('common.close'));
+    search.placeholder = t('settings.search');
+    search.setAttribute('aria-label', t('settings.search'));
+    render();
+  });
   openDialog.open();
 }
