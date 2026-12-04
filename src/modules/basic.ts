@@ -430,8 +430,8 @@ export const namingModule: PfdModule = {
   pages: 'any',
   locked: true,
   settings: [
-    { key: 'imageTemplate', type: 'text', default: DEFAULT_IMAGE_TEMPLATE, label: 'Images', placeholder: DEFAULT_IMAGE_TEMPLATE },
-    { key: 'fileTemplate', type: 'text', default: DEFAULT_FILE_TEMPLATE, label: 'Other files', placeholder: DEFAULT_FILE_TEMPLATE },
+    { key: 'imageTemplate', type: 'template', default: DEFAULT_IMAGE_TEMPLATE, label: 'Images', placeholder: DEFAULT_IMAGE_TEMPLATE },
+    { key: 'fileTemplate', type: 'template', default: DEFAULT_FILE_TEMPLATE, label: 'Other files', placeholder: DEFAULT_FILE_TEMPLATE },
     { key: 'dateFormat', type: 'text', default: 'YYYY-MM-DD', label: 'Date format', hint: 'YYYY MM DD hh mm ss' },
     { key: 'zeroPadding', type: 'boolean', default: false, label: 'Pad numbers with zeros' },
     { key: 'zeroPaddingLength', type: 'number', default: 3, min: 2, max: 9, label: 'Digits', visibleIf: (get) => get('zeroPadding') === true },

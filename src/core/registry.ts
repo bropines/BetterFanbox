@@ -68,6 +68,7 @@ function coerce(def: SettingDef, value: unknown): SettingValue {
     case 'date':
     case 'text':
     case 'code':
+    case 'template':
       return typeof value === 'string' ? value : String(def.default);
   }
 }

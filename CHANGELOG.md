@@ -15,6 +15,9 @@ The history of the original extension (versions up to 5.x) is in [CHANGELOG-lega
 - Panel: drag it by the header (double-click puts it back); themes from the site theme presets or
   "like the site theme", accent colour, corners; download button size and colour.
 - Hovering the download button shows a settings shortcut beside it.
+- Name templates are built from blocks: drag tokens, folder dividers and text to reorder them, × or
+  Backspace removes, double-click edits text, Alt+arrows move. A click on a token in the list adds it where
+  the cursor is (Ctrl+click copies). The old text field is one click away.
 - Long paths on Windows: names are shortened to fit the "Longest path" setting (the longest part first, the
   extension kept), every name to 250 characters and bytes, and reserved names (CON, NUL, COM1…) get a `_`.
   "Auto" turns it on only on Windows.

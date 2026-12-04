@@ -23,6 +23,7 @@ const GROUPS: ModuleGroup[] = ['core', 'download', 'content', 'tools', 'interfac
 const modName = (m: PfdModule) => tx(`mod.${m.id}.name`, m.name);
 const modDesc = (m: PfdModule) => (m.description ? tx(`mod.${m.id}.description`, m.description) : '');
 import { colorPicker } from './colorPicker';
+import { activeTokenField, tokenField } from './tokenField';
 import { ACCENTS, PRESETS } from '../services/siteTheme';
 
 /** Ready colours in the picker: the accents, the palette accents, white and black. */
@@ -105,6 +106,21 @@ function control(m: PfdModule, s: SettingDef, rerender: () => void): HTMLElement
       node.type = 'date';
       return node;
     }
+    case 'template':
+      // Saved without a redraw: the list redraw would take the focus away mid-edit (the preview listens itself)
+      return tokenField({
+        value: String(value),
+        ariaLabel: setLabel(m, s),
+        labels: {
+          separator: t('template.separator'),
+          remove: t('template.remove'),
+          addText: t('template.addText'),
+          asText: t('template.asText'),
+          asBlocks: t('template.asBlocks'),
+        },
+        describe: (token) => tokenTitle(token),
+        onChange: (v) => setModuleSetting(m.id, s.key, v),
+      }).element;
     case 'text':
     default:
       return input({ value: String(value), placeholder: s.placeholder ?? '', ariaLabel: setLabel(m, s), onChange: (v) => set(v) });
@@ -139,7 +155,7 @@ function optionHint(m: PfdModule, s: SettingDef): string {
 }
 
 function settingRow(m: PfdModule, s: SettingDef, rerender: () => void): HTMLElement {
-  const stacked = s.type === 'list' || s.type === 'text' || s.type === 'code' || !!s.optionPreview;
+  const stacked = s.type === 'list' || s.type === 'text' || s.type === 'template' || s.type === 'code' || !!s.optionPreview;
   const ctl = control(m, s, rerender);
   const hint = setHint(m, s);
   const example = optionHint(m, s);
@@ -244,6 +260,11 @@ function savedTemplates(rerender: () => void): HTMLElement {
   return el('div', { className: 'pfd-set pfd-set--stack' }, [el('div', { className: 'pfd-set__label' }, [t('naming.saved')]), list, el('div', {}, [save])]);
 }
 
+/** What a token means, from the naming strings ("{user}" → "creator's name"); the token itself if unknown. */
+function tokenTitle(token: string): string {
+  return tx(`naming.token.${token.slice(1, -1)}`, token);
+}
+
 function namingExtra(rerender: () => void): HTMLElement {
   const preview = el('div', { className: 'pfd-preview' });
   const sample = (ext: string, name: string, index: number) => {
@@ -287,9 +308,17 @@ function namingExtra(rerender: () => void): HTMLElement {
   const chips = el(
     'div',
     { className: 'pfd-chips' },
-    TOKENS.map((token) => {
-      const chip = el('button', { type: 'button', className: 'pfd-chip', title: t(`naming.token.${token.slice(1, -1)}` as 'naming.token.user') }, [token]);
-      chip.addEventListener('click', () => {
+    ['/', ...TOKENS].map((token) => {
+      const sep = token === '/';
+      const chip = el('button', { type: 'button', className: `pfd-chip${sep ? ' pfd-chip--sep' : ''}`, title: sep ? t('template.separatorHint') : tokenTitle(token) }, [sep ? t('template.separatorChip') : token]);
+      // Click adds it to the template field used last; Ctrl/Cmd+click copies it
+      chip.addEventListener('pointerdown', (e) => e.preventDefault());
+      chip.addEventListener('click', (e) => {
+        const field = e.ctrlKey || e.metaKey ? null : activeTokenField();
+        if (field) {
+          field.insert(token);
+          return;
+        }
         void navigator.clipboard?.writeText(token);
         toast({ title: t('naming.copied', { token }), variant: 'success', duration: 1500 });
       });

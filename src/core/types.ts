@@ -22,7 +22,7 @@ export interface SettingOption {
 
 export interface SettingDef {
   key: string;
-  type: 'boolean' | 'number' | 'select' | 'text' | 'list' | 'date' | 'color' | 'code';
+  type: 'boolean' | 'number' | 'select' | 'text' | 'list' | 'date' | 'color' | 'code' | 'template';
   default: SettingValue;
   /** English fallback; translated through `mod.<id>.setting.<key>`. */
   label: string;
