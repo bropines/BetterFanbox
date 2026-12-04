@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name            BetterFanbox
 // @namespace       https://github.com/bropines/BetterFanbox
-// @version         6.0.0
+// @version         6.1.0
 // @author          bropines (rework), xuejianxianzun (original)
 // @description     pixivFANBOX, better: download posts, images and files (one post, a creator, supported creators, a tag) as an archive or folders; site themes.
 // @description:ru  pixivFANBOX, только лучше: скачивание постов, картинок и файлов (пост, автор, поддерживаемые, тег) архивом или по папкам; темы сайта.
@@ -6839,7 +6839,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			el("div", {}, [
 				el("b", {}, ["BetterFanbox "]),
 				badge({
-					text: "6.0.0",
+					text: "6.1.0",
 					variant: "secondary"
 				}),
 				" ",
@@ -10112,8 +10112,8 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 			setup() {
 				const storage = getPlatform().storage;
 				storage.get(SEEN_KEY).then((seen) => {
-					if (seen === "6.0.0") return;
-					storage.set(SEEN_KEY, "6.0.0");
+					if (seen === "6.1.0") return;
+					storage.set(SEEN_KEY, "6.1.0");
 					if (!seen) toast({
 						title: t("welcome.title"),
 						description: t("welcome.text"),
@@ -10124,7 +10124,7 @@ ${tree.length ? `<section class="comments"><h3>${escape(labels.comments)}</h3><u
 						}
 					});
 					else toast({
-						title: t("welcome.updated", { version: "6.0.0" }),
+						title: t("welcome.updated", { version: "6.1.0" }),
 						duration: 1e4,
 						link: {
 							label: t("welcome.whatsNew"),

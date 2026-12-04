@@ -48,6 +48,13 @@ dist/userscript/  committed, so the userscript can update from raw.githubusercon
 - Background tabs do not run `requestAnimationFrame`: anything that must update while hidden (the tab
   title) uses timers.
 
+## Versions
+
+The version lives only in `package.json` (userscript `@version`, extension manifest and `__PFD_VERSION__`
+come from it). Bump it with every push that changes `dist/userscript`, or Tampermonkey and friends never
+update: patch (6.1.0 → 6.1.1) for fixes, minor (6.1.x → 6.2.0) for features. Plain numbers only: the
+Chrome manifest refuses `-beta` suffixes. Add the changes under a matching heading in CHANGELOG.md.
+
 ## Gate
 
 ```powershell
